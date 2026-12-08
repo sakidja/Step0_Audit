@@ -229,3 +229,13 @@ The `#step0` command has been run on the toy theorems in the file. It has not ye
 AI (LLM) assistance (Claude, Anthropic) was used in preparing code and text. The framework and the analysis are the author's, who takes full responsibility for the scientific content.
 
 Ridwan Sakidja, Missouri State University
+
+## Note: the audit rests on the inner product (8 December 2026)
+
+**The audit rests on the inner product.** In all three proofs the statement contains no inner product, and the proof brings one in: 5 imports below the final theorem for the Riemann hypothesis, 6 for VP ≠ VNP (Anthropic) and 11 for VP ≠ VNP (OpenAI). An inner product space is a named structure in Lean, so each hit is the structure itself. That is the finding of this repository, and it stands on those rows alone.
+
+The variance row is a listing only. Its pattern in `source_scan_v1.py` excludes "invariance" and "covariance" but not "equivariance", so any listing of variance should be read with "equivariance" stripped out. With it stripped, at the same commits, the Riemann count is 13 files, first 9 imports down (printed: 261 files, 6 imports down). For the two VP ≠ VNP proofs every counted file is a real variance: 1 file and 5 files, as printed. To strip it yourself, use this pattern in place of the variance line of the script:
+
+```
+(?<![iI]n)(?<![cC]o)(?<![qQ]ui)[vV]ariance
+```
