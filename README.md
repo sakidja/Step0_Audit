@@ -9,6 +9,7 @@ There are two usual replies. The first is that the axioms are standard. As state
 Two tools.
 
 - `source_scan_v1.py` reads the source of a proof as text. No build is needed. Its first results are below.
+- `source_scan_v2.py` is the same scan, updated to read Lean's newer import forms. See the note at the end.
 - `Step0Audit_v1.lean` asks the Lean kernel. One file, no dependencies beyond Lean 4 itself. It has three parts.
 
 **Part 1. The command `#step0 T`.** It reads the theorem `T` as the Lean kernel stores it and sorts every length, distance, measure or variance structure it finds into two lists:
@@ -239,3 +240,11 @@ The variance row is a listing only. Its pattern in `source_scan_v1.py` excludes 
 ```
 (?<![iI]n)(?<![cC]o)(?<![qQ]ui)[vV]ariance
 ```
+
+## Note: source_scan_v2.py (15 December 2026)
+
+`source_scan_v1.py` reads only lines that begin with `import`. Newer Lean code also writes `public import`, `private import`, `meta import` and `import all`. Version 1 skips those lines, so on code written that way it follows only part of the import chain. `source_scan_v2.py` reads all of these forms and so follows the full chain. That one line is the only change; the patterns and the output format are the same as in version 1.
+
+Version 2 gives the same output as version 1 on the three proofs above.
+
+The Lean audit `#step0` in `Step0Audit_v1.lean` is not affected. It walks the constants of the theorem as the kernel stores them, not the import lines.
