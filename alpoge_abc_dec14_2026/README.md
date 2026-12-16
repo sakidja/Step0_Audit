@@ -8,7 +8,7 @@ The Step 0 source scan run on the Lean statement of the abc inequality over the 
 | Commit | f87079f8ae7755d65bddfcc5b716873c413a1fc2 | c0afcd1dfe7a2503b0eb37b5a44731dcb0312ed7 |
 | Statement | `Edition/Statements/AbcInequalityRationals.lean` | `src/Statements/AbcInequalityRationals.lean` |
 | Proof entry | `RationalAbc` | `Statements.AbcInequalityRationalsProved` |
-| Build | partial, per its README | full project, per its README |
+| Build | abc proof tree compiles in full (2,511 modules), per its README | full project, per its README 
 
 The readable names in each edition are the editors' choices, and the two editions name the same objects differently. Mathlib identifiers are never scrambled: they are the same in the original release and in both editions. Sections 1 and 2 rest on the scan counts and on Mathlib identifiers, never on an editor's name alone.
 
