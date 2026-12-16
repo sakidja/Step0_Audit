@@ -1,0 +1,3 @@
+edition1/RationalAbc/LocalEstimate/GaussianData.lean:97:def CenteredGaussian {L : Type} [CompleteValuedLattice L] (y : LatticeFiltration L) : Prop := y.distribution = gaussianReal 0 (coneNorm y ^ 2).toNNReal
+edition1/RationalAbc/LocalEstimate/GaussianCouplings.lean:183:    C.ν = Measure.pi fun j => gaussianReal 0 (coneNorm (x j) ^ 2).toNNReal := by
+edition1/RationalAbc/LocalEstimate/PrimeCuts.lean:35:      (ζ E a).distribution = gaussianReal 0 (coneNorm (ζ E a) ^ 2).toNNReal ∧

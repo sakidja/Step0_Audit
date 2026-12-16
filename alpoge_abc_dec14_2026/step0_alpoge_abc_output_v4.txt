@@ -1,0 +1,72 @@
+### abc, edition 1 (1337isnot1337), source_scan_v1.py, commit f87079f8ae7755d65bddfcc5b716873c413a1fc2
+$ python3 source_scan_v1.py edition1 RationalAbc Edition/Statements/AbcInequalityRationals.lean
+Source: 45455 Lean files, 7084528 lines
+
+1. The statement
+   Edition/Statements/AbcInequalityRationals.lean: 49 lines; structures found: none
+
+2. The proof: 829 files in the import closure of RationalAbc, deepest at 9 imports
+   structure                          files   first appears
+   inner product space                    2   1 imports below RationalAbc, in RationalAbc.LocalEstimate.ConeEmbedding
+   inner product ⟪ ⟫                      0   never
+   Euclidean space                        0   never
+   norm ‖ ‖                              13   1 imports below RationalAbc, in RationalAbc.Lifts.HalfScaleDistance
+   Parseval / Plancherel                  0   never
+   mean square / second moment            2   1 imports below RationalAbc, in RationalAbc.LocalEstimate.FiltrationMetric
+   square integrable / L2 space          13   1 imports below RationalAbc, in RationalAbc.LocalEstimate.CellFiltrations
+   variance                              41   0 imports below RationalAbc, in RationalAbc
+
+### abc, edition 1 (1337isnot1337), source_scan_v2.py, commit f87079f8ae7755d65bddfcc5b716873c413a1fc2
+$ python3 source_scan_v2.py edition1 RationalAbc Edition/Statements/AbcInequalityRationals.lean
+Source: 45455 Lean files, 7084528 lines
+
+1. The statement
+   Edition/Statements/AbcInequalityRationals.lean: 49 lines; structures found: none
+
+2. The proof: 829 files in the import closure of RationalAbc, deepest at 9 imports
+   structure                          files   first appears
+   inner product space                    2   1 imports below RationalAbc, in RationalAbc.LocalEstimate.ConeEmbedding
+   inner product ⟪ ⟫                      0   never
+   Euclidean space                        0   never
+   norm ‖ ‖                              13   1 imports below RationalAbc, in RationalAbc.Lifts.HalfScaleDistance
+   Parseval / Plancherel                  0   never
+   mean square / second moment            2   1 imports below RationalAbc, in RationalAbc.LocalEstimate.FiltrationMetric
+   square integrable / L2 space          13   1 imports below RationalAbc, in RationalAbc.LocalEstimate.CellFiltrations
+   variance                              41   0 imports below RationalAbc, in RationalAbc
+
+### abc, edition 2 (lawaligned), source_scan_v1.py, commit c0afcd1dfe7a2503b0eb37b5a44731dcb0312ed7
+$ python3 source_scan_v1.py edition2/src Statements.AbcInequalityRationalsProved Statements/AbcInequalityRationals.lean
+Source: 3435 Lean files, 482684 lines
+
+1. The statement
+   Statements/AbcInequalityRationals.lean: 49 lines; structures found: none
+
+2. The proof: 785 files in the import closure of Statements.AbcInequalityRationalsProved, deepest at 13 imports
+   structure                          files   first appears
+   inner product space                    0   never
+   inner product ⟪ ⟫                      0   never
+   Euclidean space                        0   never
+   norm ‖ ‖                              14   3 imports below Statements.AbcInequalityRationalsProved, in Arithmetic.Assembly.FintypeImp
+   Parseval / Plancherel                  0   never
+   mean square / second moment            0   never
+   square integrable / L2 space           5   7 imports below Statements.AbcInequalityRationalsProved, in Arithmetic.CoreLib.ModP.InnerEqZero
+   variance                               5   4 imports below Statements.AbcInequalityRationalsProved, in Arithmetic.CoreLib.JetTheory.RealAbsExistsLe
+
+### abc, edition 2 (lawaligned), source_scan_v2.py, commit c0afcd1dfe7a2503b0eb37b5a44731dcb0312ed7
+$ python3 source_scan_v2.py edition2/src Statements.AbcInequalityRationalsProved Statements/AbcInequalityRationals.lean
+Source: 3435 Lean files, 482684 lines
+
+1. The statement
+   Statements/AbcInequalityRationals.lean: 49 lines; structures found: none
+
+2. The proof: 2511 files in the import closure of Statements.AbcInequalityRationalsProved, deepest at 21 imports
+   structure                          files   first appears
+   inner product space                   16   6 imports below Statements.AbcInequalityRationalsProved, in Arithmetic.CoreLib.Convexity.GeodPtEqGeodPt
+   inner product ⟪ ⟫                      2   13 imports below Statements.AbcInequalityRationalsProved, in Arithmetic.CoreLib.ModP.ToLpEqIntegralMul
+   Euclidean space                       25   8 imports below Statements.AbcInequalityRationalsProved, in Arithmetic.CoreLib.ZeroSubZeroFalseZero
+   norm ‖ ‖                              77   3 imports below Statements.AbcInequalityRationalsProved, in Arithmetic.Assembly.FintypeImp
+   Parseval / Plancherel                  0   never
+   mean square / second moment            0   never
+   square integrable / L2 space          37   5 imports below Statements.AbcInequalityRationalsProved, in Arithmetic.CoreLib.JetTheory.StructLtIsUniform
+   variance                              10   4 imports below Statements.AbcInequalityRationalsProved, in Arithmetic.CoreLib.JetTheory.RealAbsExistsLe
+

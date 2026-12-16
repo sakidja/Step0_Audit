@@ -1,0 +1,3 @@
+edition2/src/Arithmetic/CoreLib/JetTheory/ActSysActionStruct.lean:50:def Pred14 {L : Type} [ValLattice L] (y : RFiltration L) : Prop := y.lawOn = gaussianReal 0 (nrm y ^ 2).toNNReal
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:144:    C.ν = Measure.pi fun j => gaussianReal 0 (nrm (x j) ^ 2).toNNReal := by
+edition2/src/Arithmetic/ExplicitBounds/ZeroZero/PredStepAbsFalseOne.lean:132:  have hnorm : w.lawOn = ProbabilityTheory.gaussianReal 0 (nrm w ^ 2).toNNReal :=

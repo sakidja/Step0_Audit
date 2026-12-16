@@ -1,0 +1,681 @@
+edition1/RationalAbc/LocalEstimate/Gaussian.lean:32:  (gaussianReal 0 ((j β + 1) * κ).toNNReal).prod (gaussianReal 0 ((j β + 1) * κ).toNNReal)
+edition1/RationalAbc/LocalEstimate/GaussianData.lean:97:def CenteredGaussian {L : Type} [CompleteValuedLattice L] (y : LatticeFiltration L) : Prop := y.distribution = gaussianReal 0 (coneNorm y ^ 2).toNNReal
+edition1/RationalAbc/LocalEstimate/Slab.lean:24:      (gaussianReal 0 ((j β + 1) * κ).toNNReal) (gaussianPairs j κ) := by
+edition1/RationalAbc/LocalEstimate/Slab.lean:27:    (fun β : B => (gaussianReal 0 ((j β + 1) * κ).toNNReal).prod
+edition1/RationalAbc/LocalEstimate/Slab.lean:28:      (gaussianReal 0 ((j β + 1) * κ).toNNReal)) β
+edition1/RationalAbc/LocalEstimate/Slab.lean:40:      (gaussianReal 0 (∑ β ∈ T, ((j β + 1) * κ).toNNReal)) (gaussianPairs j κ) := by
+edition1/RationalAbc/LocalEstimate/Slab.lean:48:    simp only [Finset.sum_empty, gaussianReal_zero_var]
+edition1/RationalAbc/LocalEstimate/Slab.lean:63:    have hlaw := gaussianReal_add_gaussianReal_of_indepFun hindep (law_first_coordinate j κ β) ih
+edition1/RationalAbc/LocalEstimate/Slab.lean:70:    (gaussianReal 0 v).real (Set.Icc c (c + w)) ≤ (√(2 * Real.pi * v))⁻¹ * w := by
+edition1/RationalAbc/LocalEstimate/Slab.lean:71:  rw [Measure.real, gaussianReal_apply_eq_integral _ hv,
+edition1/RationalAbc/LocalEstimate/GaussianProjectors.lean:50:    exact (memLp_id_gaussianReal 2).comp_measurePreserving
+edition1/RationalAbc/LocalEstimate/SampledBlocks.lean:91:private theorem flattened_law : d.flattened.ν = Measure.pi fun q => gaussianReal 0 ((j q.1 + 1) * κ).toNNReal := by
+edition1/RationalAbc/LocalEstimate/ThresholdRegression.lean:54:      gaussianReal 0 (∑ i, ∑ k, a i * a k * cov i k +
+edition1/RationalAbc/LocalEstimate/GaussianRegression.lean:28:    (gaussianReal 0 v).real (Set.Ici s) ≤ Real.exp (-s ^ 2 / (2 * c)) := by
+edition1/RationalAbc/LocalEstimate/GaussianRegression.lean:29:  have tail := measure_ge_le_exp_mul_mgf (μ := gaussianReal 0 v) (X := id) (t := s / c) s (by positivity)
+edition1/RationalAbc/LocalEstimate/GaussianRegression.lean:30:    (integrable_exp_mul_gaussianReal _)
+edition1/RationalAbc/LocalEstimate/GaussianRegression.lean:31:  rw [mgf_id_gaussianReal, ← Real.exp_add] at tail
+edition1/RationalAbc/LocalEstimate/GaussianRegression.lean:59:      gaussianReal 0 (∑ i, c i ^ 2 * v i + 2 * b * ∑ i, c i * (r i * v i) + b ^ 2 * N).toNNReal) :
+edition1/RationalAbc/LocalEstimate/GaussianRegression.lean:61:      (μ.map Prod.fst).prod (gaussianReal 0 (N - ∑ i, r i ^ 2 * v i).toNNReal) := by
+edition1/RationalAbc/LocalEstimate/GaussianRegression.lean:81:    left, right, both, law, law, var, gaussianReal_map_const_mul]
+edition1/RationalAbc/LocalEstimate/GaussianRegression.lean:82:  simp only [charFun_gaussianReal, ← Complex.exp_add]
+edition1/RationalAbc/LocalEstimate/GaussianRegression.lean:94:      gaussianReal 0 (∑ i, c i ^ 2 * v i + 2 * b * ∑ i, c i * (r i * v i) + b ^ 2 * N).toNNReal)
+edition1/RationalAbc/LocalEstimate/GaussianRegression.lean:124:      Measure.pi fun q => gaussianReal 0 ((j q.1 + 1) * κ).toNNReal := by
+edition1/RationalAbc/LocalEstimate/Density.lean:51:  have h₁ : ∀ i : ℕ, (gaussianReal 0 ((i + 1) * κ).toNNReal).prod (gaussianReal 0 ((i + 1) * κ).toNNReal) =
+edition1/RationalAbc/LocalEstimate/Density.lean:53:    rw [gaussianReal_of_var_ne_zero _ (hvariance i),
+edition1/RationalAbc/LocalEstimate/Density.lean:165:    have hmp : MeasurePreserving (fun ω : PairSample B => (ω β).2) (gaussianPairs j κ) (gaussianReal 0 ((j β + 1) * κ).toNNReal) :=
+edition1/RationalAbc/LocalEstimate/Density.lean:167:    have hch := meas_ge_le_variance_div_sq (memLp_id_gaussianReal (μ := 0) (v := ((j β + 1) * κ).toNNReal) 2) hR
+edition1/RationalAbc/LocalEstimate/Density.lean:168:    rw [variance_id_gaussianReal, Real.coe_toNNReal _ hvar.le] at hch
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:114:  ((gaussianReal 0 1).prod (gaussianReal 0 1)).map fun z => (p * z.1, q * z.1 + s * z.2)
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:119:theorem integral_exp_mul_standardGaussian (t : ℝ) : ∫ z, Real.exp (t * z) ∂gaussianReal 0 1 = Real.exp (t ^ 2 / 2) := by
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:120:  simpa [mgf] using congrFun (mgf_fun_id_gaussianReal (μ := 0) (v := 1)) t
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:129:    (integrable_exp_mul_gaussianReal (a * p + b * q)).mul_prod (integrable_exp_mul_gaussianReal (b * s))
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:147:theorem integral_sq_gaussian (v : ℝ≥0) : ∫ t, t ^ 2 ∂gaussianReal 0 v = v := by
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:148:  have var := variance_fun_id_gaussianReal (μ := 0) (v := v)
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:152:theorem gaussian_map_scale (σ : ℝ) : gaussianReal 0 (σ ^ 2).toNNReal = (gaussianReal 0 1).map (σ * ·) := by
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:153:  rw [gaussianReal_map_const_mul, mul_zero, mul_one]
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:160:variable {X : Ω → ℝ} {v : ℝ≥0} (hX : Measurable X) (h : μ.map X = gaussianReal 0 v)
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:164:  have := memLp_id_gaussianReal (μ := 0) (v := v) 2
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:172:  have := integrable_exp_mul_gaussianReal (μ := 0) (v := v) t
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:177:  have := congrFun (mgf_id_gaussianReal (μ := 0) (v := v)) 1
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:195:    (h : ∀ a b : ℝ≥0, ∃ v : ℝ≥0, ν.map (fun p => (a : ℝ) * p.1 + b * p.2) = gaussianReal 0 v) (s t : ℝ) :
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:196:    ∃ v : ℝ≥0, ν.map (fun p => s * p.1 + t * p.2) = gaussianReal 0 v := by
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:229:  rw [← Measure.map_id (μ := gaussianReal 0 _)]
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:232:  rw [mgf_id_gaussianReal, mgf]
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:239:  (h : ∀ a : ι → ℝ≥0, ∃ v : ℝ≥0, μ.map (fun ω => ∑ i, (a i : ℝ) * X i ω) = gaussianReal 0 v)
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:242:theorem exists_gaussian_of_nonnegative (c : ι → ℝ) : ∃ v : ℝ≥0, μ.map (fun ω => ∑ i, c i * X i ω) = gaussianReal 0 v := by
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:246:      (μ.map pair).map (fun p => (a : ℝ) * p.1 + b * p.2) = gaussianReal 0 v := fun a b => by
+edition1/RationalAbc/LocalEstimate/GaussianCombinations.lean:263:    gaussianReal 0 (∑ i, ∑ k, c i * c k * ∫ ω, X i ω * X k ω ∂μ).toNNReal := by
+edition1/RationalAbc/LocalEstimate/GeometryModel.lean:146:  (gaussianReal 0 ((j β + 1) * κ).toNNReal).prod (gaussianReal 0 ((j β + 1) * κ).toNNReal)
+edition1/RationalAbc/LocalEstimate/GaussianCuts.lean:52:  y.distribution = ProbabilityTheory.gaussianReal 0 v →
+edition1/RationalAbc/LocalEstimate/GaussianCuts.lean:57:    w.distribution = ProbabilityTheory.gaussianReal 0 v → dist x w ≤ e →
+edition1/RationalAbc/LocalEstimate/GaussianCuts.lean:62:    0 < v → 0 < r → w.distribution = ProbabilityTheory.gaussianReal 0 v →
+edition1/RationalAbc/LocalEstimate/GaussianCuts.lean:69:    gaussianReal 0 1 (Ico a a') ≤ ENNReal.ofReal ((Real.sqrt (2 * Real.pi))⁻¹ * (a' - a)) := by
+edition1/RationalAbc/LocalEstimate/GaussianCuts.lean:70:  rw [gaussianReal_apply 0 one_ne_zero]
+edition1/RationalAbc/LocalEstimate/GaussianCuts.lean:87:  have split : gaussianReal 0 1 (Ici (b / d)) =
+edition1/RationalAbc/LocalEstimate/GaussianCuts.lean:88:      gaussianReal 0 1 (Ico (b / d) (b' / d)) + gaussianReal 0 1 (Ici (b' / d)) := by
+edition1/RationalAbc/LocalEstimate/GaussianCuts.lean:91:  have e : tailProbability d b - tailProbability d b' = (gaussianReal 0 1 (Ico (b / d) (b' / d))).toReal := by
+edition1/RationalAbc/LocalEstimate/GaussianCuts.lean:111:  have scale : (gaussianReal 0 1).map (Real.sqrt v * ·) = gaussianReal 0 v := by
+edition1/RationalAbc/LocalEstimate/GaussianCuts.lean:112:    convert gaussianReal_map_const_mul (μ := 0) (v := 1) (Real.sqrt v) using 2
+edition1/RationalAbc/LocalEstimate/Boxes.lean:41:    ENNReal.ofReal c * volume s ≤ gaussianReal 0 v s := by
+edition1/RationalAbc/LocalEstimate/Boxes.lean:42:  rw [gaussianReal_apply 0 hv, ← setLIntegral_const]
+edition1/RationalAbc/LocalEstimate/Boxes.lean:47:    gaussianReal 0 v s ≤ ENNReal.ofReal c * volume s := by
+edition1/RationalAbc/LocalEstimate/Boxes.lean:48:  rw [gaussianReal_apply 0 hv, ← setLIntegral_const]
+edition1/RationalAbc/LocalEstimate/Boxes.lean:55:      ((gaussianReal 0 v).prod (gaussianReal 0 v)) {q : ℝ × ℝ | A ≤ q.1 + q.2 ∧
+edition1/RationalAbc/LocalEstimate/Boxes.lean:62:      ENNReal.ofReal (Δ * gaussianPDFReal 0 v (2 * Δ)) ≤ gaussianReal 0 v (Prod.mk z ⁻¹'
+edition1/RationalAbc/LocalEstimate/Boxes.lean:79:      gaussianReal 0 v (Set.Ioc (A - Δ) (A - 6)) := by
+edition1/RationalAbc/LocalEstimate/Boxes.lean:91:          gaussianReal 0 v (Set.Ioc (A - Δ) (A - 6)) := by gcongr
+edition1/RationalAbc/LocalEstimate/Boxes.lean:93:          ∂gaussianReal 0 v := (setLIntegral_const _ _).symm
+edition1/RationalAbc/LocalEstimate/Boxes.lean:100:    ((gaussianReal 0 v).prod (gaussianReal 0 v)) {q : ℝ × ℝ | A ≤ q.1 + q.2 ∧
+edition1/RationalAbc/LocalEstimate/Boxes.lean:108:  have hSlice : ∀ z, gaussianReal 0 v (Prod.mk z ⁻¹' {q : ℝ × ℝ | A ≤ q.1 + q.2 ∧
+edition1/RationalAbc/LocalEstimate/Boxes.lean:130:  have hShift : gaussianReal 0 v (Set.Icc (A - Δ - 6 - k) (A - k)) ≤
+edition1/RationalAbc/LocalEstimate/Boxes.lean:139:          (fun _ => ENNReal.ofReal (Δ * gaussianPDFReal 0 v 0)) z ∂gaussianReal 0 v :=
+edition1/RationalAbc/LocalEstimate/Boxes.lean:142:          gaussianReal 0 v (Set.Icc (A - Δ - 6 - k) (A - k)) :=
+edition1/RationalAbc/LocalEstimate/Boxes.lean:246:    (gaussianPairs j κ).real (Set.univ.pi S) = ∏ β, ((gaussianReal 0 ((j β + 1) * κ).toNNReal).prod
+edition1/RationalAbc/LocalEstimate/Boxes.lean:247:      (gaussianReal 0 ((j β + 1) * κ).toNNReal)).real (S β) := by
+edition1/RationalAbc/LocalEstimate/Boxes.lean:303:      ((gaussianReal 0 (((level dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition1/RationalAbc/LocalEstimate/Boxes.lean:304:        (gaussianReal 0 (((level dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition1/RationalAbc/LocalEstimate/Boxes.lean:327:        ((gaussianReal 0 (((level dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition1/RationalAbc/LocalEstimate/Boxes.lean:328:          (gaussianReal 0 (((level dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition1/RationalAbc/LocalEstimate/Boxes.lean:333:          ((gaussianReal 0 (((level dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition1/RationalAbc/LocalEstimate/Boxes.lean:334:            (gaussianReal 0 (((level dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition1/RationalAbc/LocalEstimate/Boxes.lean:361:          ((gaussianReal 0 (((level dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition1/RationalAbc/LocalEstimate/Boxes.lean:362:            (gaussianReal 0 (((level dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition1/RationalAbc/LocalEstimate/Boxes.lean:367:          ((gaussianReal 0 (((level dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition1/RationalAbc/LocalEstimate/Boxes.lean:368:            (gaussianReal 0 (((level dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition1/RationalAbc/LocalEstimate/GaussianCouplings.lean:54:    (h : ∀ a : ι → ℝ≥0, ∃ v : ℝ≥0, μ.map (fun x => ∑ i, (a i : ℝ) * x i) = gaussianReal 0 v) (c : ι → ℝ) :
+edition1/RationalAbc/LocalEstimate/GaussianCouplings.lean:55:    μ.map (fun x => ∑ i, c i * x i) = gaussianReal 0 (∑ i, ∑ k, c i * c k * ∫ x, x i * x k ∂μ).toNNReal :=
+edition1/RationalAbc/LocalEstimate/GaussianCouplings.lean:59:    (h : ∀ c : ι → ℝ, μ.map (fun x => ∑ i, c i * x i) = gaussianReal 0 (∑ i, (c i ^ 2).toNNReal * v i)) :
+edition1/RationalAbc/LocalEstimate/GaussianCouplings.lean:60:    μ = Measure.pi fun i => gaussianReal 0 (v i) := by
+edition1/RationalAbc/LocalEstimate/GaussianCouplings.lean:70:  simp only [charFunDual_eq_charFun_map_one, single, gaussianReal_map_const_mul]
+edition1/RationalAbc/LocalEstimate/GaussianCouplings.lean:72:  simp only [charFun_gaussianReal, ← Complex.exp_sum]
+edition1/RationalAbc/LocalEstimate/GaussianCouplings.lean:78:theorem CenteredGaussian.of_law {y : LatticeFiltration L} {v : ℝ≥0} (h : y.distribution = gaussianReal 0 v) : CenteredGaussian y := by
+edition1/RationalAbc/LocalEstimate/GaussianCouplings.lean:82:  have := nullSingletonClass_gaussianReal (μ := 0) (Real.toNNReal_pos.2 pos).ne'
+edition1/RationalAbc/LocalEstimate/GaussianCouplings.lean:149:      ∀ (c : J → ℝ) (b : ℝ), μ.map (fun q => ∑ j, c j * q.1 j + b * q.2) = gaussianReal 0
+edition1/RationalAbc/LocalEstimate/GaussianCouplings.lean:157:  have cone : ∀ a : Option J → ℝ≥0, ∃ v : ℝ≥0, μ.map (fun q => ∑ i, (a i : ℝ) * X i q) = gaussianReal 0 v := by
+edition1/RationalAbc/LocalEstimate/GaussianCouplings.lean:183:    C.ν = Measure.pi fun j => gaussianReal 0 (coneNorm (x j) ^ 2).toNNReal := by
+edition1/RationalAbc/LocalEstimate/PrimeCuts.lean:35:      (ζ E a).distribution = gaussianReal 0 (coneNorm (ζ E a) ^ 2).toNNReal ∧
+edition1/RationalAbc/LocalEstimate/PrimeCuts.lean:63:    have law' : w.distribution = gaussianReal 0 v.toNNReal := by
+edition1/RationalAbc/GaussianHeight.lean:45:theorem integrable_standard_normal_power (n : ℕ) : Integrable (fun z : ℝ => z ^ n) (gaussianReal 0 1) :=
+edition1/RationalAbc/GaussianHeight.lean:49:    ∫ z, z ^ (n + 2) ∂gaussianReal 0 1 = (n + 1) * ∫ z, z ^ n ∂gaussianReal 0 1 := by
+edition1/RationalAbc/GaussianHeight.lean:50:  have dens : ∀ m : ℕ, ∫ z, z ^ m ∂gaussianReal 0 1 =
+edition1/RationalAbc/GaussianHeight.lean:52:    rw [integral_gaussianReal_eq_integral_smul one_ne_zero, ← integral_const_mul]
+edition1/RationalAbc/GaussianHeight.lean:62:    ∫ z, z ^ (2 * k) ∂gaussianReal 0 1 = Nat.doubleFactorial (2 * k - 1) := by
+edition1/RationalAbc/GaussianHeight.lean:79:def tailProbability (d b : ℝ) : ℝ := (ProbabilityTheory.gaussianReal 0 1).real {z | b ≤ d * z}
+edition1/RationalAbc/GaussianHeight.lean:103:def fourthMoment : ℝ := ∫ z, z ^ 4 ∂gaussianReal 0 1
+edition1/RationalAbc/GaussianHeight.lean:106:    b ^ 4 * (gaussianReal 0 1).real s ≤ σ ^ 4 * fourthMoment := by
+edition1/RationalAbc/GaussianHeight.lean:107:  have int : Integrable (fun z : ℝ => z ^ 4) (gaussianReal 0 1) := by
+edition1/RationalAbc/GaussianHeight.lean:108:    have := (memLp_id_gaussianReal (μ := 0) (v := 1) 4).integrable_norm_pow (p := 4) (by norm_num)
+edition1/RationalAbc/GaussianHeight.lean:110:  have h := mul_meas_ge_le_integral_of_nonneg (μ := gaussianReal 0 1) (f := fun z => σ ^ 4 * z ^ 4)
+edition1/RationalAbc/GaussianHeight.lean:122:      Real.binEntropy ((gaussianReal 0 1).real s) * b ^ 2 ≤ 2 * √fourthMoment * σ ^ 2 := fun s hs => by
+edition1/RationalAbc/GaussianHeight.lean:127:    have h' := binEntropy_le_twice_sqrt (measureReal_nonneg (μ := gaussianReal 0 1) (s := s)) measureReal_le_one
+edition1/Edition/P/NumberFields/S/ShiftedWeightValueSeparationPart2.lean:100:  have hnorm : w.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (norm2 w ^ 2).toNNReal :=
+edition1/Edition/P/NumberFields/S/ShiftedWeightValueSeparationPart3.lean:100:  have hnorm : w.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (norm2 w ^ 2).toNNReal :=
+edition1/Edition/P/NumberFields/S/ShiftedWeightValueSeparation.lean:100:  have hnorm : w.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (norm2 w ^ 2).toNNReal :=
+edition1/Edition/P/NumberFields/W/WeightedFiltrationReductionEstimates.lean:102:  have hnorm : w.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (norm2 w ^ 2).toNNReal :=
+edition1/Edition/P/NumberFields/F/FiltrationTruncationAndFrameShears.lean:19:  exact integral_id_gaussianReal
+edition1/Edition/P/NumberFields/F/FiltrationTruncationAndFrameShears.lean:37:  rw [show y.extendedGroupLaw = _ from h, CoordinateModels.CenteredGaussianCombinations.gaussianReal_eq_map_mul (norm2 y),
+edition1/Edition/P/NumberFields/F/FiltrationTruncationAndFrameShears.lean:39:  have bound : ∫ z, max (|norm2 y * z| - A) 0 ^ 2 ∂gaussianReal 0 1 ≤ ∫ z, norm2 y ^ 4 / A ^ 2 * z ^ 4 ∂gaussianReal 0 1 :=
+edition1/Edition/P/NumberFields/F/FiltrationTruncationAndFrameShears.lean:41:      ((integrable_pow_gaussianReal 4).const_mul _) (Filter.Eventually.of_forall fun z => by
+edition1/Edition/P/NumberFields/F/FiltrationTruncationAndFrameShears.lean:45:  have four : ∫ z, z ^ 4 ∂gaussianReal 0 1 = 3 := by
+edition1/Edition/P/NumberFields/F/FrameShearsAndModelPointGeometry.lean:143:  exact integral_id_gaussianReal
+edition1/Edition/P/NumberFields/F/FrameShearsAndModelPointGeometry.lean:162:  rw [show y.extendedGroupLaw = _ from h, CoordinateModels.CenteredGaussianCombinations.gaussianReal_eq_map_mul (norm2 y),
+edition1/Edition/P/NumberFields/F/FrameShearsAndModelPointGeometry.lean:164:  have bound : ∫ z, max (|norm2 y * z| - A) 0 ^ 2 ∂gaussianReal 0 1 ≤ ∫ z,
+edition1/Edition/P/NumberFields/F/FrameShearsAndModelPointGeometry.lean:165:      norm2 y ^ 4 / A ^ 2 * z ^ 4 ∂gaussianReal 0 1 :=
+edition1/Edition/P/NumberFields/F/FrameShearsAndModelPointGeometry.lean:167:      ((integrable_pow_gaussianReal 4).const_mul _) (Filter.Eventually.of_forall fun z => by
+edition1/Edition/P/NumberFields/F/FrameShearsAndModelPointGeometry.lean:171:  have four : ∫ z, z ^ 4 ∂gaussianReal 0 1 = 3 := by
+edition1/Edition/P/NumberFields/F/FiltrationTruncationAndFrameShearsPart3.lean:19:  exact integral_id_gaussianReal
+edition1/Edition/P/NumberFields/F/FiltrationTruncationAndFrameShearsPart3.lean:37:  rw [show y.extendedGroupLaw = _ from h, CoordinateModels.CenteredGaussianCombinations.gaussianReal_eq_map_mul (norm2 y),
+edition1/Edition/P/NumberFields/F/FiltrationTruncationAndFrameShearsPart3.lean:39:  have bound : ∫ z, max (|norm2 y * z| - A) 0 ^ 2 ∂gaussianReal 0 1 ≤ ∫ z, norm2 y ^ 4 / A ^ 2 * z ^ 4 ∂gaussianReal 0 1 :=
+edition1/Edition/P/NumberFields/F/FiltrationTruncationAndFrameShearsPart3.lean:41:      ((integrable_pow_gaussianReal 4).const_mul _) (Filter.Eventually.of_forall fun z => by
+edition1/Edition/P/NumberFields/F/FiltrationTruncationAndFrameShearsPart3.lean:45:  have four : ∫ z, z ^ 4 ∂gaussianReal 0 1 = 3 := by
+edition1/Edition/P/NumberFields/F/FiltrationTruncationAndFrameShearsPart2.lean:19:  exact integral_id_gaussianReal
+edition1/Edition/P/NumberFields/F/FiltrationTruncationAndFrameShearsPart2.lean:37:  rw [show y.extendedGroupLaw = _ from h, CoordinateModels.CenteredGaussianCombinations.gaussianReal_eq_map_mul (norm2 y),
+edition1/Edition/P/NumberFields/F/FiltrationTruncationAndFrameShearsPart2.lean:39:  have bound : ∫ z, max (|norm2 y * z| - A) 0 ^ 2 ∂gaussianReal 0 1 ≤ ∫ z, norm2 y ^ 4 / A ^ 2 * z ^ 4 ∂gaussianReal 0 1 :=
+edition1/Edition/P/NumberFields/F/FiltrationTruncationAndFrameShearsPart2.lean:41:      ((integrable_pow_gaussianReal 4).const_mul _) (Filter.Eventually.of_forall fun z => by
+edition1/Edition/P/NumberFields/F/FiltrationTruncationAndFrameShearsPart2.lean:45:  have four : ∫ z, z ^ 4 ∂gaussianReal 0 1 = 3 := by
+edition1/Edition/P/Zeta/G/GradingConeAndInnerProducts.lean:201:  exact ProbabilityTheory.gaussianReal_absolutelyContinuous 0 hNormSqNeZero Real.volume_singleton
+edition1/Edition/P/ZeroEstimates/G/GaussianDiscretizationDegreeBound.lean:23:  show ∫ z, z ^ (2 * 2) ∂ProbabilityTheory.gaussianReal 0 1 = 3
+edition1/Edition/P/AuxiliaryBounds/G/GaussianTorusOrbitModels.lean:61:def MatchedGenerated {L : Type} [CompleteValuedLattice L] (y : Filtration2 L) : Prop := y.extendedGroupLaw = gaussianReal 0 (norm2 y ^ 2).toNNReal
+edition1/Edition/P/AuxiliaryBounds/G/GenericFiberInterpolationProperties.lean:206:    (component2 W l Z).extendedGroupLaw = (ProbabilityTheory.gaussianReal 0 1).map fun z => l * √(PrimeCoordinates.H Z) * z := by
+edition1/Edition/P/AuxiliaryBounds/G/GenericFiberInterpolationProperties.lean:208:  rw [component2, Filtration2.law_smul, law, ProbabilityTheory.gaussianReal_map_const_mul,
+edition1/Edition/P/AuxiliaryBounds/G/GenericFiberInterpolationProperties.lean:209:    ProbabilityTheory.gaussianReal_map_const_mul, mul_zero, mul_zero]
+edition1/Edition/P/AuxiliaryBounds/N/NondegenerateFamiliesAndWeightedSupport.lean:326:      ProbabilityTheory.integrable_exp_mul_gaussianReal (μ := 0) (v := (H e).toNNReal) (s * ρ)
+edition1/Edition/P/CoordinateModels/P/PlanarGaussianDensityEstimates.lean:49:  rw [gaussianReal_of_var_ne_zero _ (Real.toNNReal_pos.2 (scaled_variance_pos _ hκ)).ne', gaussianPDF_def,
+edition1/Edition/P/CoordinateModels/P/PlanarGaussianDensityEstimates.lean:139:        (gaussianReal 0 ((j β + 1 : ℝ) * κ).toNNReal) :=
+edition1/Edition/P/CoordinateModels/P/PlanarGaussianDensityEstimates.lean:141:        (gaussianReal 0 ((j β + 1 : ℝ) * κ).toNNReal).prod
+edition1/Edition/P/CoordinateModels/P/PlanarGaussianDensityEstimates.lean:142:          (gaussianReal 0 ((j β + 1 : ℝ) * κ).toNNReal)) β)
+edition1/Edition/P/CoordinateModels/P/PlanarGaussianDensityEstimates.lean:143:    have hc := meas_ge_le_variance_div_sq (memLp_id_gaussianReal' (μ := 0)
+edition1/Edition/P/CoordinateModels/P/PlanarGaussianDensityEstimates.lean:145:    rw [variance_id_gaussianReal, Real.coe_toNNReal _ (scaled_variance_pos _ hκ).le] at hc
+edition1/Edition/P/CoordinateModels/P/PlanarGaussianDensityEstimates.lean:149:    simp only [id, integral_id_gaussianReal, sub_zero, Set.mem_setOf_eq]
+edition1/Edition/P/CoordinateModels/Z/ZetaEmbeddingsOfLevelLatticesPart2.lean:56:def MatchedGenerated {L : Type} [CompleteValuedLattice L] (y : Filtration2 L) : Prop := y.extendedGroupLaw = gaussianReal 0 (norm2 y ^ 2).toNNReal
+edition1/Edition/P/CoordinateModels/Z/ZetaEmbeddingsOfLevelLatticesPart3.lean:56:def MatchedGenerated {L : Type} [CompleteValuedLattice L] (y : Filtration2 L) : Prop := y.extendedGroupLaw = gaussianReal 0 (norm2 y ^ 2).toNNReal
+edition1/Edition/P/CoordinateModels/Z/ZetaEmbeddingsOfLevelLattices.lean:56:def MatchedGenerated {L : Type} [CompleteValuedLattice L] (y : Filtration2 L) : Prop := y.extendedGroupLaw = gaussianReal 0 (norm2 y ^ 2).toNNReal
+edition1/Edition/P/CoordinateModels/A/AdaptedGaussianFinitePlaces.lean:25:      (ζ p E a).extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (MetricCone.norm2 (ζ p E a) ^ 2).toNNReal
+edition1/Edition/P/CoordinateModels/A/AdaptedGaussianFinitePlacesPart2.lean:25:      (ζ p E a).extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (MetricCone.norm2 (ζ p E a) ^ 2).toNNReal
+edition1/Edition/P/CoordinateModels/G/GaussianTailAndRegression.lean:18:theorem gaussianReal_Ici_le_exp {v : ℝ≥0} {c s : ℝ} (hc : 0 < c) (hWitness : (v : ℝ) ≤ c) (hs : 0 ≤ s) :
+edition1/Edition/P/CoordinateModels/G/GaussianTailAndRegression.lean:19:    (gaussianReal 0 v).real (Set.Ici s) ≤ Real.exp (-s ^ 2 / (2 * c)) := by
+edition1/Edition/P/CoordinateModels/G/GaussianTailAndRegression.lean:21:    (integrable_exp_mul_gaussianReal _)).trans ?_
+edition1/Edition/P/CoordinateModels/G/GaussianTailAndRegression.lean:22:  rw [mgf_id_gaussianReal, ← Real.exp_add, Real.exp_le_exp]
+edition1/Edition/P/CoordinateModels/G/GaussianTailAndRegression.lean:40:      gaussianReal 0 (∑ i, c i ^ 2 * v i + 2 * b * ∑ i, c i * (r i * v i) + b ^ 2 * N).toNNReal) :
+edition1/Edition/P/CoordinateModels/G/GaussianTailAndRegression.lean:42:      (μ.map Prod.fst).prod (gaussianReal 0 (N - ∑ i, r i ^ 2 * v i).toNNReal) := by
+edition1/Edition/P/CoordinateModels/G/GaussianTailAndRegression.lean:56:  have h0 : μ.map (fun q => ∑ i, c i * q.1 i) = gaussianReal 0 (∑ i, c i ^ 2 * v i).toNNReal := by
+edition1/Edition/P/CoordinateModels/G/GaussianTailAndRegression.lean:68:    h0, gaussianReal_map_const_mul]
+edition1/Edition/P/CoordinateModels/G/GaussianTailAndRegression.lean:69:  simp only [charFun_gaussianReal, ← Complex.exp_add]
+edition1/Edition/P/CoordinateModels/G/GaussianTailAndRegression.lean:80:      gaussianReal 0 (∑ i, c i ^ 2 * v i + 2 * b * ∑ i, c i * (r i * v i) + b ^ 2 * N).toNNReal)
+edition1/Edition/P/CoordinateModels/G/GaussianTailAndRegression.lean:90:        exact mul_le_mul_of_nonneg_right (gaussianReal_Ici_le_exp hw (by simp [hN', hw.le]) hs)
+edition1/Edition/P/CoordinateModels/G/GaussianTailAndRegression.lean:104:theorem map_flat_eq_pi_gaussianReal {B : Type} [Fintype B] (j : B → ℕ) (κ : ℝ) :
+edition1/Edition/P/CoordinateModels/G/GaussianTailAndRegression.lean:105:    (coordinateFamily j κ).map (flat B) = Measure.pi fun q => gaussianReal 0 ((j q.1 + 1) * κ).toNNReal := by
+edition1/Edition/P/CoordinateModels/G/GeometricCellProjections.lean:65:    exact (memLp_id_gaussianReal 2).comp_measurePreserving
+edition1/Edition/P/CoordinateModels/G/GaussianWittRepresentationModels.lean:26:  (gaussianReal 0 ((j β + 1) * κ).toNNReal).prod (gaussianReal 0 ((j β + 1) * κ).toNNReal)
+edition1/Edition/P/CoordinateModels/G/GeometricCellProjectionsPart2.lean:67:  exact ((memLp_id_gaussianReal 2).comp_measurePreserving measurePreserving_fst)
+edition1/Edition/P/CoordinateModels/G/GaussianSumsMatchedGenerated.lean:21:    (h : y.extendedGroupLaw = gaussianReal 0 c) : MatchedGenerated y := by
+edition1/Edition/P/CoordinateModels/G/GaussianSumsMatchedGenerated.lean:23:    rw [Filtration2.norm_sq_eq_integral_sq, h, ← variance_fun_id_gaussianReal (μ := 0) (v := c),
+edition1/Edition/P/CoordinateModels/G/GaussianSumsMatchedGenerated.lean:25:    simp [integral_id_gaussianReal]
+edition1/Edition/P/CoordinateModels/G/GaussianGeometricPointFromFiltrations.lean:93:private theorem flat_measure_eq_gaussian_product : d.flattenedMeasureLattice.ν = Measure.pi fun q => gaussianReal 0 ((j q.1 + 1) * κ).toNNReal := by
+edition1/Edition/P/CoordinateModels/G/GaussianGeometricPointFromFiltrations.lean:98:theorem extendedGroupLaw : d.C.ν = coordinateFamily j κ := (flat σ).map_measurableEquiv_injective (d.flat_measure_eq_gaussian_product.trans (map_flat_eq_pi_gaussianReal j κ).symm)
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSums.lean:21:    (h : ∀ a : ι → ℝ≥0, ∃ v : ℝ≥0, μ.map (fun x => ∑ i, (a i : ℝ) * x i) = gaussianReal 0 v)
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSums.lean:23:      gaussianReal 0 (∑ i, ∑ k, c i * c k * ∫ x, x i * x k ∂μ).toNNReal := by
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSums.lean:28:      μ.map (fun x => ∑ i, c i * x i) = gaussianReal 0 (∑ i, (c i ^ 2).toNNReal * v i)) :
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSums.lean:29:    μ = Measure.pi fun i => gaussianReal 0 (v i) := by
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSums.lean:40:  simp_rw [charFunDual_eq_charFun_map_one, hc, hL, h, charFun_map_mul, charFun_gaussianReal,
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSums.lean:48:theorem MatchedGenerated.of_eventually_measure_eq {y : Filtration2 L} {v : ℝ≥0} (h : y.extendedGroupLaw = gaussianReal 0 v) : MatchedGenerated y := by
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSums.lean:49:  have hNormYSqEqV : norm2 y ^ 2 = v := by rw [Filtration2.norm_sq_eq_integral_sq, h, CenteredGaussianCombinations.integral_sq_gaussianReal_zero]
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSums.lean:54:  have := nullSingletonClass_gaussianReal (μ := 0) this
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSums.lean:62:  have hm := memLp_id_gaussianReal (μ := 0) (v := 1) ((2 * k : ℕ) : ℝ≥0)
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSums.lean:64:  rw [h, ← Real.sq_sqrt (sq_nonneg (norm2 y)), Real.sqrt_sq (normOf_nonneg y), CenteredGaussianCombinations.gaussianReal_eq_map_mul,
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSums.lean:144:      ∀ (c : J → ℝ) (b : ℝ), μ.map (fun q => ∑ j, c j * q.1 j + b * q.2) = gaussianReal 0
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSums.lean:156:      μ.map (fun q => ∑ i, (a i : ℝ) * X i q) = gaussianReal 0 v := fun a => by
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSums.lean:185:    C.ν = Measure.pi fun j => gaussianReal 0 (norm2 (x j) ^ 2).toNNReal := by
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSums.lean:189:      C.ν.map (fun q => ∑ j, (a j : ℝ) * q j) = gaussianReal 0 v := fun a => by
+edition1/Edition/P/CoordinateModels/G/GaussianWeightedSupportFiltrations.lean:20:    ℝ≥0} (h : y.extendedGroupLaw = gaussianReal 0 c) :
+edition1/Edition/P/CoordinateModels/G/GaussianWeightedSupportFiltrations.lean:22:  have var : ∫ a, a ^ 2 ∂gaussianReal 0 c = c := by
+edition1/Edition/P/CoordinateModels/G/GaussianWeightedSupportFiltrations.lean:23:    simpa [variance_eq_integral measurable_id.aemeasurable] using variance_id_gaussianReal (μ := 0) (v := c)
+edition1/Edition/P/CoordinateModels/G/GaussianProductMeasureEstimates.lean:44:  have h₁ : ∀ i : ℕ, (gaussianReal 0 ((i + 1) * κ).toNNReal).prod (gaussianReal 0 ((i + 1) * κ).toNNReal) =
+edition1/Edition/P/CoordinateModels/G/GaussianProductMeasureEstimates.lean:46:    rw [gaussianReal_of_var_ne_zero _ (hScaleNeZero i),
+edition1/Edition/P/CoordinateModels/G/GaussianProductMeasureEstimates.lean:149:    have hmp : MeasurePreserving (fun ω : logT B => (ω β).2) (coordinateFamily j κ) (gaussianReal 0 ((j β + 1) * κ).toNNReal) :=
+edition1/Edition/P/CoordinateModels/G/GaussianProductMeasureEstimates.lean:151:    have hch := meas_ge_le_variance_div_sq (memLp_id_gaussianReal (μ := 0) (v := ((j β + 1) * κ).toNNReal) 2) hR
+edition1/Edition/P/CoordinateModels/G/GaussianProductMeasureEstimates.lean:152:    rw [variance_id_gaussianReal, Real.coe_toNNReal _ hWitness.le] at hch
+edition1/Edition/P/CoordinateModels/G/GaussianSumsMatchedGeneratedPart2.lean:21:    (h : y.extendedGroupLaw = gaussianReal 0 c) : MatchedGenerated y := by
+edition1/Edition/P/CoordinateModels/G/GaussianSumsMatchedGeneratedPart2.lean:23:    rw [Filtration2.norm_sq_eq_integral_sq, h, ← variance_fun_id_gaussianReal (μ := 0) (v := c),
+edition1/Edition/P/CoordinateModels/G/GaussianSumsMatchedGeneratedPart2.lean:25:    simp [integral_id_gaussianReal]
+edition1/Edition/P/CoordinateModels/G/GaussianLawOfShearedFiltration.lean:98:    d.flattenedMeasureLattice.ν = Measure.pi fun q => gaussianReal 0 ((j q.1 + 1) * κ).toNNReal := by
+edition1/Edition/P/CoordinateModels/G/GaussianLawOfShearedFiltration.lean:104:  rw [← (flat σ).map_symm_map (μ := coordinateFamily j κ), map_flat_eq_pi_gaussianReal, ← d.flat_measure_eq_gaussian_product]
+edition1/Edition/P/CoordinateModels/G/GaussianResidualAndTailBounds.lean:17:theorem gaussianReal_Ici_le_exp {v : ℝ≥0} {c s : ℝ} (hc : 0 < c) (hWitness : (v : ℝ) ≤ c) (hs : 0 ≤ s) :
+edition1/Edition/P/CoordinateModels/G/GaussianResidualAndTailBounds.lean:18:    (gaussianReal 0 v).real (Set.Ici s) ≤ Real.exp (-s ^ 2 / (2 * c)) := by
+edition1/Edition/P/CoordinateModels/G/GaussianResidualAndTailBounds.lean:19:  have hGaussTail := measure_ge_le_exp_mul_mgf (μ := gaussianReal 0 v) (X := id) (t := s / c) s (by positivity)
+edition1/Edition/P/CoordinateModels/G/GaussianResidualAndTailBounds.lean:20:    (integrable_exp_mul_gaussianReal _)
+edition1/Edition/P/CoordinateModels/G/GaussianResidualAndTailBounds.lean:21:  rw [mgf_id_gaussianReal, ← Real.exp_add] at hGaussTail
+edition1/Edition/P/CoordinateModels/G/GaussianResidualAndTailBounds.lean:41:      gaussianReal 0 (∑ i, c i ^ 2 * v i + 2 * b * ∑ i, c i * (r i * v i) + b ^ 2 * N).toNNReal) :
+edition1/Edition/P/CoordinateModels/G/GaussianResidualAndTailBounds.lean:43:      (μ.map Prod.fst).prod (gaussianReal 0 (N - ∑ i, r i ^ 2 * v i).toNNReal) := by
+edition1/Edition/P/CoordinateModels/G/GaussianResidualAndTailBounds.lean:63:    law, law, var, gaussianReal_map_const_mul]
+edition1/Edition/P/CoordinateModels/G/GaussianResidualAndTailBounds.lean:64:  simp only [charFun_gaussianReal, ← Complex.exp_add]
+edition1/Edition/P/CoordinateModels/G/GaussianResidualAndTailBounds.lean:73:      gaussianReal 0 (∑ i, c i ^ 2 * v i + 2 * b * ∑ i, c i * (r i * v i) + b ^ 2 * N).toNNReal)
+edition1/Edition/P/CoordinateModels/G/GaussianResidualAndTailBounds.lean:82:  exact mul_le_mul_of_nonneg_right (gaussianReal_Ici_le_exp hw ((Real.coe_toNNReal _ (sub_nonneg.2 hN)).trans_le hN') hs)
+edition1/Edition/P/CoordinateModels/G/GaussianResidualAndTailBounds.lean:96:theorem map_flat_eq_pi_gaussianReal {B : Type} [Fintype B] (j : B → ℕ) (κ : ℝ) :
+edition1/Edition/P/CoordinateModels/G/GaussianResidualAndTailBounds.lean:97:    (coordinateFamily j κ).map (flat B) = Measure.pi fun q => gaussianReal 0 ((j q.1 + 1) * κ).toNNReal := by
+edition1/Edition/P/CoordinateModels/G/GaussianLawsFromMatchedCombinations.lean:21:    (h : ∀ a : ι → ℝ≥0, ∃ v : ℝ≥0, μ.map (fun x => ∑ i, (a i : ℝ) * x i) = gaussianReal 0 v) (c : ι → ℝ) :
+edition1/Edition/P/CoordinateModels/G/GaussianLawsFromMatchedCombinations.lean:22:    μ.map (fun x => ∑ i, c i * x i) = gaussianReal 0 (∑ i, ∑ k, c i * c k * ∫ x, x i * x k ∂μ).toNNReal :=
+edition1/Edition/P/CoordinateModels/G/GaussianLawsFromMatchedCombinations.lean:26:    (h : ∀ c : ι → ℝ, μ.map (fun x => ∑ i, c i * x i) = gaussianReal 0 (∑ i, (c i ^ 2).toNNReal * v i)) :
+edition1/Edition/P/CoordinateModels/G/GaussianLawsFromMatchedCombinations.lean:27:    μ = Measure.pi fun i => gaussianReal 0 (v i) := by
+edition1/Edition/P/CoordinateModels/G/GaussianLawsFromMatchedCombinations.lean:37:  simp only [charFunDual_eq_charFun_map_one, single, gaussianReal_map_const_mul]
+edition1/Edition/P/CoordinateModels/G/GaussianLawsFromMatchedCombinations.lean:39:  simp only [charFun_gaussianReal, ← Complex.exp_sum]
+edition1/Edition/P/CoordinateModels/G/GaussianLawsFromMatchedCombinations.lean:45:theorem MatchedGenerated.of_eventually_measure_eq {y : Filtration2 L} {v : ℝ≥0} (h : y.extendedGroupLaw = gaussianReal 0 v) : MatchedGenerated y := by
+edition1/Edition/P/CoordinateModels/G/GaussianLawsFromMatchedCombinations.lean:46:  rw [MatchedGenerated, Filtration2.norm_sq_eq_integral_sq, h, CenteredGaussianCombinations.integral_sq_gaussianReal_zero, Real.toNNReal_coe]
+edition1/Edition/P/CoordinateModels/G/GaussianLawsFromMatchedCombinations.lean:49:  have := nullSingletonClass_gaussianReal (μ := 0) (Real.toNNReal_pos.2 pos).ne'
+edition1/Edition/P/CoordinateModels/G/GaussianLawsFromMatchedCombinations.lean:54:  rw [h, CenteredGaussianCombinations.gaussianReal_eq_map_mul, integrable_map_measure (by fun_prop) (by fun_prop),
+edition1/Edition/P/CoordinateModels/G/GaussianLawsFromMatchedCombinations.lean:57:  exact ⟨(integrable_pow_gaussianReal _).const_mul _, (mul_comm _ _).le⟩
+edition1/Edition/P/CoordinateModels/G/GaussianLawsFromMatchedCombinations.lean:116:      ∀ (c : J → ℝ) (b : ℝ), μ.map (fun q => ∑ j, c j * q.1 j + b * q.2) = gaussianReal 0
+edition1/Edition/P/CoordinateModels/G/GaussianLawsFromMatchedCombinations.lean:124:  have cone : ∀ a : Option J → ℝ≥0, ∃ v : ℝ≥0, μ.map (fun q => ∑ i, (a i : ℝ) * X i q) = gaussianReal 0 v := by
+edition1/Edition/P/CoordinateModels/G/GaussianLawsFromMatchedCombinations.lean:150:    C.ν = Measure.pi fun j => gaussianReal 0 (norm2 (x j) ^ 2).toNNReal := by
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSumsPart2.lean:21:    (h : ∀ a : ι → ℝ≥0, ∃ v : ℝ≥0, μ.map (fun x => ∑ i, (a i : ℝ) * x i) = gaussianReal 0 v)
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSumsPart2.lean:23:      gaussianReal 0 (∑ i, ∑ k, c i * c k * ∫ x, x i * x k ∂μ).toNNReal := by
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSumsPart2.lean:28:      μ.map (fun x => ∑ i, c i * x i) = gaussianReal 0 (∑ i, (c i ^ 2).toNNReal * v i)) :
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSumsPart2.lean:29:    μ = Measure.pi fun i => gaussianReal 0 (v i) := by
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSumsPart2.lean:40:  simp_rw [charFunDual_eq_charFun_map_one, hc, hL, h, charFun_map_mul, charFun_gaussianReal,
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSumsPart2.lean:48:theorem MatchedGenerated.of_eventually_measure_eq {y : Filtration2 L} {v : ℝ≥0} (h : y.extendedGroupLaw = gaussianReal 0 v) : MatchedGenerated y := by
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSumsPart2.lean:49:  have hNormYSqEqV : norm2 y ^ 2 = v := by rw [Filtration2.norm_sq_eq_integral_sq, h, CenteredGaussianCombinations.integral_sq_gaussianReal_zero]
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSumsPart2.lean:54:  have := nullSingletonClass_gaussianReal (μ := 0) this
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSumsPart2.lean:62:  have hm := memLp_id_gaussianReal (μ := 0) (v := 1) ((2 * k : ℕ) : ℝ≥0)
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSumsPart2.lean:64:  rw [h, ← Real.sq_sqrt (sq_nonneg (norm2 y)), Real.sqrt_sq (normOf_nonneg y), CenteredGaussianCombinations.gaussianReal_eq_map_mul,
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSumsPart2.lean:144:      ∀ (c : J → ℝ) (b : ℝ), μ.map (fun q => ∑ j, c j * q.1 j + b * q.2) = gaussianReal 0
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSumsPart2.lean:156:      μ.map (fun q => ∑ i, (a i : ℝ) * X i q) = gaussianReal 0 v := fun a => by
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSumsPart2.lean:185:    C.ν = Measure.pi fun j => gaussianReal 0 (norm2 (x j) ^ 2).toNNReal := by
+edition1/Edition/P/CoordinateModels/G/GaussianLawsOfFiltrationSumsPart2.lean:189:      C.ν.map (fun q => ∑ j, (a j : ℝ) * q j) = gaussianReal 0 v := fun a => by
+edition1/Edition/P/CoordinateModels/G/GaussianWittRepresentationModelsPart2.lean:26:  (gaussianReal 0 ((j β + 1) * κ).toNNReal).prod (gaussianReal 0 ((j β + 1) * κ).toNNReal)
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:16:theorem integral_sq_gaussianReal_zero (v : ℝ≥0) : ∫ t, t ^ 2 ∂gaussianReal 0 v = v := by
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:17:  have var := variance_fun_id_gaussianReal (μ := 0) (v := v)
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:21:theorem gaussianReal_eq_map_mul (σ : ℝ) : gaussianReal 0 (σ ^ 2).toNNReal = (gaussianReal 0 1).map (σ * ·) := by
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:22:  rw [gaussianReal_map_const_mul, mul_zero, mul_one]
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:29:variable {X : Ω → ℝ} {v : ℝ≥0} (hX : Measurable X) (h : μ.map X = gaussianReal 0 v)
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:33:  have := memLp_id_gaussianReal (μ := 0) (v := v) 2
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:38:  rw [← integral_sq_gaussianReal_zero, ← h, integral_map hX.aemeasurable (by fun_prop)]
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:41:  have := integrable_exp_mul_gaussianReal (μ := 0) (v := v) t
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:46:  have := congrFun (mgf_id_gaussianReal (μ := 0) (v := v)) 1
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:64:    (h : ∀ a b : ℝ≥0, ∃ v : ℝ≥0, ν.map (fun p => (a : ℝ) * p.1 + b * p.2) = gaussianReal 0 v) (s t : ℝ) :
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:65:    ∃ v : ℝ≥0, ν.map (fun p => s * p.1 + t * p.2) = gaussianReal 0 v := by
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:98:  rw [← Measure.map_id (μ := gaussianReal 0 _)]
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:101:  rw [mgf_id_gaussianReal, mgf]
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:108:  (h : ∀ a : ι → ℝ≥0, ∃ v : ℝ≥0, μ.map (fun ω => ∑ i, (a i : ℝ) * X i ω) = gaussianReal 0 v)
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:111:theorem exists_gaussian_linear_combination (c : ι → ℝ) : ∃ v : ℝ≥0, μ.map (fun ω => ∑ i, c i * X i ω) = gaussianReal 0 v := by
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:115:      (μ.map pair).map (fun p => (a : ℝ) * p.1 + b * p.2) = gaussianReal 0 v := fun a b => by
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinations.lean:132:    gaussianReal 0 (∑ i, ∑ k, c i * c k * ∫ ω, X i ω * X k ω ∂μ).toNNReal := by
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:16:theorem integral_sq_gaussianReal_zero (v : ℝ≥0) : ∫ t, t ^ 2 ∂gaussianReal 0 v = v := by
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:17:  have e := variance_fun_id_gaussianReal (μ := 0) (v := v)
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:18:  rw [variance_eq_integral aemeasurable_id', integral_id_gaussianReal] at e
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:20:theorem gaussianReal_eq_map_mul (σ : ℝ) :
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:21:    gaussianReal 0 (σ ^ 2).toNNReal = (gaussianReal 0 1).map (σ * ·) := by
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:22:  rw [gaussianReal_map_const_mul, mul_zero, mul_one]
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:28:variable {X : Ω → ℝ} {v : ℝ≥0} (hX : Measurable X) (h : μ.map X = gaussianReal 0 v)
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:31:  have e := memLp_id_gaussianReal' (μ := 0) (v := v) 2 ENNReal.ofNat_ne_top
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:35:  rw [← integral_sq_gaussianReal_zero, ← h, integral_map hX.aemeasurable (by fun_prop)]
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:37:  have e := integrable_exp_mul_gaussianReal (μ := 0) (v := v) t
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:44:  simpa [mgf] using congrFun (mgf_fun_id_gaussianReal (μ := 0) (v := v)) 1
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:57:    (h : ∀ a b : ℝ≥0, ∃ v : ℝ≥0, ν.map (fun p => (a : ℝ) * p.1 + b * p.2) = gaussianReal 0 v)
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:59:    ∃ v : ℝ≥0, ν.map (fun p => s * p.1 + t * p.2) = gaussianReal 0 v := by
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:62:      ∃ v : ℝ≥0, ν.map (fun p => a * p.1 + b * p.2) = gaussianReal 0 v := fun a b ha hb => by
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:90:  have e := map_eq_of_mgf_eq (μ' := gaussianReal 0 (∫ p, (s * p.1 + t * p.2) ^ 2 ∂ν).toNNReal)
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:96:  rw [mgf_id_gaussianReal, Real.coe_toNNReal _ (integral_nonneg fun p => sq_nonneg _), hIntegralSqEq]
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:103:  (h : ∀ a : ι → ℝ≥0, ∃ v : ℝ≥0, μ.map (fun ω => ∑ i, (a i : ℝ) * X i ω) = gaussianReal 0 v)
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:106:    ∃ v : ℝ≥0, μ.map (fun ω => ∑ i, c i * X i ω) = gaussianReal 0 v := by
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:111:      (μ.map P).map (fun p => (a : ℝ) * p.1 + b * p.2) = gaussianReal 0 v := fun a b => by
+edition1/Edition/P/CoordinateModels/C/CenteredGaussianLinearCombinationsPart2.lean:125:    gaussianReal 0 (∑ i, ∑ k, c i * c k * ∫ ω, X i ω * X k ω ∂μ).toNNReal := by
+edition1/Edition/P/PrimeCoordinates/P/PartitionElementsAndEntropy.lean:45:theorem partitionElement_law_gaussian {Z : SampleDomain → Γ} (h : Loc Z) : (partitionValue W Z).extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (H Z).toNNReal := by
+edition1/Edition/P/PrimeCoordinates/P/PartitionElementsAndEntropy.lean:47:  have map := ProbabilityTheory.gaussianReal_map_const_mul (μ := 0) (v := 1) (PartitionPath.F (Setoid.ker Z)).norm
+edition1/Edition/P/PrimeCoordinates/P/PartitionElementsAndEntropyGeometry.lean:75:    (partitionValue W Z).extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (H Z).toNNReal := by
+edition1/Edition/P/PrimeCoordinates/P/PartitionElementsAndEntropyGeometry.lean:82:    ProbabilityTheory.gaussianReal_map_const_mul, mul_zero]
+edition1/Edition/P/PrimeCoordinates/W/WeightedSupportSystemOrthogonalityPart2.lean:296:      ProbabilityTheory.integrable_exp_mul_gaussianReal (μ := 0) (v := (H e).toNNReal) (s * ρ)
+edition1/Edition/P/PrimeCoordinates/W/WeightedSupportsOfIndependentCoordinates.lean:217:    simpa only [Function.comp_def, ← mul_assoc] using ProbabilityTheory.integrable_exp_mul_gaussianReal (s * ϱ)
+edition1/Edition/P/PrimeCoordinates/W/WeightedSupportSystemOrthogonality.lean:296:      ProbabilityTheory.integrable_exp_mul_gaussianReal (μ := 0) (v := (H e).toNNReal) (s * ρ)
+edition1/Edition/P/PrimeCoordinates/F/FiltrationBoundsAndGaussianTruncation.lean:145:  have hm : AEMeasurable (fun z : ℝ => x.norm * z) (ProbabilityTheory.gaussianReal 0 1) :=
+edition1/Edition/P/PrimeCoordinates/F/FiltrationBoundsAndGaussianTruncation.lean:147:  have hGaussianMapEq : (W.F x).extendedGroupLaw = (ProbabilityTheory.gaussianReal 0 1).map fun z => x.norm * z :=
+edition1/Edition/P/PrimeCoordinates/F/FiltrationBoundsAndGaussianTruncation.lean:156:      (integrable_pow_gaussianReal (2 * k)).const_mul (x.norm ^ (2 * k))
+edition1/Edition/P/PrimeCoordinates/G/GaussianIndependenceAndCenteredIndicators.lean:23:private abbrev γ₂ : Measure (ℝ × ℝ) := (gaussianReal 0 1).prod (gaussianReal 0 1)
+edition1/Edition/P/PrimeCoordinates/G/GaussianIndependenceAndCenteredIndicators.lean:32:  have hMemLp : MemLp (fun t : ℝ => t) 2 (gaussianReal 0 1) := memLp_id_gaussianReal 2
+edition1/Edition/P/PrimeCoordinates/G/GaussianIndependenceAndCenteredIndicators.lean:33:  have int : Integrable (fun t : ℝ => t) (gaussianReal 0 1) := hMemLp.integrable one_le_two
+edition1/Edition/P/PrimeCoordinates/G/GaussianIndependenceAndCenteredIndicators.lean:34:  have sq : ∫ t, t ^ 2 ∂gaussianReal 0 1 = 1 := by
+edition1/Edition/P/PrimeCoordinates/G/GaussianIndependenceAndCenteredIndicators.lean:35:    simpa [variance_eq_integral measurable_id.aemeasurable] using variance_id_gaussianReal (μ := 0) (v := 1)
+edition1/Edition/P/PrimeCoordinates/G/GaussianTruncationAndFiltrationBounds.lean:125:  have law : (W.F x).extendedGroupLaw = (ProbabilityTheory.gaussianReal 0 1).map fun z => x.norm * z := by
+edition1/Edition/P/PrimeCoordinates/G/GaussianTruncationAndFiltrationBounds.lean:132:  exact ⟨(integrable_pow_gaussianReal _).const_mul _, (mul_comm _ _).le⟩
+edition1/Edition/P/PrimeCoordinates/G/GaussianIndependenceCenteredIndicators.lean:29:private abbrev γ₂ : Measure (ℝ × ℝ) := (gaussianReal 0 1).prod (gaussianReal 0 1)
+edition1/Edition/P/PrimeCoordinates/G/GaussianIndependenceCenteredIndicators.lean:31:private theorem integral_sq_gaussian_eq_one : ∫ t, t ^ 2 ∂(gaussianReal 0 1) = 1 := by
+edition1/Edition/P/PrimeCoordinates/G/GaussianIndependenceCenteredIndicators.lean:33:    variance_fun_id_gaussianReal (μ := 0) (v := 1)
+edition1/Edition/P/PrimeCoordinates/G/GaussianIndependenceCenteredIndicators.lean:36:  have hIntSq : Integrable (fun t : ℝ => t ^ 2) (gaussianReal 0 1) :=
+edition1/Edition/P/PrimeCoordinates/G/GaussianIndependenceCenteredIndicators.lean:37:    (memLp_id_gaussianReal 2).integrable_sq
+edition1/Edition/P/PrimeCoordinates/G/GaussianIndependenceCenteredIndicators.lean:38:  have hIntId : Integrable (fun t : ℝ => t) (gaussianReal 0 1) :=
+edition1/Edition/P/PrimeCoordinates/G/GaussianIndependenceCenteredIndicators.lean:39:    (memLp_id_gaussianReal 1).integrable le_rfl
+edition1/Edition/P/PrimeCoordinates/G/GaussianIndependenceCenteredIndicators.lean:40:  have c : Integrable (fun _ : ℝ => (1 : ℝ)) (gaussianReal 0 1) := integrable_const 1
+edition1/Edition/P/PrimeCoordinates/G/GaussianIndependenceCenteredIndicators.lean:52:    integral_id_gaussianReal]
+edition1/Edition/P/Arithmetic/S/ShearedResiduesAndStepEstimatesPart2.lean:127:  have hnorm : w.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (norm2 w ^ 2).toNNReal := hex.normal _ _ hKernelProp
+edition1/Edition/P/Arithmetic/S/ShearedResiduesAndStepEstimates.lean:127:  have hnorm : w.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (norm2 w ^ 2).toNNReal := hex.normal _ _ hKernelProp
+edition1/Edition/P/Arithmetic/S/ScaledGaussianTailLipschitzBoundPart2.lean:15:    gaussianReal 0 1 (Ico a a') ≤ ENNReal.ofReal ((Real.sqrt (2 * Real.pi))⁻¹ * (a' - a)) := by
+edition1/Edition/P/Arithmetic/S/ScaledGaussianTailLipschitzBoundPart2.lean:16:  rw [gaussianReal_apply 0 one_ne_zero]
+edition1/Edition/P/Arithmetic/S/ScaledGaussianTailLipschitzBoundPart2.lean:35:  have split : gaussianReal 0 1 (Ici (b / d)) =
+edition1/Edition/P/Arithmetic/S/ScaledGaussianTailLipschitzBoundPart2.lean:36:      gaussianReal 0 1 (Ico (b / d) (b' / d)) + gaussianReal 0 1 (Ici (b' / d)) := by
+edition1/Edition/P/Arithmetic/S/ScaledGaussianTailLipschitzBoundPart2.lean:40:      (gaussianReal 0 1 (Ico (b / d) (b' / d))).toReal := by
+edition1/Edition/P/Arithmetic/S/ScaledGaussianTailLipschitzBoundPart3.lean:15:    gaussianReal 0 1 (Ico a a') ≤ ENNReal.ofReal ((Real.sqrt (2 * Real.pi))⁻¹ * (a' - a)) := by
+edition1/Edition/P/Arithmetic/S/ScaledGaussianTailLipschitzBoundPart3.lean:16:  rw [gaussianReal_apply 0 one_ne_zero]
+edition1/Edition/P/Arithmetic/S/ScaledGaussianTailLipschitzBoundPart3.lean:35:  have split : gaussianReal 0 1 (Ici (b / d)) =
+edition1/Edition/P/Arithmetic/S/ScaledGaussianTailLipschitzBoundPart3.lean:36:      gaussianReal 0 1 (Ico (b / d) (b' / d)) + gaussianReal 0 1 (Ici (b' / d)) := by
+edition1/Edition/P/Arithmetic/S/ScaledGaussianTailLipschitzBoundPart3.lean:40:      (gaussianReal 0 1 (Ico (b / d) (b' / d))).toReal := by
+edition1/Edition/P/Arithmetic/S/ScaledGaussianTailLipschitzBound.lean:15:    gaussianReal 0 1 (Ico a a') ≤ ENNReal.ofReal ((Real.sqrt (2 * Real.pi))⁻¹ * (a' - a)) := by
+edition1/Edition/P/Arithmetic/S/ScaledGaussianTailLipschitzBound.lean:16:  rw [gaussianReal_apply 0 one_ne_zero]
+edition1/Edition/P/Arithmetic/S/ScaledGaussianTailLipschitzBound.lean:35:  have split : gaussianReal 0 1 (Ici (b / d)) =
+edition1/Edition/P/Arithmetic/S/ScaledGaussianTailLipschitzBound.lean:36:      gaussianReal 0 1 (Ico (b / d) (b' / d)) + gaussianReal 0 1 (Ici (b' / d)) := by
+edition1/Edition/P/Arithmetic/S/ScaledGaussianTailLipschitzBound.lean:40:      (gaussianReal 0 1 (Ico (b / d) (b' / d))).toReal := by
+edition1/Edition/P/Arithmetic/F/FiltrationStepAndDistanceEstimates.lean:25:  y.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 v → ∀ c : ℝ, val (y.step c) = scaledGaussianTail (Real.sqrt v) c
+edition1/Edition/P/Arithmetic/F/FiltrationStepAndDistanceEstimates.lean:28:  w.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 v → dist x w ≤ e →
+edition1/Edition/P/Arithmetic/F/FiltrationStepAndDistanceEstimates.lean:32:  w.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 v → dist (A.restrictValue P y) w ≤ e →
+edition1/Edition/P/Arithmetic/F/FiltrationStepAndDistanceEstimatesPart2.lean:25:  y.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 v → ∀ c : ℝ, val (y.step c) = scaledGaussianTail (Real.sqrt v) c
+edition1/Edition/P/Arithmetic/F/FiltrationStepAndDistanceEstimatesPart2.lean:28:  w.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 v → dist x w ≤ e →
+edition1/Edition/P/Arithmetic/F/FiltrationStepAndDistanceEstimatesPart2.lean:32:  w.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 v → dist (A.restrictValue P y) w ≤ e →
+edition1/Edition/P/Arithmetic/G/GaussianFiltrationStepEstimates.lean:21:    (law : y.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (d ^ 2).toNNReal) (c : ℝ) :
+edition1/Edition/P/Arithmetic/G/GaussianFiltrationStepEstimates.lean:23:  have scale := ProbabilityTheory.gaussianReal_map_const_mul (μ := 0) (v := 1) d
+edition1/Edition/P/Arithmetic/G/GaussianFiltrationStepComparison.lean:21:    (law : y.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (d ^ 2).toNNReal) (c : ℝ) :
+edition1/Edition/P/Arithmetic/G/GaussianFiltrationStepComparison.lean:23:  have scale := ProbabilityTheory.gaussianReal_map_const_mul (μ := 0) (v := 1) d
+edition1/Edition/P/Arithmetic/G/GaussianFiltrationStepComparisonPart2.lean:21:    (law : y.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (d ^ 2).toNNReal) (c : ℝ) :
+edition1/Edition/P/Arithmetic/G/GaussianFiltrationStepComparisonPart2.lean:23:  have scale := ProbabilityTheory.gaussianReal_map_const_mul (μ := 0) (v := 1) d
+edition1/Edition/P/Arithmetic/G/GaussianStepEstimateStatements.lean:23:  y.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 v → ∀ c : ℝ, val (y.step c) = scaledGaussianTail (Real.sqrt v) c
+edition1/Edition/P/Arithmetic/G/GaussianStepEstimateStatements.lean:27:  w.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 v → dist x w ≤ e →
+edition1/Edition/P/Arithmetic/G/GaussianStepEstimateStatements.lean:32:  w.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 v → dist (A.restrictValue P y) w ≤ e →
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentrationPart2.lean:21:      (gaussianReal 0 ((j β + 1) * κ).toNNReal) (coordinateFamily j κ) := by
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentrationPart2.lean:24:    (fun β : B => (gaussianReal 0 ((j β + 1) * κ).toNNReal).prod
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentrationPart2.lean:25:      (gaussianReal 0 ((j β + 1) * κ).toNNReal)) β
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentrationPart2.lean:35:      (gaussianReal 0 (∑ β ∈ T, ((j β + 1) * κ).toNNReal)) (coordinateFamily j κ) := by
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentrationPart2.lean:43:    simp only [Finset.sum_empty, gaussianReal_zero_var]
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentrationPart2.lean:58:    have hGaussSum := gaussianReal_add_gaussianReal_of_indepFun hindep (has_law_first_coordinate j κ β) ih
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentrationPart2.lean:64:    (gaussianReal 0 v).real (Set.Icc c (c + w)) ≤ (√(2 * Real.pi * v))⁻¹ * w := by
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentrationPart2.lean:65:  rw [Measure.real, gaussianReal_apply_eq_integral _ hWitness,
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:32:    ENNReal.ofReal c * volume s ≤ gaussianReal 0 v s := by
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:33:  rw [gaussianReal_apply 0 hWitness, ← setLIntegral_const]
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:38:    gaussianReal 0 v s ≤ ENNReal.ofReal c * volume s := by
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:39:  rw [gaussianReal_apply 0 hWitness, ← setLIntegral_const]
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:44:      ((gaussianReal 0 v).prod (gaussianReal 0 v)) {q : ℝ × ℝ | A ≤ q.1 + q.2 ∧
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:51:      ENNReal.ofReal (Δ * gaussianPDFReal 0 v (2 * Δ)) ≤ gaussianReal 0 v (Prod.mk z ⁻¹'
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:68:      gaussianReal 0 v (Set.Ioc (A - Δ) (A - 6)) := by
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:80:          gaussianReal 0 v (Set.Ioc (A - Δ) (A - 6)) := by gcongr
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:82:          ∂gaussianReal 0 v := (setLIntegral_const _ _).symm
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:87:    ((gaussianReal 0 v).prod (gaussianReal 0 v)) {q : ℝ × ℝ | A ≤ q.1 + q.2 ∧
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:95:  have hGaussianSectionBound : ∀ z, gaussianReal 0 v (Prod.mk z ⁻¹' {q : ℝ × ℝ | A ≤ q.1 + q.2 ∧
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:117:  have affine_height_linear_forms_le_add_const : gaussianReal 0 v (Set.Icc (A - Δ - 6 - k) (A - k)) ≤
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:126:          (fun _ => ENNReal.ofReal (Δ * gaussianPDFReal 0 v 0)) z ∂gaussianReal 0 v :=
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:129:          gaussianReal 0 v (Set.Icc (A - Δ - 6 - k) (A - k)) :=
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:228:    (coordinateFamily j κ).real (Set.univ.pi S) = ∏ β, ((gaussianReal 0 ((j β + 1) * κ).toNNReal).prod
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:229:      (gaussianReal 0 ((j β + 1) * κ).toNNReal)).real (S β) := by
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:283:      ((gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:284:        (gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:306:        ((gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:307:          (gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:312:          ((gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:313:            (gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:340:          ((gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:341:            (gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:346:          ((gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBoundsPart2.lean:347:            (gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:32:    ENNReal.ofReal c * volume s ≤ gaussianReal 0 v s := by
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:33:  rw [gaussianReal_apply 0 hWitness, ← setLIntegral_const]
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:38:    gaussianReal 0 v s ≤ ENNReal.ofReal c * volume s := by
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:39:  rw [gaussianReal_apply 0 hWitness, ← setLIntegral_const]
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:44:      ((gaussianReal 0 v).prod (gaussianReal 0 v)) {q : ℝ × ℝ | A ≤ q.1 + q.2 ∧
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:51:      ENNReal.ofReal (Δ * gaussianPDFReal 0 v (2 * Δ)) ≤ gaussianReal 0 v (Prod.mk z ⁻¹'
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:68:      gaussianReal 0 v (Set.Ioc (A - Δ) (A - 6)) := by
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:80:          gaussianReal 0 v (Set.Ioc (A - Δ) (A - 6)) := by gcongr
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:82:          ∂gaussianReal 0 v := (setLIntegral_const _ _).symm
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:87:    ((gaussianReal 0 v).prod (gaussianReal 0 v)) {q : ℝ × ℝ | A ≤ q.1 + q.2 ∧
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:95:  have hGaussianSectionBound : ∀ z, gaussianReal 0 v (Prod.mk z ⁻¹' {q : ℝ × ℝ | A ≤ q.1 + q.2 ∧
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:117:  have affine_height_linear_forms_le_add_const : gaussianReal 0 v (Set.Icc (A - Δ - 6 - k) (A - k)) ≤
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:126:          (fun _ => ENNReal.ofReal (Δ * gaussianPDFReal 0 v 0)) z ∂gaussianReal 0 v :=
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:129:          gaussianReal 0 v (Set.Icc (A - Δ - 6 - k) (A - k)) :=
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:228:    (coordinateFamily j κ).real (Set.univ.pi S) = ∏ β, ((gaussianReal 0 ((j β + 1) * κ).toNNReal).prod
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:229:      (gaussianReal 0 ((j β + 1) * κ).toNNReal)).real (S β) := by
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:283:      ((gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:284:        (gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:306:        ((gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:307:          (gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:312:          ((gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:313:            (gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:340:          ((gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:341:            (gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:346:          ((gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition1/Edition/P/PrimeSelection/G/GaussianStripBoxMassBounds.lean:347:            (gaussianReal 0 (((coordLevel dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentration.lean:21:      (gaussianReal 0 ((j β + 1) * κ).toNNReal) (coordinateFamily j κ) := by
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentration.lean:24:    (fun β : B => (gaussianReal 0 ((j β + 1) * κ).toNNReal).prod
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentration.lean:25:      (gaussianReal 0 ((j β + 1) * κ).toNNReal)) β
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentration.lean:35:      (gaussianReal 0 (∑ β ∈ T, ((j β + 1) * κ).toNNReal)) (coordinateFamily j κ) := by
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentration.lean:43:    simp only [Finset.sum_empty, gaussianReal_zero_var]
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentration.lean:58:    have hGaussSum := gaussianReal_add_gaussianReal_of_indepFun hindep (has_law_first_coordinate j κ β) ih
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentration.lean:64:    (gaussianReal 0 v).real (Set.Icc c (c + w)) ≤ (√(2 * Real.pi * v))⁻¹ * w := by
+edition1/Edition/P/PrimeSelection/G/GaussianCoordinateSumConcentration.lean:65:  rw [Measure.real, gaussianReal_apply_eq_integral _ hWitness,
+edition1/Edition/P/Auxiliary/S/SchemeGrowthAndFiltrationModels.lean:84:    ((ProbabilityTheory.gaussianReal 0 1).map fun z => x.norm * z) ?_ (fun b => ?_) ?_
+edition1/Edition/P/Auxiliary/S/SchemeGrowthAndFiltrationModels.lean:86:      ((ProbabilityTheory.memLp_id_gaussianReal 2).const_mul _)
+edition1/Edition/P/Auxiliary/S/SubobjectRelationAndGaussianTail.lean:83:  have hc : gaussianTail σ = fun x => 1 - cdf (gaussianReal 0 1) (x / σ) := by
+edition1/Edition/P/Auxiliary/S/SubobjectRelationAndGaussianTail.lean:87:    have := nullSingletonClass_gaussianReal (μ := 0) one_ne_zero
+edition1/Edition/P/Auxiliary/S/SubobjectRelationAndGaussianTail.lean:90:  have := ((cdf (gaussianReal 0 1)).right_continuous (b / σ)).comp (x := b) (s := Ioi b)
+edition1/Edition/P/Auxiliary/S/StandardGaussianMomentFormulas.lean:16:theorem integrable_pow_gaussianReal (n : ℕ) : Integrable (fun z : ℝ => z ^ n) (gaussianReal 0 1) := by
+edition1/Edition/P/Auxiliary/S/StandardGaussianMomentFormulas.lean:17:  have h0 : (0 : ℝ) ∈ interior (integrableExpSet id (gaussianReal 0 1)) := by
+edition1/Edition/P/Auxiliary/S/StandardGaussianMomentFormulas.lean:18:    simp [integrableExpSet_id_gaussianReal]
+edition1/Edition/P/Auxiliary/S/StandardGaussianMomentFormulas.lean:23:  have h := integrable_pow_gaussianReal n
+edition1/Edition/P/Auxiliary/S/StandardGaussianMomentFormulas.lean:24:  rw [gaussianReal_of_var_ne_zero _ one_ne_zero, integrable_withDensity_iff_integrable_smul'
+edition1/Edition/P/Auxiliary/S/StandardGaussianMomentFormulas.lean:29:    ∫ z, z ^ (n + 2) ∂gaussianReal 0 1 = (n + 1) * ∫ z, z ^ n ∂gaussianReal 0 1 := by
+edition1/Edition/P/Auxiliary/S/StandardGaussianMomentFormulas.lean:30:  simp only [integral_gaussianReal_eq_integral_smul one_ne_zero, smul_eq_mul]
+edition1/Edition/P/Auxiliary/S/StandardGaussianMomentFormulas.lean:50:    ∫ z, z ^ (2 * k) ∂gaussianReal 0 1 = Nat.doubleFactorial (2 * k - 1) := by
+edition1/Edition/P/Auxiliary/S/ScaledPartitionPathLimitFormulas.lean:81:  have hneg : (gaussianReal 0 1).map (fun z : ℝ => -z) = gaussianReal 0 1 := by
+edition1/Edition/P/Auxiliary/S/ScaledPartitionPathLimitFormulas.lean:82:    rw [gaussianReal_map_neg, neg_zero]
+edition1/Edition/P/Auxiliary/S/ScaledPartitionPathLimitFormulas.lean:83:  have hsym : gaussianTail σ b = (gaussianReal 0 1).real {z | σ * z ≤ -b} := by
+edition1/Edition/P/Auxiliary/S/ScaledPartitionPathLimitFormulas.lean:92:  have hatom : (gaussianReal 0 1).real {-b / σ} = 0 := by
+edition1/Edition/P/Auxiliary/S/ScaledPartitionPathLimitFormulas.lean:93:    have := nullSingletonClass_gaussianReal (μ := 0) (v := 1) one_ne_zero
+edition1/Edition/P/Auxiliary/S/ScaledPartitionPathLimitFormulas.lean:95:  calc gaussianTail σ b ≤ (gaussianReal 0 1).real ({z | -b ≤ σ * z}ᶜ ∪ {-b / σ}) := hsym ▸ measureReal_mono hsub
+edition1/Edition/P/Auxiliary/S/ScaledPartitionPathLimitFormulas.lean:96:    _ ≤ (gaussianReal 0 1).real {z | -b ≤ σ * z}ᶜ + (gaussianReal 0 1).real {-b / σ} := measureReal_union_le _ _
+edition1/Edition/P/Auxiliary/S/SubobjectRelationAndGaussianTailPart2.lean:83:  have hc : gaussianTail σ = fun x => 1 - cdf (gaussianReal 0 1) (x / σ) := by
+edition1/Edition/P/Auxiliary/S/SubobjectRelationAndGaussianTailPart2.lean:87:    have := nullSingletonClass_gaussianReal (μ := 0) one_ne_zero
+edition1/Edition/P/Auxiliary/S/SubobjectRelationAndGaussianTailPart2.lean:90:  have := ((cdf (gaussianReal 0 1)).right_continuous (b / σ)).comp (x := b) (s := Ioi b)
+edition1/Edition/P/Auxiliary/S/SteinCharacterizationOfGaussian.lean:197:    μ = gaussianReal 0 c := by
+edition1/Edition/P/Auxiliary/S/SteinCharacterizationOfGaussian.lean:199:  rw [charFun_gaussianReal]
+edition1/Edition/P/Auxiliary/P/PartitionPathsAndAdmissibleFunctionals.lean:190:  ∫ z, max (d * z - ϑ) 0 ∂ProbabilityTheory.gaussianReal 0 1
+edition1/Edition/P/Auxiliary/P/PartitionPathsAndAdmissibleFunctionals.lean:205:  ((ProbabilityTheory.gaussianReal 0 1).prod (ProbabilityTheory.gaussianReal 0 1)).real
+edition1/Edition/P/Auxiliary/P/PrimeReductionFiltrationLimits.lean:226:    (law : y.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (d ^ 2).toNNReal) (c : ℝ) :
+edition1/Edition/P/Auxiliary/P/PrimeReductionFiltrationLimits.lean:228:  have scale := ProbabilityTheory.gaussianReal_map_const_mul (μ := 0) (v := 1) d
+edition1/Edition/P/Auxiliary/P/PrimeReductionFiltrationLimits.lean:236:    (hw : ∀ᶠ p in R.indexedPrimeFilter, (w p).extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (MetricCone.norm2 (w p) ^ 2).toNNReal) :
+edition1/Edition/P/Auxiliary/P/PartitionEntropyNonnegativity.lean:41:  have hGaussianMap : (F x).extendedGroupLaw = (gaussianReal 0 1).map (p * ·) := by
+edition1/Edition/P/Auxiliary/P/PartitionEntropyNonnegativity.lean:51:  rw [Filtration2.mean2, hGaussianMap, gaussianReal_map_const_mul, integral_id_gaussianReal, mul_zero]
+edition1/Edition/P/Auxiliary/P/PrimeReductionLatticeCompatibility.lean:218:    (law : y.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (d ^ 2).toNNReal) (c : ℝ) :
+edition1/Edition/P/Auxiliary/P/PrimeReductionLatticeCompatibility.lean:220:  have hg : ProbabilityTheory.gaussianReal 0 (d ^ 2).toNNReal =
+edition1/Edition/P/Auxiliary/P/PrimeReductionLatticeCompatibility.lean:221:      (ProbabilityTheory.gaussianReal 0 1).map (d * ·) := by
+edition1/Edition/P/Auxiliary/P/PrimeReductionLatticeCompatibility.lean:222:    rw [ProbabilityTheory.gaussianReal_map_const_mul]; congr 1
+edition1/Edition/P/Auxiliary/P/PrimeReductionLatticeCompatibility.lean:233:      (w p).extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (MetricCone.norm2 (w p) ^ 2).toNNReal) :
+edition1/Edition/P/Auxiliary/P/PlanarGaussianPairs.lean:101:def gaussianPair : Measure (ℝ × ℝ) := ((gaussianReal 0 1).prod (gaussianReal 0 1)).map (degree_blockSum_ge p q r)
+edition1/Edition/P/Auxiliary/P/PlanarGaussianPairs.lean:110:      ∫ z, f (p * z.1, q * z.1 + r * z.2) ∂(gaussianReal 0 1).prod (gaussianReal 0 1) := by
+edition1/Edition/P/Auxiliary/P/PlanarGaussianPairs.lean:115:    charFunDual (gaussianReal 0 1) L = cexp (-((L 1 ^ 2 : ℝ) / 2)) := by
+edition1/Edition/P/Auxiliary/P/PlanarGaussianPairs.lean:119:  rw [charFunDual_apply, hCexpLinearEq, ← charFun_apply_real, charFun_gaussianReal]
+edition1/Edition/P/Auxiliary/W/WeightedBivariateGaussianLimit.lean:111:          ∂(ProbabilityTheory.gaussianReal 0 1).prod (ProbabilityTheory.gaussianReal 0 1))) := by
+edition1/Edition/P/Auxiliary/W/WeightedPlanarCentralLimitTheorem.lean:97:          ∂(ProbabilityTheory.gaussianReal 0 1).prod (ProbabilityTheory.gaussianReal 0 1))) := by
+edition1/Edition/P/Auxiliary/I/IntegratedStepDimension.lean:33:def scaledGaussianTail (d b : ℝ) : ℝ := (ProbabilityTheory.gaussianReal 0 1).real {z | b ≤ d * z}
+edition1/Edition/P/Auxiliary/A/AdaptedPathsMomentVanishing.lean:36:  have law : (F x).extendedGroupLaw = (gaussianReal 0 1).map fun z => p * z := Filtration2.extendedGroupLaw_eq_of_tail _ fun a => by
+edition1/Edition/P/Auxiliary/A/AdaptedPathsMomentVanishing.lean:44:  rw [Filtration2.mean2, law, integral_map (by fun_prop) (by fun_prop), integral_const_mul, integral_id_gaussianReal, mul_zero]
+edition1/Edition/P/Auxiliary/R/RelativeRankAndGaussianTailEstimates.lean:74:  have := nullSingletonClass_gaussianReal (μ := 0) (v := 1) one_ne_zero
+edition1/Edition/P/Auxiliary/R/RelativeRankAndGaussianTailEstimates.lean:75:  have tail : ∀ b, gaussianTail σ b = 1 - cdf (gaussianReal 0 1) (b / σ) := fun b => by
+edition1/Edition/P/Auxiliary/R/RelativeRankAndGaussianTailEstimates.lean:80:  have right : ContinuousWithinAt (fun x => cdf (gaussianReal 0 1) (x / σ)) (Ioi b) b :=
+edition1/Edition/P/Auxiliary/R/RelativeRankAndGaussianTailEstimates.lean:81:    ((cdf (gaussianReal 0 1)).right_continuous (b / σ)).comp (f := fun x => x / σ) (by fun_prop)
+edition1/Edition/P/Auxiliary/R/RealizationYieldsDegreeCompatibleModel.lean:86:    ((ProbabilityTheory.gaussianReal 0 1).map fun z => x.norm * z) ?_ (fun a => ?_) ?_
+edition1/Edition/P/Auxiliary/R/RealizationYieldsDegreeCompatibleModel.lean:89:    exact (by exact_mod_cast ProbabilityTheory.memLp_id_gaussianReal (μ := 0) (v := 1) 2 :
+edition1/Edition/P/Auxiliary/G/GaussianPairMeasureContinuity.lean:22:  have := nullSingletonClass_gaussianReal (μ := 0) one_ne_zero
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegralLemmas.lean:18:  have hi : ∀ ϑ, Integrable (fun z => max (d * z - ϑ) 0) (gaussianReal 0 1) := fun ϑ =>
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegralLemmas.lean:19:    ((((memLp_id_gaussianReal 1).integrable le_rfl).const_mul d).sub (integrable_const ϑ)).pos_part
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegralLemmas.lean:24:  simpa using norm_integral_le_of_norm_le_const (μ := gaussianReal 0 1) (ae_of_all _ b)
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegralLemmas.lean:31:  have lim := tendsto_measure_biInter_gt (μ := gaussianReal 0 1) (s := fun ε => {z : ℝ | b - ε ≤ d * z})
+edition1/Edition/P/Auxiliary/G/GaussianFiltrationGramRealization.lean:22:  have sq : Integrable (fun t : ℝ => t ^ 2) (gaussianReal 0 1) := (memLp_id_gaussianReal 2).integrable_sq
+edition1/Edition/P/Auxiliary/G/GaussianFiltrationGramRealization.lean:23:  have one : Integrable (fun t : ℝ => t) (gaussianReal 0 1) := (memLp_id_gaussianReal 2).integrable one_le_two
+edition1/Edition/P/Auxiliary/G/GaussianFiltrationGramRealization.lean:24:  have second : ∫ t : ℝ, t ^ 2 ∂gaussianReal 0 1 = 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianFiltrationGramRealization.lean:25:    simpa [variance_eq_integral measurable_id'.aemeasurable] using variance_fun_id_gaussianReal (μ := 0) (v := 1)
+edition1/Edition/P/Auxiliary/G/GaussianFiltrationGramRealization.lean:60:    ((gaussianReal 0 1).map fun z => √(G j j) * z) ?_ (fun b => ?_) ?_
+edition1/Edition/P/Auxiliary/G/GaussianFiltrationGramRealization.lean:61:  · exact (memLp_map_measure_iff aestronglyMeasurable_id (by fun_prop)).2 ((memLp_id_gaussianReal 2).const_mul _)
+edition1/Edition/P/Auxiliary/G/GaussianLawOfProjectiveFiltration.lean:93:theorem measure_eq_scaled_gaussian (e : E) : (importedProjectiveLevelBound h W e).extendedGroupLaw = (gaussianReal 0 1).map (‖e‖ * ·) := by
+edition1/Edition/P/Auxiliary/G/GaussianLawOfProjectiveFiltration.lean:94:  have := map_eq_of_mgf_eq (μ := (importedProjectiveLevelBound h W e).extendedGroupLaw) (μ' := gaussianReal 0 1) (X := id)
+edition1/Edition/P/Auxiliary/G/GaussianLawOfProjectiveFiltration.lean:102:    integral_id_gaussianReal, mul_zero]
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistance.lean:30:private theorem integrable_pow_four_gaussian : Integrable (fun z : ℝ => z ^ 4) (gaussianReal 0 1) := by
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistance.lean:31:  have := (memLp_id_gaussianReal (μ := 0) (v := 1) 4).integrable_norm_pow (p := 4) (by norm_num)
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistance.lean:34:private theorem gaussian_fourth_moment_le : ∫ z, z ^ 4 ∂gaussianReal 0 1 ≤ 64 := by
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistance.lean:35:  have int := fun t : ℝ => integrable_exp_mul_gaussianReal (μ := 0) (v := 1) t
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistance.lean:36:  have mgf : ∀ t : ℝ, ∫ z, Real.exp (t * z) ∂gaussianReal 0 1 = Real.exp (t ^ 2 / 2) := fun t => by
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistance.lean:37:    simpa [mgf] using congrFun (mgf_fun_id_gaussianReal (μ := 0) (v := 1)) t
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistance.lean:55:    x.extendedGroupLaw = (gaussianReal 0 1).map fun z => σ * z)
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistance.lean:60:  calc ∫ z, max (|σ * z| - ρ) 0 ^ 2 ∂gaussianReal 0 1
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistance.lean:61:      ≤ ∫ z, σ ^ 4 / (16 * ρ ^ 2) * z ^ 4 ∂gaussianReal 0 1 :=
+edition1/Edition/P/Auxiliary/G/GaussianTensorRankFormulasPart2.lean:23:def gaussianExpMax (σ β β' : ℝ) : ℝ := ∫ z, Real.exp (max (σ * z + β) β') ∂gaussianReal 0 1
+edition1/Edition/P/Auxiliary/G/GaussianTensorRankFormulasPart2.lean:25:def gaussianTail (σ b : ℝ) : ℝ := (gaussianReal 0 1).real {z | b ≤ σ * z}
+edition1/Edition/P/Auxiliary/G/GaussianHingeBounds.lean:20:    gaussianHinge d ϑ ≤ (∫ z, Real.exp (d * z) ∂gaussianReal 0 1) * Real.exp (-ϑ) := by
+edition1/Edition/P/Auxiliary/G/GaussianHingeBounds.lean:23:    ((integrable_exp_mul_gaussianReal d).mul_const _) (Eventually.of_forall fun z => ?_)
+edition1/Edition/P/Auxiliary/G/GaussianHingeBounds.lean:31:    (∫ z, Real.exp (d * z) ∂gaussianReal 0 1)
+edition1/Edition/P/Auxiliary/G/GaussianHingeBounds.lean:39:    (∫ z, Real.exp (d * z) ∂gaussianReal 0 1)) anti.measurable.aestronglyMeasurable
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyBounds.lean:37:def gaussianFourthMoment : ℝ := ∫ z, z ^ 4 ∂gaussianReal 0 1
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyBounds.lean:40:    b ^ 4 * (gaussianReal 0 1).real s ≤ σ ^ 4 * gaussianFourthMoment := by
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyBounds.lean:41:  have h4 : MemLp id ((4 : ℕ) : ℝ≥0∞) (gaussianReal 0 1) := by
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyBounds.lean:42:    simpa using memLp_id_gaussianReal (μ := 0) (v := 1) 4
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyBounds.lean:43:  have hint : Integrable (fun z : ℝ => z ^ 4) (gaussianReal 0 1) :=
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyBounds.lean:49:  calc b ^ 4 * (gaussianReal 0 1).real s
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyBounds.lean:50:      ≤ b ^ 4 * (gaussianReal 0 1).real {z | b ^ 4 ≤ σ ^ 4 * z ^ 4} :=
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyBounds.lean:52:    _ ≤ ∫ z, σ ^ 4 * z ^ 4 ∂gaussianReal 0 1 := mul_meas_ge_le_integral_of_nonneg
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyBounds.lean:57:    Real.binEntropy ((gaussianReal 0 1).real s) * b ^ 2 ≤ 2 * √gaussianFourthMoment * σ ^ 2 := by
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyBounds.lean:62:  have hH := binEntropy_le_two_mul_sqrt (q := (gaussianReal 0 1).real s)
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyBounds.lean:73:    rw [show scaledGaussianTail σ b = 1 - (gaussianReal 0 1).real {z : ℝ | b ≤ σ * z}ᶜ by
+edition1/Edition/P/Auxiliary/G/GaussianSteinIdentityAndErrorBounds.lean:161:    (hSteinIdentity : ∀ f f' L, SteinTest f f' L → ∫ x, x * f x ∂μ = c * ∫ x, f' x ∂μ) : μ = gaussianReal 0 c := by
+edition1/Edition/P/Auxiliary/G/GaussianSteinIdentityAndErrorBounds.lean:174:  rw [charFun_gaussianReal, eq_inv_of_mul_eq_one_left const, ← exp_neg]
+edition1/Edition/P/Auxiliary/G/GaussianCoordinateFiltrationLaws.lean:93:    (gaussianReal 0 1).map (‖e‖ * ·) := by
+edition1/Edition/P/Auxiliary/G/GaussianCoordinateFiltrationLaws.lean:101:      integral_id_gaussianReal,
+edition1/Edition/P/Auxiliary/G/GaussianPairMomentsAndCharacteristic.lean:101:def gaussianPair : Measure (ℝ × ℝ) := ((gaussianReal 0 1).prod (gaussianReal 0 1)).map (degree_blockSum_ge p q r)
+edition1/Edition/P/Auxiliary/G/GaussianPairMomentsAndCharacteristic.lean:111:      ∫ z, f (p * z.1, q * z.1 + r * z.2) ∂(gaussianReal 0 1).prod (gaussianReal 0 1) :=
+edition1/Edition/P/Auxiliary/G/GaussianPairMomentsAndCharacteristic.lean:115:    charFunDual (gaussianReal 0 1) L = cexp (-((L 1 ^ 2 : ℝ) / 2)) := by
+edition1/Edition/P/Auxiliary/G/GaussianPairMomentsAndCharacteristic.lean:118:  have : charFunDual (gaussianReal 0 1) L = charFun (gaussianReal 0 1) (L 1) := by
+edition1/Edition/P/Auxiliary/G/GaussianPairMomentsAndCharacteristic.lean:122:  rw [this, charFun_gaussianReal]
+edition1/Edition/P/Auxiliary/G/GaussianMomentLimitsFromPathsPart2.lean:67:  haveI := nullSingletonClass_gaussianReal (μ := 0) one_ne_zero
+edition1/Edition/P/Auxiliary/G/GaussianMomentLimitsFromPathsPart2.lean:68:  have hm : (gaussianReal 0 1).map (fun x => -x) = gaussianReal 0 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianMomentLimitsFromPathsPart2.lean:69:    simpa using gaussianReal_map_neg (μ := 0) (v := 1)
+edition1/Edition/P/Auxiliary/G/GaussianMomentLimitsFromPathsPart2.lean:72:  have h1 : (gaussianReal 0 1).real {-b / σ} = 0 := by simp [Measure.real]
+edition1/Edition/P/Auxiliary/G/GaussianHingeScalingAndTails.lean:17:private theorem integrable_const_mul_gaussian (d : ℝ) : Integrable (fun z => d * z) (gaussianReal 0 1) :=
+edition1/Edition/P/Auxiliary/G/GaussianHingeScalingAndTails.lean:18:  ((memLp_id_gaussianReal 1).integrable (by simp)).const_mul d
+edition1/Edition/P/Auxiliary/G/GaussianHingeScalingAndTails.lean:20:private theorem integrable_gaussian_hinge_integrand (d ϑ : ℝ) : Integrable (fun z => max (d * z - ϑ) 0) (gaussianReal 0 1) :=
+edition1/Edition/P/Auxiliary/G/GaussianHingeScalingAndTails.lean:44:  rw [show φ * scaledGaussianTail d β = ∫ z, {z | β ≤ d * z}.indicator (fun _ => φ) z ∂gaussianReal 0 1 by
+edition1/Edition/P/Auxiliary/G/GaussianHingeScalingAndTails.lean:78:  rw [integral_const_mul, integral_id_gaussianReal, mul_zero]
+edition1/Edition/P/Auxiliary/G/GaussianExpMaxAsymptotics.lean:18:    Real.exp (σ ^ 2 / 2 + β) + ∫ z, max (1 - Real.exp (σ * z + β)) 0 ∂gaussianReal 0 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianExpMaxAsymptotics.lean:19:  have hE : Integrable (fun z => Real.exp (σ * z + β)) (gaussianReal 0 1) := by
+edition1/Edition/P/Auxiliary/G/GaussianExpMaxAsymptotics.lean:21:      (integrable_exp_mul_gaussianReal (μ := 0) (v := 1) σ).mul_const (Real.exp β)
+edition1/Edition/P/Auxiliary/G/GaussianExpMaxAsymptotics.lean:22:  have hm : ∫ z, Real.exp (σ * z + β) ∂gaussianReal 0 1 = Real.exp (σ ^ 2 / 2 + β) := by
+edition1/Edition/P/Auxiliary/G/GaussianExpMaxAsymptotics.lean:23:    have h := congrFun (mgf_fun_id_gaussianReal (μ := 0) (v := 1)) σ
+edition1/Edition/P/Auxiliary/G/GaussianExpMaxAsymptotics.lean:38:      ∫ z, max (1 - Real.exp (Ξ * (σ * z - b))) 0 ∂gaussianReal 0 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianExpMaxAsymptotics.lean:64:  have hpos : 0 < (gaussianReal 0 1).real {z : ℝ | b ≤ σ * z}ᶜ := by
+edition1/Edition/P/Auxiliary/G/GaussianExpMaxAsymptotics.lean:67:    simpa using gaussianReal_absolutelyContinuous' 0 one_ne_zero h
+edition1/Edition/P/Auxiliary/G/GaussianTailsAndIntegralComparison.lean:18:  have int : ∀ ϑ, Integrable (fun z : ℝ => max (d * z - ϑ) 0) (gaussianReal 0 1) := fun ϑ =>
+edition1/Edition/P/Auxiliary/G/GaussianTailsAndIntegralComparison.lean:19:    ((((memLp_id_gaussianReal 1).integrable le_rfl).const_mul d).sub (integrable_const ϑ)).pos_part
+edition1/Edition/P/Auxiliary/G/GaussianTailsAndIntegralComparison.lean:35:  have lim := tendsto_measure_biInter_gt (μ := gaussianReal 0 1) (s := fun ε : ℝ => {z | b - ε ≤ d * z}) (a := 0)
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegrals.lean:18:    Real.exp (σ ^ 2 / 2 + β) + ∫ z, max (1 - Real.exp (σ * z + β)) 0 ∂gaussianReal 0 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegrals.lean:19:  have hint : Integrable (fun z => Real.exp (σ * z + β)) (gaussianReal 0 1) := by
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegrals.lean:20:    simpa only [Real.exp_add] using (integrable_exp_mul_gaussianReal (μ := 0) (v := 1) σ).mul_const _
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegrals.lean:21:  have hGaussianExpIntegral : ∫ z, Real.exp (σ * z + β) ∂gaussianReal 0 1 = Real.exp (σ ^ 2 / 2 + β) := by
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegrals.lean:22:    have h := congrFun (mgf_fun_id_gaussianReal (μ := 0) (v := 1)) σ
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegrals.lean:25:  have hpos : Integrable (fun z => max (1 - Real.exp (σ * z + β)) 0) (gaussianReal 0 1) :=
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegrals.lean:39:  have hlim : 1 - gaussianTail σ b = ∫ z, {z : ℝ | b ≤ σ * z}ᶜ.indicator 1 z ∂gaussianReal 0 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegrals.lean:42:      ∫ z, max (1 - Real.exp (Ξ * σ * z + -(Ξ * b))) 0 ∂gaussianReal 0 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegrals.lean:64:  have h0 := gaussianReal_absolutelyContinuous' 0 one_ne_zero h
+edition1/Edition/P/Auxiliary/G/GaussianPairQuadrantMeasures.lean:71:    ∫ z, f (p * z.1, q * z.1 + r * z.2) ∂(gaussianReal 0 1).prod (gaussianReal 0 1) := by
+edition1/Edition/P/Auxiliary/G/GaussianPairQuadrantMeasures.lean:79:    (gaussianPair p q r).map (fun z => z.1 - z.2) = (gaussianReal 0 1).map fun z => d * z := by
+edition1/Edition/P/Auxiliary/G/GaussianPairQuadrantMeasures.lean:99:  have second : ∫ t : ℝ, t ^ 2 ∂gaussianReal 0 1 = 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianPairQuadrantMeasures.lean:100:    simpa [variance_eq_integral measurable_id'.aemeasurable] using variance_fun_id_gaussianReal (μ := 0) (v := 1)
+edition1/Edition/P/Auxiliary/G/GaussianTensorRankFormulas.lean:23:def gaussianExpMax (σ β β' : ℝ) : ℝ := ∫ z, Real.exp (max (σ * z + β) β') ∂gaussianReal 0 1
+edition1/Edition/P/Auxiliary/G/GaussianTensorRankFormulas.lean:25:def gaussianTail (σ b : ℝ) : ℝ := (gaussianReal 0 1).real {z | b ≤ σ * z}
+edition1/Edition/P/Auxiliary/G/GaussianHingeAndTailIntegrals.lean:18:private theorem integrable_const_mul_gaussian (d : ℝ) : Integrable (fun z => d * z) (gaussianReal 0 1) :=
+edition1/Edition/P/Auxiliary/G/GaussianHingeAndTailIntegrals.lean:19:  (memLp_id_gaussianReal 1).integrable le_rfl |>.const_mul d
+edition1/Edition/P/Auxiliary/G/GaussianHingeAndTailIntegrals.lean:21:private theorem integrable_gaussian_hinge_integrand (d ϑ : ℝ) : Integrable (fun z => max (d * z - ϑ) 0) (gaussianReal 0 1) :=
+edition1/Edition/P/Auxiliary/G/GaussianHingeAndTailIntegrals.lean:66:  rw [integral_const_mul, integral_id_gaussianReal, mul_zero]
+edition1/Edition/P/Auxiliary/G/GaussianHingeIdentification.lean:21:private theorem integrable_const_mul_gaussian2 (d : ℝ) : Integrable (fun z => d * z) (gaussianReal 0 1) :=
+edition1/Edition/P/Auxiliary/G/GaussianHingeIdentification.lean:22:  (memLp_id_gaussianReal 1).integrable le_rfl |>.const_mul d
+edition1/Edition/P/Auxiliary/G/GaussianHingeIdentification.lean:24:private theorem integral_neg_pos_part_eq_hinge (d ϑ : ℝ) : ∫ z, max (-(d * z) - ϑ) 0 ∂gaussianReal 0 1 = gaussianHinge d ϑ := by
+edition1/Edition/P/Auxiliary/G/GaussianHingeIdentification.lean:25:  have sym : (gaussianReal 0 1).map (fun z : ℝ => -z) = gaussianReal 0 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianHingeIdentification.lean:26:    simpa using gaussianReal_map_neg (μ := 0) (v := 1)
+edition1/Edition/P/Auxiliary/G/GaussianHingeIdentification.lean:37:  have second : ∫ t : ℝ, t ^ 2 ∂gaussianReal 0 1 = 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianHingeIdentification.lean:38:    simpa [variance_eq_integral measurable_id'.aemeasurable] using variance_fun_id_gaussianReal (μ := 0) (v := 1)
+edition1/Edition/P/Auxiliary/G/GaussianHingeIdentification.lean:54:    y.extendedGroupLaw = (gaussianReal 0 1).map fun z => d * z := by
+edition1/Edition/P/Auxiliary/G/GaussianHingeIdentification.lean:59:theorem gaussian_map_Ici_eq (d b : ℝ) : ((gaussianReal 0 1).map fun z => d * z).real (Ici b) = scaledGaussianTail d b :=
+edition1/Edition/P/Auxiliary/G/GaussianHingeIdentification.lean:62:theorem gaussian_map_singleton_eq_zero {d : ℝ} (hd : d ≠ 0) (b : ℝ) : ((gaussianReal 0 1).map fun z => d * z) {b} = 0 := by
+edition1/Edition/P/Auxiliary/G/GaussianHingeIdentification.lean:63:  have := nullSingletonClass_gaussianReal (μ := 0) (v := 1) one_ne_zero
+edition1/Edition/P/Auxiliary/G/GaussianPartitionPathIdentities.lean:24:theorem gaussianPair_map_fst (p q r : ℝ) : (gaussianPair p q r).map Prod.fst = (gaussianReal 0 1).map fun z => p * z := by
+edition1/Edition/P/Auxiliary/G/GaussianPartitionPathIdentities.lean:25:  have fst := Measure.map_fst_prod (μ := gaussianReal 0 1) (ν := gaussianReal 0 1)
+edition1/Edition/P/Auxiliary/G/GaussianPartitionPathIdentities.lean:67:theorem extendedGroupLaw_eq_gaussian (hx : Q x) (hI : x.Adapted2 I) : (F x).extendedGroupLaw = (gaussianReal 0 1).map fun z => x.norm * z := by
+edition1/Edition/P/Auxiliary/G/GaussianPartitionPathIdentities.lean:75:    integral_id_gaussianReal, mul_zero]
+edition1/Edition/P/Auxiliary/G/GaussianPartitionPathIdentities.lean:78:  have second : ∫ t : ℝ, t ^ 2 ∂gaussianReal 0 1 = 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianPartitionPathIdentities.lean:79:    simpa [variance_eq_integral measurable_id'.aemeasurable] using variance_fun_id_gaussianReal (μ := 0) (v := 1)
+edition1/Edition/P/Auxiliary/G/GaussianFiltrationEmbedding.lean:26:    (gaussianPair p q r).map Prod.fst = (gaussianReal 0 1).map fun z => p * z := by
+edition1/Edition/P/Auxiliary/G/GaussianFiltrationEmbedding.lean:70:    (F x).extendedGroupLaw = (gaussianReal 0 1).map fun z => x.norm * z := by
+edition1/Edition/P/Auxiliary/G/GaussianFiltrationEmbedding.lean:78:    integral_id_gaussianReal, mul_zero]
+edition1/Edition/P/Auxiliary/G/GaussianFiltrationEmbedding.lean:81:  have second : ∫ t : ℝ, t ^ 2 ∂gaussianReal 0 1 = 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianFiltrationEmbedding.lean:83:      variance_fun_id_gaussianReal (μ := 0) (v := 1)
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistanceBound.lean:26:private theorem integrable_pow_four_gaussian : Integrable (fun z : ℝ => z ^ 4) (gaussianReal 0 1) :=
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistanceBound.lean:27:  integrable_pow_of_integrable_exp_mul two_ne_zero (integrable_exp_mul_gaussianReal 2)
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistanceBound.lean:28:    (integrable_exp_mul_gaussianReal (-2)) 4
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistanceBound.lean:30:private theorem gaussian_fourth_moment_le : ∫ z, z ^ 4 ∂gaussianReal 0 1 ≤ 64 := by
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistanceBound.lean:31:  have hm (t : ℝ) : ∫ z, Real.exp (t * z) ∂gaussianReal 0 1 = Real.exp (t ^ 2 / 2) := by
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistanceBound.lean:32:    simpa [mgf] using congrFun (mgf_id_gaussianReal (μ := 0) (v := 1)) t
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistanceBound.lean:33:  have hi := integrable_exp_mul_gaussianReal (μ := 0) (v := 1)
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistanceBound.lean:34:  calc ∫ z, z ^ 4 ∂gaussianReal 0 1
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistanceBound.lean:35:      ≤ ∫ z, 3 / 2 * (Real.exp (2 * z) + Real.exp (-2 * z)) ∂gaussianReal 0 1 :=
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistanceBound.lean:49:    (law : x.extendedGroupLaw = (gaussianReal 0 1).map fun z => σ * z)
+edition1/Edition/P/Auxiliary/G/GaussianTruncationDistanceBound.lean:54:  calc _ ≤ ∫ z, σ ^ 4 / (16 * ρ ^ 2) * z ^ 4 ∂gaussianReal 0 1 :=
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegrals.lean:20:private theorem integrable_const_mul_gaussian2 (d : ℝ) : Integrable (fun z => d * z) (gaussianReal 0 1) :=
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegrals.lean:21:  ((memLp_id_gaussianReal 1).integrable (by norm_num)).const_mul d
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegrals.lean:23:private theorem integral_neg_pos_part_eq_hinge (d ϑ : ℝ) : ∫ z, max (-(d * z) - ϑ) 0 ∂gaussianReal 0 1 = gaussianHinge d ϑ := by
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegrals.lean:24:  have h := integral_map (μ := gaussianReal 0 1) (φ := (-·)) (f := fun z => max (d * z - ϑ) 0)
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegrals.lean:26:  simp_all [gaussianHinge, gaussianReal_map_neg]
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegrals.lean:34:  have key := MeasureFacts.integral_sq_eq_twice_pos_parts (μ := gaussianReal 0 1) (X := (d * ·)) (by fun_prop)
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegrals.lean:36:  have hGaussianSecondMoment : ∫ z, z ^ 2 ∂gaussianReal 0 1 = 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegrals.lean:37:    simpa [variance_id_gaussianReal] using
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegrals.lean:38:      (variance_of_integral_eq_zero (μ := gaussianReal 0 1) aemeasurable_id integral_id_gaussianReal).symm
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegrals.lean:53:    y.extendedGroupLaw = (gaussianReal 0 1).map fun z => d * z := by
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegrals.lean:60:theorem gaussian_map_Ici_eq (d b : ℝ) : ((gaussianReal 0 1).map fun z => d * z).real (Ici b) = scaledGaussianTail d b :=
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegrals.lean:63:theorem gaussian_map_singleton_eq_zero {d : ℝ} (hd : d ≠ 0) (b : ℝ) : ((gaussianReal 0 1).map fun z => d * z) {b} = 0 := by
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegrals.lean:64:  rw [gaussianReal_map_const_mul]
+edition1/Edition/P/Auxiliary/G/GaussianHingeIntegrals.lean:65:  exact gaussianReal_absolutelyContinuous _ (by simp [← NNReal.coe_ne_zero, hd]) Real.volume_singleton
+edition1/Edition/P/Auxiliary/G/GaussianPairContinuityAndCovariance.lean:21:  simp only [scaledGaussianTail, fun p => (integral_indicator_one (μ := gaussianReal 0 1) (hMeasSet p)).symm]
+edition1/Edition/P/Auxiliary/G/GaussianPairContinuityAndCovariance.lean:26:  · have := nullSingletonClass_gaussianReal (μ := 0) (one_ne_zero (α := NNReal))
+edition1/Edition/P/Auxiliary/G/GaussianRankRealizationMass.lean:23:  have m := memLp_id_gaussianReal' (μ := 0) (v := 1) 2 (by norm_num)
+edition1/Edition/P/Auxiliary/G/GaussianRankRealizationMass.lean:25:  have sq : ∫ x, x ^ 2 ∂gaussianReal 0 1 = 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianRankRealizationMass.lean:27:      integral_id_gaussianReal).symm.trans (variance_fun_id_gaussianReal (μ := 0) (v := 1))
+edition1/Edition/P/Auxiliary/G/GaussianRankRealizationMass.lean:34:  · simp [sq, integral_id_gaussianReal]
+edition1/Edition/P/Auxiliary/G/GaussianRankRealizationMass.lean:62:    (ρ.ray_cut_mono_height_antitone_slope _ _ le_rfl hab)) ((gaussianReal 0 1).map fun z => √(G j j) * z)
+edition1/Edition/P/Auxiliary/G/GaussianRankRealizationMass.lean:64:      ((memLp_id_gaussianReal' 2 (by norm_num)).const_mul _)) (fun a => ?_) ?_
+edition1/Edition/P/Auxiliary/G/GaussianRankRealizationMassPart2.lean:23:  have m := memLp_id_gaussianReal' (μ := 0) (v := 1) 2 (by norm_num)
+edition1/Edition/P/Auxiliary/G/GaussianRankRealizationMassPart2.lean:25:  have sq : ∫ x, x ^ 2 ∂gaussianReal 0 1 = 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianRankRealizationMassPart2.lean:27:      integral_id_gaussianReal).symm.trans (variance_fun_id_gaussianReal (μ := 0) (v := 1))
+edition1/Edition/P/Auxiliary/G/GaussianRankRealizationMassPart2.lean:34:  · simp [sq, integral_id_gaussianReal]
+edition1/Edition/P/Auxiliary/G/GaussianRankRealizationMassPart2.lean:62:    (ρ.ray_cut_mono_height_antitone_slope _ _ le_rfl hab)) ((gaussianReal 0 1).map fun z => √(G j j) * z)
+edition1/Edition/P/Auxiliary/G/GaussianRankRealizationMassPart2.lean:64:      ((memLp_id_gaussianReal' 2 (by norm_num)).const_mul _)) (fun a => ?_) ?_
+edition1/Edition/P/Auxiliary/G/GaussianEvenMomentBounds.lean:37:theorem integrable_pow_gaussianReal (n : ℕ) : Integrable (fun z : ℝ => z ^ n) (gaussianReal 0 1) :=
+edition1/Edition/P/Auxiliary/G/GaussianEvenMomentBounds.lean:41:    ∫ z, z ^ (n + 2) ∂gaussianReal 0 1 = (n + 1) * ∫ z, z ^ n ∂gaussianReal 0 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianEvenMomentBounds.lean:42:  have dens : ∀ m : ℕ, ∫ z, z ^ m ∂gaussianReal 0 1 =
+edition1/Edition/P/Auxiliary/G/GaussianEvenMomentBounds.lean:44:    rw [integral_gaussianReal_eq_integral_smul one_ne_zero, ← integral_const_mul]
+edition1/Edition/P/Auxiliary/G/GaussianEvenMomentBounds.lean:53:    ∫ z, z ^ (2 * k) ∂gaussianReal 0 1 = Nat.doubleFactorial (2 * k - 1) := by
+edition1/Edition/P/Auxiliary/G/GaussianCoordinateSubmoduleFormulas.lean:23:def gaussianExpMax (σ β β' : ℝ) : ℝ := ∫ z, Real.exp (max (σ * z + β) β') ∂gaussianReal 0 1
+edition1/Edition/P/Auxiliary/G/GaussianCoordinateSubmoduleFormulas.lean:25:def gaussianTail (σ b : ℝ) : ℝ := (gaussianReal 0 1).real {z | b ≤ σ * z}
+edition1/Edition/P/Auxiliary/G/GluedFiberChartProperties.lean:191:    (component2 W l Z).extendedGroupLaw = (ProbabilityTheory.gaussianReal 0 1).map fun z => l * √(PrimeCoordinates.H Z) * z := by
+edition1/Edition/P/Auxiliary/G/GluedFiberChartProperties.lean:193:  rw [component2, Filtration2.law_smul, law, ProbabilityTheory.gaussianReal_map_const_mul,
+edition1/Edition/P/Auxiliary/G/GluedFiberChartProperties.lean:194:    ProbabilityTheory.gaussianReal_map_const_mul, mul_zero, mul_zero]
+edition1/Edition/P/Auxiliary/G/GaussianHingeDecay.lean:20:    gaussianHinge d ϑ ≤ (∫ z, Real.exp (d * z) ∂gaussianReal 0 1) * Real.exp (-ϑ) := by
+edition1/Edition/P/Auxiliary/G/GaussianHingeDecay.lean:23:    ((integrable_exp_mul_gaussianReal d).mul_const _) (.of_forall fun z => ?_)
+edition1/Edition/P/Auxiliary/G/GaussianHingeDecay.lean:30:  simpa using Real.tendsto_exp_neg_atTop_nhds_zero.const_mul (∫ z, Real.exp (d * z) ∂gaussianReal 0 1)
+edition1/Edition/P/Auxiliary/G/GaussianHingeDecay.lean:34:  refine Integrable.mono' ((integrableOn_exp_neg_Ioi 0).const_mul (∫ z, Real.exp (d * z) ∂gaussianReal 0 1))
+edition1/Edition/P/Auxiliary/G/GluedFiltrationAndEntropyBounds.lean:147:    (component2 W l Z).extendedGroupLaw = (ProbabilityTheory.gaussianReal 0 1).map fun z => l * √(PrimeCoordinates.H Z) * z := by
+edition1/Edition/P/Auxiliary/G/GluedFiltrationAndEntropyBounds.lean:149:  rw [component2, Filtration2.law_smul, law, ProbabilityTheory.gaussianReal_map_const_mul,
+edition1/Edition/P/Auxiliary/G/GluedFiltrationAndEntropyBounds.lean:150:    ProbabilityTheory.gaussianReal_map_const_mul, mul_zero, mul_zero]
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegralsPart2.lean:18:    Real.exp (σ ^ 2 / 2 + β) + ∫ z, max (1 - Real.exp (σ * z + β)) 0 ∂gaussianReal 0 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegralsPart2.lean:19:  have hint : Integrable (fun z => Real.exp (σ * z + β)) (gaussianReal 0 1) := by
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegralsPart2.lean:20:    simpa only [Real.exp_add] using (integrable_exp_mul_gaussianReal (μ := 0) (v := 1) σ).mul_const _
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegralsPart2.lean:21:  have hGaussianExpIntegral : ∫ z, Real.exp (σ * z + β) ∂gaussianReal 0 1 = Real.exp (σ ^ 2 / 2 + β) := by
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegralsPart2.lean:22:    have h := congrFun (mgf_fun_id_gaussianReal (μ := 0) (v := 1)) σ
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegralsPart2.lean:25:  have hpos : Integrable (fun z => max (1 - Real.exp (σ * z + β)) 0) (gaussianReal 0 1) :=
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegralsPart2.lean:39:  have hlim : 1 - gaussianTail σ b = ∫ z, {z : ℝ | b ≤ σ * z}ᶜ.indicator 1 z ∂gaussianReal 0 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegralsPart2.lean:42:      ∫ z, max (1 - Real.exp (Ξ * σ * z + -(Ξ * b))) 0 ∂gaussianReal 0 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianExponentialMaxIntegralsPart2.lean:64:  have h0 := gaussianReal_absolutelyContinuous' 0 one_ne_zero h
+edition1/Edition/P/Auxiliary/G/GluedFiberChartPropertiesPart2.lean:191:    (component2 W l Z).extendedGroupLaw = (ProbabilityTheory.gaussianReal 0 1).map fun z => l * √(PrimeCoordinates.H Z) * z := by
+edition1/Edition/P/Auxiliary/G/GluedFiberChartPropertiesPart2.lean:193:  rw [component2, Filtration2.law_smul, law, ProbabilityTheory.gaussianReal_map_const_mul,
+edition1/Edition/P/Auxiliary/G/GluedFiberChartPropertiesPart2.lean:194:    ProbabilityTheory.gaussianReal_map_const_mul, mul_zero, mul_zero]
+edition1/Edition/P/Auxiliary/G/GaussianMomentLimitsFromPaths.lean:67:  haveI := nullSingletonClass_gaussianReal (μ := 0) one_ne_zero
+edition1/Edition/P/Auxiliary/G/GaussianMomentLimitsFromPaths.lean:68:  have hm : (gaussianReal 0 1).map (fun x => -x) = gaussianReal 0 1 := by
+edition1/Edition/P/Auxiliary/G/GaussianMomentLimitsFromPaths.lean:69:    simpa using gaussianReal_map_neg (μ := 0) (v := 1)
+edition1/Edition/P/Auxiliary/G/GaussianMomentLimitsFromPaths.lean:72:  have h1 : (gaussianReal 0 1).real {-b / σ} = 0 := by simp [Measure.real]
+edition1/Edition/P/Auxiliary/G/GaussianDegreeCompatibleModels.lean:77:    (F x).extendedGroupLaw = (ProbabilityTheory.gaussianReal 0 1).map fun z => x.norm * z := by
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyEstimates.lean:37:def gaussianFourthMoment : ℝ := ∫ z, z ^ 4 ∂gaussianReal 0 1
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyEstimates.lean:40:    b ^ 4 * (gaussianReal 0 1).real s ≤ σ ^ 4 * gaussianFourthMoment := by
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyEstimates.lean:41:  have int : Integrable (fun z : ℝ => z ^ 4) (gaussianReal 0 1) := by
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyEstimates.lean:42:    have := (memLp_id_gaussianReal (μ := 0) (v := 1) 4).integrable_norm_pow (p := 4) (by norm_num)
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyEstimates.lean:44:  have h := mul_meas_ge_le_integral_of_nonneg (μ := gaussianReal 0 1) (f := fun z => σ ^ 4 * z ^ 4)
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyEstimates.lean:54:      Real.binEntropy ((gaussianReal 0 1).real s) * b ^ 2 ≤ 2 * √gaussianFourthMoment * σ ^ 2 := fun s hs => by
+edition1/Edition/P/Auxiliary/G/GaussianTailEntropyEstimates.lean:59:    have h' := binEntropy_le_two_mul_sqrt (measureReal_nonneg (μ := gaussianReal 0 1) (s := s)) measureReal_le_one
+edition1/Edition/P/Auxiliary/G/GaussianRealizationsOfFunctionals.lean:68:    (F x).extendedGroupLaw = (ProbabilityTheory.gaussianReal 0 1).map fun z => x.norm * z := by
+edition1/Edition/P/Auxiliary/B/BivariateMomentGeneratingFunctions.lean:97:  ((gaussianReal 0 1).prod (gaussianReal 0 1)).map fun z => (p * z.1, q * z.1 + s * z.2)
+edition1/Edition/P/Auxiliary/B/BivariateMomentGeneratingFunctions.lean:102:theorem integral_exp_mul_standard_gaussian (t : ℝ) : ∫ z, Real.exp (t * z) ∂gaussianReal 0 1 = Real.exp (t ^ 2 / 2) := by
+edition1/Edition/P/Auxiliary/B/BivariateMomentGeneratingFunctions.lean:103:  simpa [mgf] using congrFun (mgf_fun_id_gaussianReal (μ := 0) (v := 1)) t
+edition1/Edition/P/Auxiliary/B/BivariateMomentGeneratingFunctions.lean:112:    (integrable_exp_mul_gaussianReal (a * p + b * q)).mul_prod (integrable_exp_mul_gaussianReal (b * s))
+edition1/Edition/P/Auxiliary/B/BivariateMgfGaussianPairs.lean:107:  ((gaussianReal 0 1).prod (gaussianReal 0 1)).map fun z => (p * z.1, q * z.1 + s * z.2)
+edition1/Edition/P/Auxiliary/B/BivariateMgfGaussianPairs.lean:113:    ∫ z, Real.exp (t * z) ∂gaussianReal 0 1 = Real.exp (t ^ 2 / 2) := by
+edition1/Edition/P/Auxiliary/B/BivariateMgfGaussianPairs.lean:114:  simpa [mgf] using congrFun (mgf_id_gaussianReal (μ := 0) (v := 1)) t
+edition1/Edition/P/Auxiliary/B/BivariateMgfGaussianPairs.lean:125:  exact (integrable_exp_mul_gaussianReal _).mul_prod (integrable_exp_mul_gaussianReal _)
+edition1/Edition/P/Auxiliary/N/NormalizedStepDimensionIntegral.lean:32:def scaledGaussianTail (d b : ℝ) : ℝ := (ProbabilityTheory.gaussianReal 0 1).real {z | b ≤ d * z}
+edition1/Edition/P/Auxiliary/Q/QuadrantLimitsAndGaussianDifferences.lean:93:    ∫ z, f (p * z.1, q * z.1 + r * z.2) ∂(gaussianReal 0 1).prod (gaussianReal 0 1) :=
+edition1/Edition/P/Auxiliary/Q/QuadrantLimitsAndGaussianDifferences.lean:102:    (gaussianPair p q r).map (fun z => z.1 - z.2) = (gaussianReal 0 1).map fun z => d * z := by
+edition1/Edition/P/Auxiliary/Q/QuadrantLimitsAndGaussianDifferences.lean:121:  have hSecondMoment : ∫ z, z ^ 2 ∂gaussianReal 0 1 = 1 := by
+edition1/Edition/P/Auxiliary/Q/QuadrantLimitsAndGaussianDifferences.lean:122:    simpa [variance_id_gaussianReal] using (variance_of_integral_eq_zero (X := id)
+edition1/Edition/P/Auxiliary/Q/QuadrantLimitsAndGaussianDifferences.lean:123:      aemeasurable_id (integral_id_gaussianReal (μ := 0) (v := 1))).symm
+edition1/Edition/P/ExplicitBounds/L/LatticeReductionEstimateStatements.lean:108:  y.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 v →
+edition1/Edition/P/ExplicitBounds/L/LatticeReductionEstimateStatements.lean:113:    w.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 v → dist x w ≤ e →
+edition1/Edition/P/ExplicitBounds/L/LatticeReductionEstimateStatements.lean:118:    0 < v → 0 < r → w.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 v →
+edition1/Edition/P/ExplicitBounds/F/FiltrationStepTargetApproximation.lean:138:  have hnorm : w.extendedGroupLaw = ProbabilityTheory.gaussianReal 0 (norm2 w ^ 2).toNNReal :=
+edition1/Edition/P/ExplicitBounds/G/GaussianFiltrationStepStability.lean:21:    gaussianReal 0 1 (Ico a a') ≤ ENNReal.ofReal ((Real.sqrt (2 * Real.pi))⁻¹ * (a' - a)) := by
+edition1/Edition/P/ExplicitBounds/G/GaussianFiltrationStepStability.lean:22:  rw [gaussianReal_apply 0 one_ne_zero]
+edition1/Edition/P/ExplicitBounds/G/GaussianFiltrationStepStability.lean:39:  have split : gaussianReal 0 1 (Ici (b / d)) =
+edition1/Edition/P/ExplicitBounds/G/GaussianFiltrationStepStability.lean:40:      gaussianReal 0 1 (Ico (b / d) (b' / d)) + gaussianReal 0 1 (Ici (b' / d)) := by
+edition1/Edition/P/ExplicitBounds/G/GaussianFiltrationStepStability.lean:43:  have e : scaledGaussianTail d b - scaledGaussianTail d b' = (gaussianReal 0 1 (Ico (b / d) (b' / d))).toReal := by
+edition1/Edition/P/ExplicitBounds/G/GaussianFiltrationStepStability.lean:63:  have scale : (gaussianReal 0 1).map (Real.sqrt v * ·) = gaussianReal 0 v := by
+edition1/Edition/P/ExplicitBounds/G/GaussianFiltrationStepStability.lean:64:    convert gaussianReal_map_const_mul (μ := 0) (v := 1) (Real.sqrt v) using 2
+edition1/Edition/Names/w4.tsv:1259:w404325	integral_sq_gaussianReal_zero
+edition1/Edition/Names/w7.tsv:17321:w762698	gaussianReal_Ici_le_exp
+edition1/Edition/Names/w1.tsv:12491:w144996	gaussianReal_eq_map_mul
+edition1/Edition/Names/w9.tsv:20875:w975475	map_flat_eq_pi_gaussianReal
+edition1/Edition/Names/w9.tsv:21459:w977512	integrable_pow_gaussianReal

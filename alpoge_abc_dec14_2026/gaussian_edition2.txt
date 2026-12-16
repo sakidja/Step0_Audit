@@ -1,0 +1,482 @@
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:27:    ENNReal.ofReal c * volume s ≤ gaussianReal 0 v s := by
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:28:  rw [gaussianReal_apply 0 fn94, ← setLIntegral_const]
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:31:private theorem gaussianReal_zero_le_ofReal (fn94 : v ≠ 0) {s : Set ℝ} {c : ℝ}
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:33:    gaussianReal 0 v s ≤ ENNReal.ofReal c * volume s := by
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:34:  rw [gaussianReal_apply 0 fn94, ← setLIntegral_const]
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:39:      ((gaussianReal 0 v).prod (gaussianReal 0 v)) {q : ℝ × ℝ | A ≤ q.1 + q.2 ∧
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:46:      ENNReal.ofReal (Δ * gaussianPDFReal 0 v (2 * Δ)) ≤ gaussianReal 0 v (Prod.mk z ⁻¹'
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:63:      gaussianReal 0 v (Set.Ioc (A - Δ) (A - 6)) := by
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:75:          gaussianReal 0 v (Set.Ioc (A - Δ) (A - 6)) := by gcongr
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:77:          ∂gaussianReal 0 v := (setLIntegral_const _ _).symm
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:81:private theorem gaussianReal_zero_prod_gaussianReal (fn94 : v ≠ 0) {A Δ R k : ℝ} (hΔ : 0 ≤ Δ) (hc : 0 ≤ A - Δ - 6 - k) :
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:82:    ((gaussianReal 0 v).prod (gaussianReal 0 v)) {q : ℝ × ℝ | A ≤ q.1 + q.2 ∧
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:90:  have h8 : ∀ z, gaussianReal 0 v (Prod.mk z ⁻¹' {q : ℝ × ℝ | A ≤ q.1 + q.2 ∧
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:101:      · refine (gaussianReal_zero_le_ofReal fn94 (c := gaussianPDFReal 0 v 0)
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:112:  have h10 : gaussianReal 0 v (Set.Icc (A - Δ - 6 - k) (A - k)) ≤
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:114:    refine (gaussianReal_zero_le_ofReal fn94 (c := gaussianPDFReal 0 v (A - Δ - 6 - k))
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:121:          (fun _ => ENNReal.ofReal (Δ * gaussianPDFReal 0 v 0)) z ∂gaussianReal 0 v :=
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:124:          gaussianReal 0 v (Set.Icc (A - Δ - 6 - k) (A - k)) :=
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:222:private theorem real_eq_prod_gaussianReal {B : Type} [Fintype B] (j : B → ℕ) (κ : ℝ) (S : B → Set (ℝ × ℝ)) :
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:223:    (fn61 j κ).real (Set.univ.pi S) = ∏ β, ((gaussianReal 0 ((j β + 1) * κ).toNNReal).prod
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:224:      (gaussianReal 0 ((j β + 1) * κ).toNNReal)).real (S β) := by
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:277:      ((gaussianReal 0 (((one11 dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:278:        (gaussianReal 0 (((one11 dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:285:  · rw [interAbs_inter_def_abs P (fun _ y => P.Δ + 6 ≤ y ∧ y < 2 * P.Δ), real_eq_prod_gaussianReal]
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:298:      interAbs_inter_def_abs P (fun _ y => P.Δ + 6 ≤ y ∧ y < 2 * P.Δ), real_eq_prod_gaussianReal, real_eq_prod_gaussianReal]
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:300:        ((gaussianReal 0 (((one11 dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:301:          (gaussianReal 0 (((one11 dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:306:          ((gaussianReal 0 (((one11 dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:307:            (gaussianReal 0 (((one11 dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:326:        (gaussianReal_zero_prod_gaussianReal (h24 β) (by linarith) (h20.trans hc))).trans ?_
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:334:          ((gaussianReal 0 (((one11 dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:335:            (gaussianReal 0 (((one11 dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:340:          ((gaussianReal 0 (((one11 dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
+edition2/src/Arithmetic/Assembly/RealEqProdGaussianReal.lean:341:            (gaussianReal 0 (((one11 dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real
+edition2/src/Arithmetic/Assembly/FintypeImp.lean:16:      (gaussianReal 0 ((j β + 1) * κ).toNNReal) (fn61 j κ) := by
+edition2/src/Arithmetic/Assembly/FintypeImp.lean:19:    (fun β : B => (gaussianReal 0 ((j β + 1) * κ).toNNReal).prod
+edition2/src/Arithmetic/Assembly/FintypeImp.lean:20:      (gaussianReal 0 ((j β + 1) * κ).toNNReal)) β
+edition2/src/Arithmetic/Assembly/FintypeImp.lean:30:      (gaussianReal 0 (∑ β ∈ T, ((j β + 1) * κ).toNNReal)) (fn61 j κ) := by
+edition2/src/Arithmetic/Assembly/FintypeImp.lean:38:    simp only [Finset.sum_empty, gaussianReal_zero_var]
+edition2/src/Arithmetic/Assembly/FintypeImp.lean:53:    have x2 := gaussianReal_add_gaussianReal_of_indepFun hindep (hasLaw_def_eq_gt j κ β) ih
+edition2/src/Arithmetic/Assembly/FintypeImp.lean:58:private theorem gaussianReal_zero_real_icc {v : ℝ≥0} (fn94 : v ≠ 0) (c w : ℝ) (hw : 0 ≤ w) :
+edition2/src/Arithmetic/Assembly/FintypeImp.lean:59:    (gaussianReal 0 v).real (Set.Icc c (c + w)) ≤ (√(2 * Real.pi * v))⁻¹ * w := by
+edition2/src/Arithmetic/Assembly/FintypeImp.lean:60:  rw [Measure.real, gaussianReal_apply_eq_integral _ fn94,
+edition2/src/Arithmetic/Assembly/FintypeImp.lean:91:  refine (gaussianReal_zero_real_icc hV c w hw).trans ?_
+edition2/src/Arithmetic/CoreLib/TendstoEqGtIntegralOfExistsPow.lean:91:          ∂(ProbabilityTheory.gaussianReal 0 1).prod (ProbabilityTheory.gaussianReal 0 1))) := by
+edition2/src/Arithmetic/CoreLib/TendstoEqGtIntegralOfExistsPow.lean:97:      (𝓝 (charFunDual (NSAbsSubZero.gaussianRealZeroOneProdGaussianReal p q r) L)) := by
+edition2/src/Arithmetic/CoreLib/TendstoEqGtIntegralOfExistsPow.lean:102:    rw [NSAbsSubZero.charFunDual_gaussianReal_eq_cexp, hQ]
+edition2/src/Arithmetic/CoreLib/TendstoEqGtIntegralOfExistsPow.lean:111:  rw [← NSAbsSubZero.integral_gaussianReal_eq_integral_mul_one_mul p q r hf]
+edition2/src/Arithmetic/CoreLib/TendstoEqGtIntegralOfExistsPow.lean:114:    (NSAbsSubZero.memLp3 (NSAbsSubZero.memLp_gaussianReal p q r) hf hC) hbound
+edition2/src/Arithmetic/CoreLib/IntegrableOnIoiZero.lean:14:    integralMaxMul d ϑ ≤ (∫ z, Real.exp (d * z) ∂gaussianReal 0 1) * Real.exp (-ϑ) := by
+edition2/src/Arithmetic/CoreLib/IntegrableOnIoiZero.lean:17:    ((integrable_exp_mul_gaussianReal d).mul_const _) (.of_forall fun z => ?_)
+edition2/src/Arithmetic/CoreLib/IntegrableOnIoiZero.lean:24:  simpa using Real.tendsto_exp_neg_atTop_nhds_zero.const_mul (∫ z, Real.exp (d * z) ∂gaussianReal 0 1)
+edition2/src/Arithmetic/CoreLib/IntegrableOnIoiZero.lean:28:  refine Integrable.mono' ((integrableOn_exp_neg_Ioi 0).const_mul (∫ z, Real.exp (d * z) ∂gaussianReal 0 1))
+edition2/src/Arithmetic/CoreLib/IntegrableEqGtGaussianReal.lean:13:private theorem integrable_eq_gt_mul2 (d : ℝ) : Integrable (fun z => d * z) (gaussianReal 0 1) :=
+edition2/src/Arithmetic/CoreLib/IntegrableEqGtGaussianReal.lean:14:  (memLp_id_gaussianReal 1).integrable le_rfl |>.const_mul d
+edition2/src/Arithmetic/CoreLib/IntegrableEqGtGaussianReal.lean:16:private theorem integrable_eq_gt_max_sub_zero (d ϑ : ℝ) : Integrable (fun z => max (d * z - ϑ) 0) (gaussianReal 0 1) :=
+edition2/src/Arithmetic/CoreLib/IntegrableEqGtGaussianReal.lean:33:      (𝓝 (φ * gaussianRealZeroOneRealAbs d β)) := by
+edition2/src/Arithmetic/CoreLib/IntegrableEqGtGaussianReal.lean:36:  rw [gaussianRealZeroOneRealAbs, mul_comm φ, ← smul_eq_mul, ← integral_indicator_const φ hm]
+edition2/src/Arithmetic/CoreLib/IntegrableEqGtGaussianReal.lean:53:theorem gaussianReal_zero_eq_le (β : ℝ) : gaussianRealZeroOneRealAbs 0 β = if β ≤ 0 then 1 else 0 := by
+edition2/src/Arithmetic/CoreLib/IntegrableEqGtGaussianReal.lean:54:  split_ifs with h <;> simp [gaussianRealZeroOneRealAbs, h]
+edition2/src/Arithmetic/CoreLib/IntegrableEqGtGaussianReal.lean:56:theorem integrable_eq_gt_gaussianReal (d : ℝ) : Integrable fun b => gaussianRealZeroOneRealAbs d b - if b < 0 then (1 : ℝ) else 0 :=
+edition2/src/Arithmetic/CoreLib/IntegrableEqGtGaussianReal.lean:59:theorem integral_gaussianReal_sub_lt (d : ℝ) : ∫ b, (gaussianRealZeroOneRealAbs d b - if b < 0 then (1 : ℝ) else 0) = 0 := by
+edition2/src/Arithmetic/CoreLib/IntegrableEqGtGaussianReal.lean:61:  rw [integral_const_mul, integral_id_gaussianReal, mul_zero]
+edition2/src/Arithmetic/CoreLib/HasDerivAtBddMeasurableBdd.lean:154:theorem eq_gaussianReal_zero (int : Integrable id μ)
+edition2/src/Arithmetic/CoreLib/HasDerivAtBddMeasurableBdd.lean:155:    (h6 : ∀ f f' L, HasDerivAtBddMeasurableBdd f f' L → ∫ x, x * f x ∂μ = c * ∫ x, f' x ∂μ) : μ = gaussianReal 0 c := by
+edition2/src/Arithmetic/CoreLib/HasDerivAtBddMeasurableBdd.lean:168:  rw [charFun_gaussianReal, eq_inv_of_mul_eq_one_left const, ← exp_neg]
+edition2/src/Arithmetic/CoreLib/DegreeFn/SubSumTrivEq.lean:71:      rw [A.toFieldSystem.dimOf_step_eq_gaussianReal_norm hx]
+edition2/src/Arithmetic/CoreLib/DegreeFn/SubSumTrivEq.lean:72:      refine binEntropy_gaussianReal_le_add x.zero_le_norm hδ (abs_le.2 ⟨?_, ?_⟩)
+edition2/src/Arithmetic/CoreLib/FintypeDecidableEqFintypeImpImpCoordIdx.lean:23:    FinSystem.dimOf (M := M) ((F x).step a ⊓ (F x').step b) = gaussianRealZeroOne p q r a b
+edition2/src/Arithmetic/CoreLib/Sample.lean:184:  ∫ z, max (d * z - ϑ) 0 ∂ProbabilityTheory.gaussianReal 0 1
+edition2/src/Arithmetic/CoreLib/Sample.lean:198:noncomputable def gaussianRealZeroOne (p q r a b : ℝ) : ℝ :=
+edition2/src/Arithmetic/CoreLib/Sample.lean:199:  ((ProbabilityTheory.gaussianReal 0 1).prod (ProbabilityTheory.gaussianReal 0 1)).real
+edition2/src/Arithmetic/CoreLib/JetTheory/ActSysActionStruct.lean:50:def Pred14 {L : Type} [ValLattice L] (y : RFiltration L) : Prop := y.lawOn = gaussianReal 0 (nrm y ^ 2).toNNReal
+edition2/src/Arithmetic/CoreLib/JetTheory/RealAbsExistsLe.lean:38:  have h₁ : ∀ i : ℕ, (gaussianReal 0 ((i + 1) * κ).toNNReal).prod (gaussianReal 0 ((i + 1) * κ).toNNReal) =
+edition2/src/Arithmetic/CoreLib/JetTheory/RealAbsExistsLe.lean:40:    rw [gaussianReal_of_var_ne_zero _ (h6 i),
+edition2/src/Arithmetic/CoreLib/JetTheory/RealAbsExistsLe.lean:143:    have hmp : MeasurePreserving (fun ω : Def2 B => (ω β).2) (fn61 j κ) (gaussianReal 0 ((j β + 1) * κ).toNNReal) :=
+edition2/src/Arithmetic/CoreLib/JetTheory/RealAbsExistsLe.lean:145:    have hch := meas_ge_le_variance_div_sq (memLp_id_gaussianReal (μ := 0) (v := ((j β + 1) * κ).toNNReal) 2) hR
+edition2/src/Arithmetic/CoreLib/JetTheory/RealAbsExistsLe.lean:146:    rw [variance_id_gaussianReal, Real.coe_toNNReal _ fn94.le] at hch
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:14:theorem map_eq_gt_sum_mul_eq_gaussianReal {ι : Type} [Fintype ι] (μ : Measure (ι → ℝ)) [IsProbabilityMeasure μ]
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:15:    (h : ∀ a : ι → ℝ≥0, ∃ v : ℝ≥0, μ.map (fun x => ∑ i, (a i : ℝ) * x i) = gaussianReal 0 v) (c : ι → ℝ) :
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:16:    μ.map (fun x => ∑ i, c i * x i) = gaussianReal 0 (∑ i, ∑ k, c i * c k * ∫ x, x i * x k ∂μ).toNNReal :=
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:17:  ExistsFintypeDecidableDef.map_eq_gt_sum_mul_eq_gaussianReal (X := fun i (x : ι → ℝ) => x i) measurable_pi_apply h c
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:19:theorem eq_gt_gaussianReal_zero {ι : Type} [Fintype ι] (μ : Measure (ι → ℝ)) [IsProbabilityMeasure μ] (v : ι → ℝ≥0)
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:20:    (h : ∀ c : ι → ℝ, μ.map (fun x => ∑ i, c i * x i) = gaussianReal 0 (∑ i, (c i ^ 2).toNNReal * v i)) :
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:21:    μ = Measure.pi fun i => gaussianReal 0 (v i) := by
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:31:  simp only [charFunDual_eq_charFun_map_one, single, gaussianReal_map_const_mul]
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:33:  simp only [charFun_gaussianReal, ← Complex.exp_sum]
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:39:theorem Pred14.aux461 {y : RFiltration L} {v : ℝ≥0} (h : y.lawOn = gaussianReal 0 v) : Pred14 y := by
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:40:  rw [Pred14, RFiltration.nrm_pow_eq_integral, h, ExistsFintypeDecidableDef.integral_pow_gaussianReal_zero_eq, Real.toNNReal_coe]
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:43:  have := nullSingletonClass_gaussianReal (μ := 0) (Real.toNNReal_pos.2 pos).ne'
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:48:  rw [h, ExistsFintypeDecidableDef.gaussianReal_zero_pow_toNNReal, integrable_map_measure (by fun_prop) (by fun_prop),
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:50:  simp only [Function.comp_def, mul_pow, integral_const_mul, integral_pow_mul_gaussianReal]
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:110:      ∀ (c : J → ℝ) (b : ℝ), μ.map (fun q => ∑ j, c j * q.1 j + b * q.2) = gaussianReal 0
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:118:  have cone : ∀ a : Option J → ℝ≥0, ∃ v : ℝ≥0, μ.map (fun q => ∑ i, (a i : ℝ) * X i q) = gaussianReal 0 v := by
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:132:  have law := ExistsFintypeDecidableDef.map_eq_gt_sum_mul_eq_gaussianReal field91 cone fun i => i.elim b c
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:140:theorem eq_gt_gaussianReal_zero_nrm_pow_toNNReal {J : Type} [Fintype J] (C : MeasureFinIsFiniteMeasure (J → ℝ) L) {x : J → RFiltration L} {f : J → Lp ℝ 2 C.ν}
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:144:    C.ν = Measure.pi fun j => gaussianReal 0 (nrm (x j) ^ 2).toNNReal := by
+edition2/src/Arithmetic/CoreLib/JetTheory/IsProbabilityMeasureAndMapEqAnd.lean:146:  refine eq_gt_gaussianReal_zero _ _ fun c => (map_eq_gt_sum_mul_eq_gaussianReal C.ν (fun a => ?_) c).trans ?_
+edition2/src/Arithmetic/CoreLib/JetTheory/RealIciLeExp.lean:12:theorem gaussianReal_zero_real_ici {v : ℝ≥0} {c s : ℝ} (hc : 0 < c) (fn94 : (v : ℝ) ≤ c) (hs : 0 ≤ s) :
+edition2/src/Arithmetic/CoreLib/JetTheory/RealIciLeExp.lean:13:    (gaussianReal 0 v).real (Set.Ici s) ≤ Real.exp (-s ^ 2 / (2 * c)) := by
+edition2/src/Arithmetic/CoreLib/JetTheory/RealIciLeExp.lean:14:  have pow_mul_eq_gt := measure_ge_le_exp_mul_mgf (μ := gaussianReal 0 v) (X := id) (t := s / c) s (by positivity)
+edition2/src/Arithmetic/CoreLib/JetTheory/RealIciLeExp.lean:15:    (integrable_exp_mul_gaussianReal _)
+edition2/src/Arithmetic/CoreLib/JetTheory/RealIciLeExp.lean:16:  rw [mgf_id_gaussianReal, ← Real.exp_add] at pow_mul_eq_gt
+edition2/src/Arithmetic/CoreLib/JetTheory/RealIciLeExp.lean:36:      gaussianReal 0 (∑ i, c i ^ 2 * v i + 2 * b * ∑ i, c i * (r i * v i) + b ^ 2 * N).toNNReal) :
+edition2/src/Arithmetic/CoreLib/JetTheory/RealIciLeExp.lean:38:      (μ.map Prod.fst).prod (gaussianReal 0 (N - ∑ i, r i ^ 2 * v i).toNNReal) := by
+edition2/src/Arithmetic/CoreLib/JetTheory/RealIciLeExp.lean:58:    law, law, var, gaussianReal_map_const_mul]
+edition2/src/Arithmetic/CoreLib/JetTheory/RealIciLeExp.lean:59:  simp only [charFun_gaussianReal, ← Complex.exp_add]
+edition2/src/Arithmetic/CoreLib/JetTheory/RealIciLeExp.lean:68:      gaussianReal 0 (∑ i, c i ^ 2 * v i + 2 * b * ∑ i, c i * (r i * v i) + b ^ 2 * N).toNNReal)
+edition2/src/Arithmetic/CoreLib/JetTheory/RealIciLeExp.lean:76:  exact mul_le_mul_of_nonneg_right (gaussianReal_zero_real_ici hw ((Real.coe_toNNReal _ (sub_nonneg.2 hN)).trans_le hN') hs)
+edition2/src/Arithmetic/CoreLib/JetTheory/RealIciLeExp.lean:91:    (fn61 j κ).map (flat B) = Measure.pi fun q => gaussianReal 0 ((j q.1 + 1) * κ).toNNReal := by
+edition2/src/Arithmetic/CoreLib/JetTheory/DimOfAddMulBasisVec.lean:88:private theorem eq_gt_gaussianReal_zero_one_add_one : d.fn221.ν = Measure.pi fun q => gaussianReal 0 ((j q.1 + 1) * κ).toNNReal := by
+edition2/src/Arithmetic/CoreLib/JetTheory/DimOfAddMulBasisVec.lean:90:  rw [eq_gt_gaussianReal_zero_nrm_pow_toNNReal d.fn221 hf fn162 (fun a => by simpa using d.pred_smul_bigSum_univ_eq_gt_smul 0 a 0) fun q q' ne => by simp [d.inner__oneEq_one_add2, ne]]
+edition2/src/Arithmetic/CoreLib/JetTheory/DimOfAddMulBasisVec.lean:93:theorem lawOn : d.C.ν = fn61 j κ := (flat σ).map_measurableEquiv_injective (d.eq_gt_gaussianReal_zero_one_add_one.trans (map_flat_eq_gt j κ).symm)
+edition2/src/Arithmetic/CoreLib/JetTheory/Fpbar.lean:20:  (gaussianReal 0 ((j β + 1) * κ).toNNReal).prod (gaussianReal 0 ((j β + 1) * κ).toNNReal)
+edition2/src/Arithmetic/CoreLib/JetTheory/EqMapProdEqGt.lean:58:    exact (memLp_id_gaussianReal 2).comp_measurePreserving
+edition2/src/Arithmetic/CoreLib/JetTheory/PredBigSumUnivEq.lean:14:private theorem pred20 {L : Type} [ValLattice L] {y : RFiltration L} {c : ℝ≥0} (h : y.lawOn = gaussianReal 0 c) :
+edition2/src/Arithmetic/CoreLib/JetTheory/PredBigSumUnivEq.lean:16:  have var : ∫ a, a ^ 2 ∂gaussianReal 0 c = c := by
+edition2/src/Arithmetic/CoreLib/JetTheory/PredBigSumUnivEq.lean:17:    simpa [variance_eq_integral measurable_id.aemeasurable] using variance_id_gaussianReal (μ := 0) (v := c)
+edition2/src/Arithmetic/CoreLib/JetTheory/PredBigSumUnivEq.lean:25:  exact pred20 (y := D.bigSumUnivEqGtOmit γ E) (eq_gaussianReal_zero
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:11:theorem integral_pow_gaussianReal_zero_eq (v : ℝ≥0) : ∫ t, t ^ 2 ∂gaussianReal 0 v = v := by
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:12:  have var := variance_fun_id_gaussianReal (μ := 0) (v := v)
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:16:theorem gaussianReal_zero_pow_toNNReal (σ : ℝ) : gaussianReal 0 (σ ^ 2).toNNReal = (gaussianReal 0 1).map (σ * ·) := by
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:17:  rw [gaussianReal_map_const_mul, mul_zero, mul_one]
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:24:variable {X : Ω → ℝ} {v : ℝ≥0} (hX : Measurable X) (h : μ.map X = gaussianReal 0 v)
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:28:  have := memLp_id_gaussianReal (μ := 0) (v := v) 2
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:33:  rw [← integral_pow_gaussianReal_zero_eq, ← h, integral_map hX.aemeasurable (by fun_prop)]
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:36:  have := integrable_exp_mul_gaussianReal (μ := 0) (v := v) t
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:41:  have := congrFun (mgf_id_gaussianReal (μ := 0) (v := v)) 1
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:59:    (h : ∀ a b : ℝ≥0, ∃ v : ℝ≥0, ν.map (fun p => (a : ℝ) * p.1 + b * p.2) = gaussianReal 0 v) (s t : ℝ) :
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:60:    ∃ v : ℝ≥0, ν.map (fun p => s * p.1 + t * p.2) = gaussianReal 0 v := by
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:93:  rw [← Measure.map_id (μ := gaussianReal 0 _)]
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:96:  rw [mgf_id_gaussianReal, mgf]
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:103:  (h : ∀ a : ι → ℝ≥0, ∃ v : ℝ≥0, μ.map (fun ω => ∑ i, (a i : ℝ) * X i ω) = gaussianReal 0 v)
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:106:theorem map_eq_gt_sum (c : ι → ℝ) : ∃ v : ℝ≥0, μ.map (fun ω => ∑ i, c i * X i ω) = gaussianReal 0 v := by
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:110:      (μ.map pair).map (fun p => (a : ℝ) * p.1 + b * p.2) = gaussianReal 0 v := fun a b => by
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:126:theorem map_eq_gt_sum_mul_eq_gaussianReal (c : ι → ℝ) : μ.map (fun ω => ∑ i, c i * X i ω) =
+edition2/src/Arithmetic/CoreLib/JetTheory/GaussianRealZeroPowToNNReal.lean:127:    gaussianReal 0 (∑ i, ∑ k, c i * c k * ∫ ω, X i ω * X k ω ∂μ).toNNReal := by
+edition2/src/Arithmetic/CoreLib/NSEqGtElim/GaussianRealZeroOneMapEqGtMul.lean:15:private theorem integrable_eq_gt_mul2 (d : ℝ) : Integrable (fun z => d * z) (gaussianReal 0 1) :=
+edition2/src/Arithmetic/CoreLib/NSEqGtElim/GaussianRealZeroOneMapEqGtMul.lean:16:  (memLp_id_gaussianReal 1).integrable le_rfl |>.const_mul d
+edition2/src/Arithmetic/CoreLib/NSEqGtElim/GaussianRealZeroOneMapEqGtMul.lean:18:private theorem integral_max_sub_mul (d ϑ : ℝ) : ∫ z, max (-(d * z) - ϑ) 0 ∂gaussianReal 0 1 = integralMaxMul d ϑ := by
+edition2/src/Arithmetic/CoreLib/NSEqGtElim/GaussianRealZeroOneMapEqGtMul.lean:19:  have sym : (gaussianReal 0 1).map (fun z : ℝ => -z) = gaussianReal 0 1 := by
+edition2/src/Arithmetic/CoreLib/NSEqGtElim/GaussianRealZeroOneMapEqGtMul.lean:20:    simpa using gaussianReal_map_neg (μ := 0) (v := 1)
+edition2/src/Arithmetic/CoreLib/NSEqGtElim/GaussianRealZeroOneMapEqGtMul.lean:30:  have second : ∫ t : ℝ, t ^ 2 ∂gaussianReal 0 1 = 1 := by
+edition2/src/Arithmetic/CoreLib/NSEqGtElim/GaussianRealZeroOneMapEqGtMul.lean:31:    simpa [variance_eq_integral measurable_id'.aemeasurable] using variance_fun_id_gaussianReal (μ := 0) (v := 1)
+edition2/src/Arithmetic/CoreLib/NSEqGtElim/GaussianRealZeroOneMapEqGtMul.lean:46:theorem lawOn_eq_gaussianReal_zero {y : RFiltration L} {d : ℝ} (h : ∀ ϑ, ∫ a, max (a - ϑ) 0 ∂y.lawOn = integralMaxMul d ϑ) :
+edition2/src/Arithmetic/CoreLib/NSEqGtElim/GaussianRealZeroOneMapEqGtMul.lean:47:    y.lawOn = (gaussianReal 0 1).map fun z => d * z := by
+edition2/src/Arithmetic/CoreLib/NSEqGtElim/GaussianRealZeroOneMapEqGtMul.lean:52:theorem gaussianReal_zero_one_map_eq_gt_mul (d b : ℝ) : ((gaussianReal 0 1).map fun z => d * z).real (Ici b) = gaussianRealZeroOneRealAbs d b :=
+edition2/src/Arithmetic/CoreLib/NSEqGtElim/GaussianRealZeroOneMapEqGtMul.lean:55:theorem gaussianReal_zero_one_map {d : ℝ} (hd : d ≠ 0) (b : ℝ) : ((gaussianReal 0 1).map fun z => d * z) {b} = 0 := by
+edition2/src/Arithmetic/CoreLib/NSEqGtElim/GaussianRealZeroOneMapEqGtMul.lean:56:  have := nullSingletonClass_gaussianReal (μ := 0) (v := 1) one_ne_zero
+edition2/src/Arithmetic/CoreLib/FieldSystem/FieldSystem.lean:32:    FinSystem.dimOf (M := M) ((F x).step a ⊓ (F x').step b) = gaussianRealZeroOne p q r a b
+edition2/src/Arithmetic/CoreLib/FieldSystem/FieldSystem.lean:83:theorem dimOf_step_eq_gaussianReal_norm {x : VarPath CoordIdx} (h : x.IsTame) (b : ℝ) : FinSystem.dimOf ((A.F x).step b) = gaussianRealZeroOneRealAbs x.norm b :=
+edition2/src/Arithmetic/CoreLib/NSAbsSubZero/MemLp.lean:95:def gaussianRealZeroOneProdGaussianReal : Measure (ℝ × ℝ) := ((gaussianReal 0 1).prod (gaussianReal 0 1)).map (fn103 p q r)
+edition2/src/Arithmetic/CoreLib/NSAbsSubZero/MemLp.lean:97:instance : IsGaussian (gaussianRealZeroOneProdGaussianReal p q r) := by
+edition2/src/Arithmetic/CoreLib/NSAbsSubZero/MemLp.lean:98:  unfold gaussianRealZeroOneProdGaussianReal
+edition2/src/Arithmetic/CoreLib/NSAbsSubZero/MemLp.lean:101:theorem memLp_gaussianReal : MemLp id 2 (gaussianRealZeroOneProdGaussianReal p q r) := IsGaussian.memLp_two_id
+edition2/src/Arithmetic/CoreLib/NSAbsSubZero/MemLp.lean:103:theorem integral_gaussianReal_eq_integral_mul_one_mul {f : ℝ × ℝ → ℝ} (hf : Continuous f) :
+edition2/src/Arithmetic/CoreLib/NSAbsSubZero/MemLp.lean:104:    ∫ z, f z ∂gaussianRealZeroOneProdGaussianReal p q r =
+edition2/src/Arithmetic/CoreLib/NSAbsSubZero/MemLp.lean:105:      ∫ z, f (p * z.1, q * z.1 + r * z.2) ∂(gaussianReal 0 1).prod (gaussianReal 0 1) :=
+edition2/src/Arithmetic/CoreLib/NSAbsSubZero/MemLp.lean:108:theorem charFunDual_gaussianReal_zero_one (L : StrongDual ℝ ℝ) :
+edition2/src/Arithmetic/CoreLib/NSAbsSubZero/MemLp.lean:109:    charFunDual (gaussianReal 0 1) L = cexp (-((L 1 ^ 2 : ℝ) / 2)) := by
+edition2/src/Arithmetic/CoreLib/NSAbsSubZero/MemLp.lean:112:  have : charFunDual (gaussianReal 0 1) L = charFun (gaussianReal 0 1) (L 1) := by
+edition2/src/Arithmetic/CoreLib/NSAbsSubZero/MemLp.lean:116:  rw [this, charFun_gaussianReal]
+edition2/src/Arithmetic/CoreLib/NSAbsSubZero/MemLp.lean:119:theorem charFunDual_gaussianReal_eq_cexp (L : StrongDual ℝ (ℝ × ℝ)) :
+edition2/src/Arithmetic/CoreLib/NSAbsSubZero/MemLp.lean:120:    charFunDual (gaussianRealZeroOneProdGaussianReal p q r) L =
+edition2/src/Arithmetic/CoreLib/NSAbsSubZero/MemLp.lean:126:  rw [gaussianRealZeroOneProdGaussianReal, charFunDual_map, charFunDual_prod, charFunDual_gaussianReal_zero_one, charFunDual_gaussianReal_zero_one, h₁, h₂,
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:19:theorem gaussianReal_map_eq_gaussianReal (p q r : ℝ) : (gaussianRealZeroOneProdGaussianReal p q r).map Prod.fst = (gaussianReal 0 1).map fun z => p * z := by
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:20:  have fst := Measure.map_fst_prod (μ := gaussianReal 0 1) (ν := gaussianReal 0 1)
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:22:  rw [gaussianRealZeroOneProdGaussianReal, Measure.map_map measurable_fst (by fun_prop), ← fst, Measure.map_map (by fun_prop) measurable_fst,
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:45:theorem joint_eq_gaussianReal_norm (hx : Q x) (hx' : Q x') (hc : VarPath.TameAndTame I x x') :
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:46:    ∃ q r, RFiltration.joint (F x) (F x') = gaussianRealZeroOneProdGaussianReal x.norm q r ∧ VarPath.distOn I x x' ^ 2 = (x.norm - q) ^ 2 + r ^ 2 := by
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:51:  refine ⟨_, _, RFiltration.joint_eq _ _ fun a b => (gaussianReal_real_ici_eq _ _ _ a b).trans
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:58:  obtain ⟨q, r, law, sq⟩ := joint_eq_gaussianReal_norm h hx hx' hc
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:62:theorem lawOn_eq_gaussianReal_zero_one_map_eq (hx : Q x) (hI : x.Tame I) : (F x).lawOn = (gaussianReal 0 1).map fun z => x.norm * z := by
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:65:  obtain ⟨q, r, law, -⟩ := joint_eq_gaussianReal_norm h hx hx self
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:66:  rw [RFiltration.lawOn, law, gaussianReal_map_eq_gaussianReal]
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:69:  rw [RFiltration.average, lawOn_eq_gaussianReal_zero_one_map_eq h hx hI, integral_map (by fun_prop) (by fun_prop), integral_const_mul,
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:70:    integral_id_gaussianReal, mul_zero]
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:73:  have second : ∫ t : ℝ, t ^ 2 ∂gaussianReal 0 1 = 1 := by
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:74:    simpa [variance_eq_integral measurable_id'.aemeasurable] using variance_fun_id_gaussianReal (μ := 0) (v := 1)
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:76:  rw [RFiltration.nrm_pow_eq_integral, lawOn_eq_gaussianReal_zero_one_map_eq h hx hI, integral_map (by fun_prop) (by fun_prop)]
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:79:theorem dimOf_step_eq_gaussianReal_norm (hx : Q x) (hI : x.Tame I) (b : ℝ) : FinSystem.dimOf ((F x).step b) = gaussianRealZeroOneRealAbs x.norm b := by
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:80:  rw [← FinSystem.eq_dimOf, ← RFiltration.real_ici_eq_step, lawOn_eq_gaussianReal_zero_one_map_eq h hx hI, NSEqGtElim.gaussianReal_zero_one_map_eq_gt_mul]
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:102:  obtain ⟨q, r, law, sq⟩ := joint_eq_gaussianReal_norm h hx hx' hc
+edition2/src/Arithmetic/CoreLib/NSAddSumMul/FiniteEqPairedEqAdd.lean:103:  rw [← integral_max_one_sub_zero_gaussianReal_eq sq, ← law, ← unit_bool_eq_gt_one_eq_gt hm _ (average_eq2 h hx' hc.2.1), finiteEq_eq_gt]
+edition2/src/Arithmetic/CoreLib/GaussianRealZeroOneRealAbs.lean:27:def gaussianRealZeroOneRealAbs (d b : ℝ) : ℝ := (ProbabilityTheory.gaussianReal 0 1).real {z | b ≤ d * z}
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/ContinuousEqGtEqEq.lean:203:private theorem step_mul_eq_gaussianReal {L : Type*} [ValLattice L] {y : RFiltration L} {d t : ℝ} (pos : 0 < t)
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/ContinuousEqGtEqEq.lean:204:    (law : y.lawOn = ProbabilityTheory.gaussianReal 0 (d ^ 2).toNNReal) (c : ℝ) :
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/ContinuousEqGtEqEq.lean:205:    val (y.step (c * t)) = gaussianRealZeroOneRealAbs (d / t) c := by
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/ContinuousEqGtEqEq.lean:206:  have scale := ProbabilityTheory.gaussianReal_map_const_mul (μ := 0) (v := 1) d
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/ContinuousEqGtEqEq.lean:208:  rw [← RFiltration.real_ici_eq_step, law, ← scale, map_measureReal_apply (by fun_prop) measurableSet_Ici, gaussianRealZeroOneRealAbs]
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/ContinuousEqGtEqEq.lean:214:    (hw : ∀ᶠ p in R.comapEqGtOneDef, (w p).lawOn = ProbabilityTheory.gaussianReal 0 (MetricCone.nrm (w p) ^ 2).toNNReal) :
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/ContinuousEqGtEqEq.lean:217:  have cont : Continuous (gaussianRealZeroOneRealAbs (nrm x)) := continuous_iff_continuousAt.2 fun c =>
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/ContinuousEqGtEqEq.lean:218:    (NSStruct2.continuousAt_eq_gt_gaussianReal ne c).comp (f := fun c => (nrm x, c)) (by fun_prop)
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/ContinuousEqGtEqEq.lean:221:  have lim : ∀ c, Tendsto (fun p => val ((w p).step (c * S.lam p.1))) R.comapEqGtOneDef (𝓝 (gaussianRealZeroOneRealAbs (nrm x) c)) := fun c => by
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/ContinuousEqGtEqEq.lean:222:    refine ((NSStruct2.continuousAt_eq_gt_gaussianReal ne c).tendsto.comp (h.tendsto_eq_gt_nrm2.prodMk_nhds tendsto_const_nhds)).congr' ?_
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/ContinuousEqGtEqEq.lean:224:    exact (step_mul_eq_gaussianReal pos law c).symm
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/InjectiveZeroOne.lean:140:private theorem lawOn_eq_gaussianReal_zero2 (l : ℝ≥0) {Z : Omega → Γ} (h : Loc Z) :
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/InjectiveZeroOne.lean:141:    (fn225 W l Z).lawOn = (ProbabilityTheory.gaussianReal 0 1).map fun z => l * √(ModP.H Z) * z := by
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/InjectiveZeroOne.lean:142:  have law : (W.F (VarPath.F (Setoid.ker Z))).lawOn = _ := ModP.ofRV_lawOn_eq_gaussianReal h
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/InjectiveZeroOne.lean:143:  rw [fn225, RFiltration.smul_lawOn_eq_map, law, ProbabilityTheory.gaussianReal_map_const_mul,
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/InjectiveZeroOne.lean:144:    ProbabilityTheory.gaussianReal_map_const_mul, mul_zero, mul_zero]
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/InjectiveZeroOne.lean:150:  have tail := NSAddPowLe2.dist_aux_le_mul_dist2 (lawOn_eq_gaussianReal_zero2 W l h) (ρ := ρ) (Nat.cast_pos.2 hρ)
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/MaxAbsSubZero.lean:25:private theorem integrable_eq_gt_pow_gaussianReal_zero_one : Integrable (fun z : ℝ => z ^ 4) (gaussianReal 0 1) := by
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/MaxAbsSubZero.lean:26:  have := (memLp_id_gaussianReal (μ := 0) (v := 1) 4).integrable_norm_pow (p := 4) (by norm_num)
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/MaxAbsSubZero.lean:29:private theorem integral_pow_gaussianReal_zero : ∫ z, z ^ 4 ∂gaussianReal 0 1 ≤ 64 := by
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/MaxAbsSubZero.lean:30:  have int := fun t : ℝ => integrable_exp_mul_gaussianReal (μ := 0) (v := 1) t
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/MaxAbsSubZero.lean:31:  have mgf : ∀ t : ℝ, ∫ z, Real.exp (t * z) ∂gaussianReal 0 1 = Real.exp (t ^ 2 / 2) := fun t => by
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/MaxAbsSubZero.lean:32:    simpa [mgf] using congrFun (mgf_fun_id_gaussianReal (μ := 0) (v := 1)) t
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/MaxAbsSubZero.lean:33:  refine (integral_mono integrable_eq_gt_pow_gaussianReal_zero_one (((int 2).add (int (-2))).const_mul (3 / 2)) add_pow_le2).trans ?_
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/MaxAbsSubZero.lean:49:theorem dist_aux_le_mul_dist2 {L : Type*} [ValLattice L] {x : RFiltration L} {σ : ℝ} (law : x.lawOn = (gaussianReal 0 1).map fun z => σ * z)
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/MaxAbsSubZero.lean:54:  calc ∫ z, max (|σ * z| - ρ) 0 ^ 2 ∂gaussianReal 0 1
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/MaxAbsSubZero.lean:55:      ≤ ∫ z, σ ^ 4 / (16 * ρ ^ 2) * z ^ 4 ∂gaussianReal 0 1 :=
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/MaxAbsSubZero.lean:56:        integral_mono_of_nonneg (.of_forall fun _ => sq_nonneg _) (integrable_eq_gt_pow_gaussianReal_zero_one.const_mul _)
+edition2/src/Arithmetic/CoreLib/NSAbsFinEq/MaxAbsSubZero.lean:60:        exact mul_le_mul_of_nonneg_left integral_pow_gaussianReal_zero (by positivity)
+edition2/src/Arithmetic/CoreLib/Closed2VarPathImp/IntegrableEqGtEqGt.lean:19:    Integrable fun b => gaussianRealZeroOneRealAbs d (b - β) - if b < 0 then (1 : ℝ) else 0 := by
+edition2/src/Arithmetic/CoreLib/Closed2VarPathImp/IntegrableEqGtEqGt.lean:34:  simpa only [Pi.add_def, sub_add_sub_cancel] using ((integrable_eq_gt_gaussianReal d).comp_sub_right β).add steps
+edition2/src/Arithmetic/CoreLib/Closed2VarPathImp/MemAndRangeEqGt.lean:41:private theorem eq_mul_gaussianReal_norm (hx : Q x) (β : ℝ) {φ : ℝ} (hφ : 0 ≤ φ) :
+edition2/src/Arithmetic/CoreLib/Closed2VarPathImp/MemAndRangeEqGt.lean:42:    R.T.fn87 (R.fn201 x β) φ = φ * gaussianRealZeroOneRealAbs x.norm β := by
+edition2/src/Arithmetic/CoreLib/Closed2VarPathImp/MemAndRangeEqGt.lean:49:    R.T.MemAndLe (R.fn201 x β) ∧ R.T.fn262 (R.fn201 x β) = gaussianRealZeroOneRealAbs x.norm β := by
+edition2/src/Arithmetic/CoreLib/Closed2VarPathImp/MemAndRangeEqGt.lean:50:  have rk : R.T.fn262 (R.fn201 x β) = gaussianRealZeroOneRealAbs x.norm β := (R.eq_mul_gaussianReal_norm hQ hf hp hx β zero_le_one).trans (one_mul _)
+edition2/src/Arithmetic/CoreLib/Closed2VarPathImp/MemAndRangeEqGt.lean:52:  exact ⟨(Closed2.eq_mul_of_memAnd_iff (R.mem_unit2 hQ hf hp hx β) ho).2 fun φ hφ => rk ▸ R.eq_mul_gaussianReal_norm hQ hf hp hx β hφ, rk⟩
+edition2/src/Arithmetic/CoreLib/Closed2VarPathImp/MemAndRangeEqGt.lean:66:  rw [(hQ.plus hQ.zero).norm_eq_zero_iff_eq_trivObj.2 rfl, gaussianReal_zero_eq_le] at rk
+edition2/src/Arithmetic/CoreLib/Closed2VarPathImp/MemAndRangeEqGt.lean:77:    (R.antitone6 hQ hf hp hx) (by simpa only [rk, Fintype.card_unit, Nat.cast_one] using integrable_eq_gt_gaussianReal _)
+edition2/src/Arithmetic/CoreLib/Closed2VarPathImp/MemAndRangeEqGt.lean:78:  simp only [rk, Fintype.card_unit, Nat.cast_one, integral_gaussianReal_sub_lt] at fn269
+edition2/src/Arithmetic/CoreLib/Closed2VarPathImp/IntegrableEqGtEqGtOfIntegrableEq.lean:74:    ((ProbabilityTheory.gaussianReal 0 1).map fun z => x.norm * z) ?_ (fun b => ?_) ?_
+edition2/src/Arithmetic/CoreLib/Closed2VarPathImp/IntegrableEqGtEqGtOfIntegrableEq.lean:76:      ((ProbabilityTheory.memLp_id_gaussianReal 2).const_mul _)
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:64:theorem integral_gaussianReal_eq_integral_mul_one_mul (p q r : ℝ) {f : ℝ × ℝ → ℝ} (hf : Continuous f) : ∫ z, f z ∂gaussianRealZeroOneProdGaussianReal p q r =
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:65:    ∫ z, f (p * z.1, q * z.1 + r * z.2) ∂(gaussianReal 0 1).prod (gaussianReal 0 1) := by
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:66:  rw [gaussianRealZeroOneProdGaussianReal, integral_map (by fun_prop) hf.aestronglyMeasurable]
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:68:theorem gaussianReal_real_ici_eq (p q r a b : ℝ) : (gaussianRealZeroOneProdGaussianReal p q r).real (Ici a ×ˢ Ici b) = gaussianRealZeroOne p q r a b := by
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:69:  rw [gaussianRealZeroOneProdGaussianReal, map_measureReal_apply (by fun_prop) (measurableSet_Ici.prod measurableSet_Ici)]
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:72:theorem gaussianReal_map_eq_gt {p q r d : ℝ} (h : d ^ 2 = (p - q) ^ 2 + r ^ 2) :
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:73:    (gaussianRealZeroOneProdGaussianReal p q r).map (fun z => z.1 - z.2) = (gaussianReal 0 1).map fun z => d * z := by
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:76:    (fun t => by simpa only [form] using integrableEq_gaussianReal p q r t (-t)) (funext fun t => ?_)
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:77:  have pair := integralExp_gaussianReal_eq_exp p q r t (-t)
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:79:  rw [integral_exp_mul_gaussianReal, ← integralExpMul, pair]
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:83:theorem integral_max_one_sub_zero_gaussianReal_eq {p q r d : ℝ} (h : d ^ 2 = (p - q) ^ 2 + r ^ 2) (ϑ : ℝ) :
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:84:    ∫ z, max (z.1 - z.2 - ϑ) 0 ∂gaussianRealZeroOneProdGaussianReal p q r = integralMaxMul d ϑ := by
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:85:  have := congrArg (fun m : Measure ℝ => ∫ t, max (t - ϑ) 0 ∂m) (gaussianReal_map_eq_gt h)
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:89:    ∫ z, (z.1 - z.2) ^ 2 ∂gaussianRealZeroOneProdGaussianReal p q r = (p - q) ^ 2 + r ^ 2 := by
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:91:  have := congrArg (fun m : Measure ℝ => ∫ t, t ^ 2 ∂m) (gaussianReal_map_eq_gt h)
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:93:  have second : ∫ t : ℝ, t ^ 2 ∂gaussianReal 0 1 = 1 := by
+edition2/src/Arithmetic/CoreLib/GaussianRealRealIciEq.lean:94:    simpa [variance_eq_integral measurable_id'.aemeasurable] using variance_fun_id_gaussianReal (μ := 0) (v := 1)
+edition2/src/Arithmetic/CoreLib/ModP/BigSumUnivEqGtOmit.lean:210:  · rw [RFiltration.smul_lawOn_eq_map, ofRV_lawOn_eq_gaussianReal he.1, integrable_map_measure (by fun_prop) (by fun_prop)]
+edition2/src/Arithmetic/CoreLib/ModP/BigSumUnivEqGtOmit.lean:211:    simpa only [Function.comp_def, ← mul_assoc] using ProbabilityTheory.integrable_exp_mul_gaussianReal (s * ϱ)
+edition2/src/Arithmetic/CoreLib/ModP/ExistsEqUniv.lean:39:    FinSystem.dimOf (M := b.M) ((b.F x).step a ⊓ (b.F x').step a') = gaussianRealZeroOne p q r a a' := by
+edition2/src/Arithmetic/CoreLib/ModP/InnerEqZero.lean:17:private abbrev γ₂ : Measure (ℝ × ℝ) := (gaussianReal 0 1).prod (gaussianReal 0 1)
+edition2/src/Arithmetic/CoreLib/ModP/InnerEqZero.lean:19:private theorem joint_eq_map_eq_gt_mul_one (h : ∀ a b, val (x.step a ⊓ y.step b) = gaussianRealZeroOne p q r a b) :
+edition2/src/Arithmetic/CoreLib/ModP/InnerEqZero.lean:25:private theorem inner__eq_mul (h : ∀ a b, val (x.step a ⊓ y.step b) = gaussianRealZeroOne p q r a b) : inner_ x y = p * q := by
+edition2/src/Arithmetic/CoreLib/ModP/InnerEqZero.lean:26:  have field51 : MemLp (fun t : ℝ => t) 2 (gaussianReal 0 1) := memLp_id_gaussianReal 2
+edition2/src/Arithmetic/CoreLib/ModP/InnerEqZero.lean:27:  have int : Integrable (fun t : ℝ => t) (gaussianReal 0 1) := field51.integrable one_le_two
+edition2/src/Arithmetic/CoreLib/ModP/InnerEqZero.lean:28:  have sq : ∫ t, t ^ 2 ∂gaussianReal 0 1 = 1 := by
+edition2/src/Arithmetic/CoreLib/ModP/InnerEqZero.lean:29:    simpa [variance_eq_integral measurable_id.aemeasurable] using variance_id_gaussianReal (μ := 0) (v := 1)
+edition2/src/Arithmetic/CoreLib/ModP/InnerEqZero.lean:39:theorem step_eq_step_mul (h : ∀ a b, val (x.step a ⊓ y.step b) = gaussianRealZeroOne p q r a b) (h0 : inner_ x y = 0)
+edition2/src/Arithmetic/CoreLib/ModP/InnerEqZero.lean:49:  rw [h, hx, hy, gaussianRealZeroOne]
+edition2/src/Arithmetic/CoreLib/ModP/DependsOnRVOfRV.lean:39:theorem ofRV_lawOn_eq_gaussianReal {Z : Omega → Γ} (h : Loc Z) : (ofRV W Z).lawOn = ProbabilityTheory.gaussianReal 0 (H Z).toNNReal := by
+edition2/src/Arithmetic/CoreLib/ModP/DependsOnRVOfRV.lean:41:  have map := ProbabilityTheory.gaussianReal_map_const_mul (μ := 0) (v := 1) (VarPath.F (Setoid.ker Z)).norm
+edition2/src/Arithmetic/CoreLib/ModP/DependsOnRVOfRV.lean:43:  rw [ofRV, FinSystem.eq_dimOf, W.dimOf_step_eq_gaussianReal_norm (ker_isTame h), gaussianRealZeroOneRealAbs, ← ker_norm_pow_eq h, Real.toNNReal_of_nonneg (sq_nonneg _),
+edition2/src/Arithmetic/CoreLib/ModP/StepSubImpStepSubSmul.lean:119:  have law : (W.F x).lawOn = (ProbabilityTheory.gaussianReal 0 1).map fun z => x.norm * z := by
+edition2/src/Arithmetic/CoreLib/ModP/StepSubImpStepSubSmul.lean:121:    rw [FinSystem.eq_dimOf, W.dimOf_step_eq_gaussianReal_norm h, gaussianRealZeroOneRealAbs, map_measureReal_apply (by fun_prop) measurableSet_Ici]
+edition2/src/Arithmetic/CoreLib/ModP/StepSubImpStepSubSmul.lean:125:  simp only [Function.comp_def, mul_pow, integral_const_mul, integral_pow_mul_gaussianReal]
+edition2/src/Arithmetic/CoreLib/Struct/DistEqDistOn.lean:59:private theorem lawOn_eq_gaussianReal_zero_one_map_eq {x : VarPath N} (hx : Q x) :
+edition2/src/Arithmetic/CoreLib/Struct/DistEqDistOn.lean:60:    (F x).lawOn = (ProbabilityTheory.gaussianReal 0 1).map fun z => x.norm * z := by
+edition2/src/Arithmetic/CoreLib/Struct/DistEqDistOn.lean:62:  refine NSEqGtElim.lawOn_eq_gaussianReal_zero fun ϑ => add_left_cancel (a := ϑ) ?_
+edition2/src/Arithmetic/CoreLib/Struct/DistEqDistOn.lean:66:theorem dimOf_step_eq_gaussianReal_norm {x : VarPath N} (hx : Q x) (b : ℝ) : FinSystem.dimOf ((F x).step b) = gaussianRealZeroOneRealAbs x.norm b := by
+edition2/src/Arithmetic/CoreLib/Struct/DistEqDistOn.lean:67:  rw [← FinSystem.eq_dimOf, ← RFiltration.real_ici_eq_step, r.lawOn_eq_gaussianReal_zero_one_map_eq hQ h hx, NSEqGtElim.gaussianReal_zero_one_map_eq_gt_mul]
+edition2/src/Arithmetic/CoreLib/Struct/DistEqDistOn.lean:69:  rw [r.lawOn_eq_gaussianReal_zero_one_map_eq hQ h hx, NSEqGtElim.gaussianReal_zero_one_map (mt (hQ.plus hx).norm_eq_zero_iff_eq_trivObj.1 h0)]
+edition2/src/Arithmetic/CoreLib/Full/EqMassEq.lean:29:  exact gaussianReal_eq_gaussianReal2 (by rw [← left, norm hc.1, hp]) (by linarith) (by rw [← right, norm hc.2.1, hr]) a b
+edition2/src/Arithmetic/CoreLib/NSStruct/LimUnderAtTopEq.lean:55:theorem limUnder_step_eq_gaussianReal (hx : x.PosPath) (ne : x ≠ trivObj) (b : ℝ) : val ((limUnderAtTopEq m x).step b) = gaussianRealZeroOneRealAbs x.norm b := by
+edition2/src/Arithmetic/CoreLib/NSStruct/LimUnderAtTopEq.lean:59:      (continuousAt_eq_gt_gaussianReal pos c).comp (continuousAt_const.prodMk continuousAt_id)) (fun c => ?_) b
+edition2/src/Arithmetic/CoreLib/NSStruct/LimUnderAtTopEq.lean:60:  refine ((continuousAt_eq_gt_gaussianReal pos c).tendsto.comp
+edition2/src/Arithmetic/CoreLib/NSStruct/LimUnderAtTopEq.lean:62:  exact (m.rep.dimOf_step_eq_gaussianReal_norm plusImp_posPath_varPath_imp m.structUnit (pull_posPath hx k) c).symm
+edition2/src/Arithmetic/CoreLib/NSStruct/LimUnderAtTopEq.lean:78:  simp only [limUnder_step_eq_gaussianReal m h.chain e]
+edition2/src/Arithmetic/CoreLib/NSStruct/LimUnderAtTopEq.lean:79:  exact (continuousAt_eq_gt_gaussianReal (fun n => e (h.chain.1.norm_eq_zero_iff_eq_trivObj.1 n)) b).comp
+edition2/src/Arithmetic/CoreLib/NSStruct/LimUnderAtTopEq.lean:137:  have law : ∀ k, RFiltration.joint (m.F (x.pull k)) (m.F (x'.pull k)) = gaussianRealZeroOneProdGaussianReal _ _ _ := fun k =>
+edition2/src/Arithmetic/CoreLib/NSStruct/LimUnderAtTopEq.lean:139:    RFiltration.joint_eq _ _ fun a b => (gaussianReal_real_ici_eq _ _ _ a b).trans (m.normal _ _ _ (pull_posPath hx k)
+edition2/src/Arithmetic/CoreLib/NSStruct/LimUnderAtTopEq.lean:142:  rw [← gaussianReal_real_ici_eq, gaussianReal_eq_gaussianReal (hp.trans h₁.symm) (hq.trans h₂.symm) (hr.trans h₃.symm),
+edition2/src/Arithmetic/CoreLib/NSStruct/LimUnderAtTopEq.lean:153:    exact tendsto_eq_gt_integral_gaussianReal_atTop (tendsto_eq_gt_pull hx) h6
+edition2/src/Arithmetic/CoreLib/NSStruct/ContinuousAtEqGtGaussianReal.lean:12:theorem continuousAt_eq_gt_gaussianReal {d : ℝ} (hd : d ≠ 0) (b : ℝ) :
+edition2/src/Arithmetic/CoreLib/NSStruct/ContinuousAtEqGtGaussianReal.lean:13:    ContinuousAt (fun p : ℝ × ℝ => gaussianRealZeroOneRealAbs p.1 p.2) (d, b) := by
+edition2/src/Arithmetic/CoreLib/NSStruct/ContinuousAtEqGtGaussianReal.lean:16:  simp only [gaussianRealZeroOneRealAbs, fun p => (integral_indicator_one (μ := gaussianReal 0 1) (field91 p)).symm]
+edition2/src/Arithmetic/CoreLib/NSStruct/ContinuousAtEqGtGaussianReal.lean:21:  · have := nullSingletonClass_gaussianReal (μ := 0) (one_ne_zero (α := NNReal))
+edition2/src/Arithmetic/CoreLib/NSStruct/ContinuousAtEqGtGaussianReal.lean:32:theorem gaussianReal_eq_gaussianReal {p q r p' q' r' : ℝ} (h₁ : p ^ 2 = p' ^ 2) (h₂ : p * q = p' * q')
+edition2/src/Arithmetic/CoreLib/NSStruct/ContinuousAtEqGtGaussianReal.lean:33:    (h₃ : q ^ 2 + r ^ 2 = q' ^ 2 + r' ^ 2) : gaussianRealZeroOneProdGaussianReal p q r = gaussianRealZeroOneProdGaussianReal p' q' r' := by
+edition2/src/Arithmetic/CoreLib/NSStruct/ContinuousAtEqGtGaussianReal.lean:34:  refine eq92 (integrableEq_gaussianReal _ _ _) (integrableEq_gaussianReal _ _ _) fun a _ b _ => ?_
+edition2/src/Arithmetic/CoreLib/NSStruct/ContinuousAtEqGtGaussianReal.lean:35:  rw [integralExp_gaussianReal_eq_exp, integralExp_gaussianReal_eq_exp]
+edition2/src/Arithmetic/CoreLib/NSStruct/ContinuousAtEqGtGaussianReal.lean:48:theorem tendsto_eq_gt_integral_gaussianReal_atTop {p q r : ℕ → ℝ} {p' q' r' : ℝ} (hp : Tendsto p atTop (𝓝 p'))
+edition2/src/Arithmetic/CoreLib/NSStruct/ContinuousAtEqGtGaussianReal.lean:51:    Tendsto (fun k => ∫ z, f z ∂gaussianRealZeroOneProdGaussianReal (p k) (q k) (r k)) atTop (𝓝 (∫ z, f z ∂gaussianRealZeroOneProdGaussianReal p' q' r')) := by
+edition2/src/Arithmetic/CoreLib/NSStruct/ContinuousAtEqGtGaussianReal.lean:52:  simp only [integral_gaussianReal_eq_integral_mul_one_mul _ _ _ hf]
+edition2/src/Arithmetic/CoreLib/ISupAlongEq.lean:47:    ∀ a b, FinSystem.dimOf (M := M) ((F x).step a ⊓ (F x').step b) = gaussianRealZeroOne p q r a b
+edition2/src/Arithmetic/CoreLib/CoordIdxImpCoordIdx/FintypeDecidable.lean:44:          (𝓝 (∫ z, f z ∂gaussianRealZeroOneProdGaussianReal p q r)) := by
+edition2/src/Arithmetic/CoreLib/CoordIdxImpCoordIdx/FintypeDecidable.lean:62:  · simpa only [P.joint_eqEq_eq_lawOn _ hx hx', integral_gaussianReal_eq_integral_mul_one_mul p q r hf] using lim f C hf bound
+edition2/src/Arithmetic/CoreLib/CoordIdxImpCoordIdx/FintypeDecidable.lean:78:  rw [integral_max_one_sub_zero_gaussianReal_eq hd] at subSub
+edition2/src/Arithmetic/CoreLib/CoordIdxImpCoordIdx/FintypeDecidable.lean:109:    ∃ p q s : ℝ, dist (P.F x) (P.F x') ^ 2 = (p - q) ^ 2 + s ^ 2 ∧ RFiltration.joint (F x) (F x') = gaussianRealZeroOneProdGaussianReal p q s := by
+edition2/src/Arithmetic/CoreLib/CoordIdxImpCoordIdx/FintypeDecidable.lean:125:    FinSystem.dimOf (M := M) ((F x).step a ⊓ (F x').step b) = gaussianRealZeroOne p q r a b := by
+edition2/src/Arithmetic/CoreLib/CoordIdxImpCoordIdx/FintypeDecidable.lean:127:  exact ⟨p, q, s, fun a b => by rw [← gaussianReal_real_ici_eq, ← law, RFiltration.joint_real_ici_eq_step]; rfl⟩
+edition2/src/Arithmetic/CoreLib/NSAlongEqGt/PairedEqPaired.lean:145:  have law : RFiltration.joint (Z.F x) (Z.F x') = gaussianRealZeroOneProdGaussianReal p q r :=
+edition2/src/Arithmetic/CoreLib/NSAlongEqGt/PairedEqPaired.lean:146:    RFiltration.joint_eq _ _ fun a b => (gaussianReal_real_ici_eq p q r a b).trans (h a b).symm
+edition2/src/Arithmetic/CoreLib/NSAlongEqGt/PairedEqPaired.lean:147:  rw [Z.rep.paired_eq_paired3 plusImp_isTame_varPath_imp Z.model hx hx', law, integral_max_one_sub_zero_gaussianReal_eq]
+edition2/src/Arithmetic/CoreLib/NSAlongEqGt/EqGtAddOmitVariable.lean:67:    ∑ i, (gaussianRealZeroOneRealAbs (x i).norm (b i - ε) - gaussianRealZeroOneRealAbs (x i).norm (b i)) := by
+edition2/src/Arithmetic/CoreLib/NSAlongEqGt/EqGtAddOmitVariable.lean:75:    ∑ i, (gaussianRealZeroOneRealAbs (x i).norm (b i - ε) - gaussianRealZeroOneRealAbs (x i).norm (b i)) := by
+edition2/src/Arithmetic/CoreLib/NSAlongEqGt/EqGtAddOmitVariable.lean:77:  simp only [Z.rep.dimOf_step_eq_gaussianReal_norm plusImp_isTame_varPath_imp Z.model (hx _), zero_add, neg_add_eq_sub]
+edition2/src/Arithmetic/CoreLib/NSAlongEqGt/EqGtAddOmitVariable.lean:127:    (tendsto_eq_gt_gaussianReal (x i).norm (b i)).sub_const (gaussianRealZeroOneRealAbs (x i).norm (b i))
+edition2/src/Arithmetic/CoreLib/NSAlongEqGt/ContinuousIntegralMax.lean:13:  have int : ∀ ϑ, Integrable (fun z : ℝ => max (d * z - ϑ) 0) (gaussianReal 0 1) := fun ϑ =>
+edition2/src/Arithmetic/CoreLib/NSAlongEqGt/ContinuousIntegralMax.lean:14:    ((((memLp_id_gaussianReal 1).integrable le_rfl).const_mul d).sub (integrable_const ϑ)).pos_part
+edition2/src/Arithmetic/CoreLib/NSAlongEqGt/ContinuousIntegralMax.lean:24:theorem tendsto_eq_gt_gaussianReal (d b : ℝ) :
+edition2/src/Arithmetic/CoreLib/NSAlongEqGt/ContinuousIntegralMax.lean:25:    Tendsto (fun ε => gaussianRealZeroOneRealAbs d (b - ε)) (𝓝[>] 0) (𝓝 (gaussianRealZeroOneRealAbs d b)) := by
+edition2/src/Arithmetic/CoreLib/NSAlongEqGt/ContinuousIntegralMax.lean:30:  have lim := tendsto_measure_biInter_gt (μ := gaussianReal 0 1) (s := fun ε : ℝ => {z | b - ε ≤ d * z}) (a := 0)
+edition2/src/Arithmetic/CoreLib/NrmPowEqPowAndInnerEq.lean:13:theorem gaussianReal_eq_gaussianReal2 {p q r p' q' r' : ℝ} (h₁ : p ^ 2 = p' ^ 2) (h₂ : p * q = p' * q')
+edition2/src/Arithmetic/CoreLib/NrmPowEqPowAndInnerEq.lean:14:    (h₃ : q ^ 2 + r ^ 2 = q' ^ 2 + r' ^ 2) (a b : ℝ) : gaussianRealZeroOne p q r a b = gaussianRealZeroOne p' q' r' a b := by
+edition2/src/Arithmetic/CoreLib/NrmPowEqPowAndInnerEq.lean:15:  have law : gaussianRealZeroOneProdGaussianReal p q r = gaussianRealZeroOneProdGaussianReal p' q' r' := by
+edition2/src/Arithmetic/CoreLib/NrmPowEqPowAndInnerEq.lean:16:    refine eq92 (integrableEq_gaussianReal _ _ _) (integrableEq_gaussianReal _ _ _) fun s _ t _ => ?_
+edition2/src/Arithmetic/CoreLib/NrmPowEqPowAndInnerEq.lean:17:    rw [integralExp_gaussianReal_eq_exp, integralExp_gaussianReal_eq_exp]
+edition2/src/Arithmetic/CoreLib/NrmPowEqPowAndInnerEq.lean:20:  rw [← gaussianReal_real_ici_eq, law, gaussianReal_real_ici_eq]
+edition2/src/Arithmetic/CoreLib/NrmPowEqPowAndInnerEq.lean:22:theorem integral_one_pow_gaussianReal (p q r : ℝ) : ∫ z, z.1 ^ 2 ∂gaussianRealZeroOneProdGaussianReal p q r = p ^ 2 := by
+edition2/src/Arithmetic/CoreLib/NrmPowEqPowAndInnerEq.lean:24:  rw [integral_gaussianReal_eq_integral_mul_one_mul _ _ _ (by fun_prop)] at h ⊢
+edition2/src/Arithmetic/CoreLib/NrmPowEqPowAndInnerEq.lean:27:theorem integral_pow_gaussianReal_eq (p q r : ℝ) : ∫ z, z.2 ^ 2 ∂gaussianRealZeroOneProdGaussianReal p q r = q ^ 2 + r ^ 2 := by
+edition2/src/Arithmetic/CoreLib/NrmPowEqPowAndInnerEq.lean:29:  rw [integral_gaussianReal_eq_integral_mul_one_mul _ _ _ (by fun_prop)] at h ⊢
+edition2/src/Arithmetic/CoreLib/NrmPowEqPowAndInnerEq.lean:33:    (h : ∀ a b, val (x.step a ⊓ y.step b) = gaussianRealZeroOne p q r a b) :
+edition2/src/Arithmetic/CoreLib/NrmPowEqPowAndInnerEq.lean:35:  have law : RFiltration.joint x y = gaussianRealZeroOneProdGaussianReal p q r :=
+edition2/src/Arithmetic/CoreLib/NrmPowEqPowAndInnerEq.lean:36:    RFiltration.joint_eq _ _ fun a b => (gaussianReal_real_ici_eq p q r a b).trans (h a b).symm
+edition2/src/Arithmetic/CoreLib/NrmPowEqPowAndInnerEq.lean:39:      integral_one_pow_gaussianReal]
+edition2/src/Arithmetic/CoreLib/NrmPowEqPowAndInnerEq.lean:42:      integral_pow_gaussianReal_eq]
+edition2/src/Arithmetic/CoreLib/IntegralExpMul.lean:88:def gaussianRealZeroOneProdGaussianReal (p q s : ℝ) : Measure (ℝ × ℝ) :=
+edition2/src/Arithmetic/CoreLib/IntegralExpMul.lean:89:  ((gaussianReal 0 1).prod (gaussianReal 0 1)).map fun z => (p * z.1, q * z.1 + s * z.2)
+edition2/src/Arithmetic/CoreLib/IntegralExpMul.lean:91:instance (p q s : ℝ) : IsProbabilityMeasure (gaussianRealZeroOneProdGaussianReal p q s) := by
+edition2/src/Arithmetic/CoreLib/IntegralExpMul.lean:92:  unfold gaussianRealZeroOneProdGaussianReal; infer_instance
+edition2/src/Arithmetic/CoreLib/IntegralExpMul.lean:94:theorem integral_exp_mul_gaussianReal (t : ℝ) : ∫ z, Real.exp (t * z) ∂gaussianReal 0 1 = Real.exp (t ^ 2 / 2) := by
+edition2/src/Arithmetic/CoreLib/IntegralExpMul.lean:95:  simpa [mgf] using congrFun (mgf_fun_id_gaussianReal (μ := 0) (v := 1)) t
+edition2/src/Arithmetic/CoreLib/IntegralExpMul.lean:101:theorem integrableEq_gaussianReal (p q s : ℝ) : IntegrableEqGt (gaussianRealZeroOneProdGaussianReal p q s) := fun a b => by
+edition2/src/Arithmetic/CoreLib/IntegralExpMul.lean:102:  rw [gaussianRealZeroOneProdGaussianReal, integrable_map_measure (by fun_prop) (by fun_prop)]
+edition2/src/Arithmetic/CoreLib/IntegralExpMul.lean:104:    (integrable_exp_mul_gaussianReal (a * p + b * q)).mul_prod (integrable_exp_mul_gaussianReal (b * s))
+edition2/src/Arithmetic/CoreLib/IntegralExpMul.lean:106:theorem integralExp_gaussianReal_eq_exp (p q s a b : ℝ) :
+edition2/src/Arithmetic/CoreLib/IntegralExpMul.lean:107:    integralExpMul (gaussianRealZeroOneProdGaussianReal p q s) a b = Real.exp (((a * p + b * q) ^ 2 + (b * s) ^ 2) / 2) := by
+edition2/src/Arithmetic/CoreLib/IntegralExpMul.lean:108:  rw [integralExpMul, gaussianRealZeroOneProdGaussianReal, integral_map (by fun_prop) (by fun_prop)]
+edition2/src/Arithmetic/CoreLib/IntegralExpMul.lean:111:    integral_exp_mul_gaussianReal, integral_exp_mul_gaussianReal, ← Real.exp_add, add_div]
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:32:def integralPowGaussianReal : ℝ := ∫ z, z ^ 4 ∂gaussianReal 0 1
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:34:theorem pow_mul_gaussianReal_zero (σ b : ℝ) {s : Set ℝ} (hs : ∀ z ∈ s, |b| ≤ |σ * z|) :
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:35:    b ^ 4 * (gaussianReal 0 1).real s ≤ σ ^ 4 * integralPowGaussianReal := by
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:36:  have int : Integrable (fun z : ℝ => z ^ 4) (gaussianReal 0 1) := by
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:37:    have := (memLp_id_gaussianReal (μ := 0) (v := 1) 4).integrable_norm_pow (p := 4) (by norm_num)
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:39:  have h := mul_meas_ge_le_integral_of_nonneg (μ := gaussianReal 0 1) (f := fun z => σ ^ 4 * z ^ 4)
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:46:theorem binEntropy_gaussianReal_mul_pow (σ b : ℝ) :
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:47:    Real.binEntropy (gaussianRealZeroOneRealAbs σ b) * b ^ 2 ≤ 2 * √integralPowGaussianReal * σ ^ 2 := by
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:49:      Real.binEntropy ((gaussianReal 0 1).real s) * b ^ 2 ≤ 2 * √integralPowGaussianReal * σ ^ 2 := fun s hs => by
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:50:    have h := Real.sqrt_le_sqrt (pow_mul_gaussianReal_zero σ b hs)
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:54:    have h' := binEntropy_le_mul_sqrt (measureReal_nonneg (μ := gaussianReal 0 1) (s := s)) measureReal_le_one
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:59:    rw [gaussianRealZeroOneRealAbs, ← Real.binEntropy_one_sub, ← probReal_compl_eq_one_sub hm]
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:64:theorem binEntropy_gaussianReal_le_add {σ δ a b : ℝ} (hσ : 0 ≤ σ) (hδ : 0 < δ) (h : |b - a| ≤ δ) :
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:65:    Real.binEntropy (gaussianRealZeroOneRealAbs σ b) ≤ (3 + 4 * √integralPowGaussianReal) * (1 + (a / (σ + δ)) ^ 2)⁻¹ := by
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:66:  have h₀ : 0 ≤ Real.binEntropy (gaussianRealZeroOneRealAbs σ b) := Real.binEntropy_nonneg measureReal_nonneg measureReal_le_one
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:67:  have h₁ : Real.binEntropy (gaussianRealZeroOneRealAbs σ b) ≤ 1 :=
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:69:  have h₂ := binEntropy_gaussianReal_mul_pow σ b
+edition2/src/Arithmetic/CoreLib/IntegralPowGaussianReal.lean:76:  have h₃ : Real.binEntropy (gaussianRealZeroOneRealAbs σ b) * a ^ 2 ≤ (2 + 4 * √integralPowGaussianReal) * (σ + δ) ^ 2 := by
+edition2/src/Arithmetic/CoreLib/IntegralPowMulGaussianReal.lean:32:theorem integrable_eq_gt_pow2 (n : ℕ) : Integrable (fun z : ℝ => z ^ n) (gaussianReal 0 1) :=
+edition2/src/Arithmetic/CoreLib/IntegralPowMulGaussianReal.lean:35:theorem integral_pow_add_gaussianReal (n : ℕ) :
+edition2/src/Arithmetic/CoreLib/IntegralPowMulGaussianReal.lean:36:    ∫ z, z ^ (n + 2) ∂gaussianReal 0 1 = (n + 1) * ∫ z, z ^ n ∂gaussianReal 0 1 := by
+edition2/src/Arithmetic/CoreLib/IntegralPowMulGaussianReal.lean:37:  have dens : ∀ m : ℕ, ∫ z, z ^ m ∂gaussianReal 0 1 =
+edition2/src/Arithmetic/CoreLib/IntegralPowMulGaussianReal.lean:39:    rw [integral_gaussianReal_eq_integral_smul one_ne_zero, ← integral_const_mul]
+edition2/src/Arithmetic/CoreLib/IntegralPowMulGaussianReal.lean:47:theorem integral_pow_mul_gaussianReal (k : ℕ) :
+edition2/src/Arithmetic/CoreLib/IntegralPowMulGaussianReal.lean:48:    ∫ z, z ^ (2 * k) ∂gaussianReal 0 1 = Nat.doubleFactorial (2 * k - 1) := by
+edition2/src/Arithmetic/CoreLib/IntegralPowMulGaussianReal.lean:52:    rw [mul_add_one, integral_pow_add_gaussianReal, ih, show 2 * k + 2 - 1 = 2 * k + 1 from rfl,
+edition2/src/Arithmetic/CoreLib/FinSystemZeroMass/InnerEqInnerOnAnd.lean:32:      (∀ b, FinSystem.dimOf ((F x).step b) = gaussianRealZeroOneRealAbs x.norm b) ∧
+edition2/src/Arithmetic/CoreLib/FinSystemZeroMass/InnerEqInnerOnAnd.lean:40:  exact ⟨NSAddSumMul.average_eq2 h hx hI, NSAddSumMul.nrm_eq_nrm h hx hI, NSAddSumMul.dimOf_step_eq_gaussianReal_norm h hx hI, fun _ => NSAddSumMul.rescaleBy_eq_smul h hQ hx⟩
+edition2/src/Arithmetic/CoreLib/Networks/AtTopEqGtSub.lean:131:theorem rel_zero_eq_ofReal_exp_mul_gaussianReal (j : J) (c b : ℝ) : ρ.M.rel (ρ.zero3 ⟨r₀, 0⟩ (pc j) c b) (ρ.K ⟨r₀, 0⟩) =
+edition2/src/Arithmetic/CoreLib/Networks/AtTopEqGtSub.lean:132:    ENNReal.ofReal (Real.exp c * gaussianRealZeroOne2 ‖ξ j‖ b) := by
+edition2/src/Arithmetic/CoreLib/Networks/AtTopEqGtSub.lean:134:  rw [h.rel_eq_rel12 (h.pred_zero12 j ρ ρ' j c b) (h.pred_zero5 j ρ ρ'), h.fintypeImp3.rel_zero_eq_ofReal, h.fintypeImp3.rel_zero_eq_ofReal_gaussianReal_norm,
+edition2/src/Arithmetic/CoreLib/Networks/AtTopEqGtSub.lean:137:theorem rel_zero_eq_ofReal_gaussianReal (j j' : J) {p q s : ℝ} (hp : p ^ 2 = ‖ξ j‖ ^ 2) (hq : p * q = inner ℝ (ξ j) (ξ j'))
+edition2/src/Arithmetic/CoreLib/Networks/AtTopEqGtSub.lean:140:      ENNReal.ofReal (gaussianRealZeroOne p q s a b) := by
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLeOneSub.lean:68:theorem gaussianReal_le_one_sub {σ : ℝ} (hσ : 0 < σ) (b : ℝ) : gaussianRealZeroOne2 σ b ≤ 1 - gaussianRealZeroOne2 σ (-b) := by
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLeOneSub.lean:70:  have hneg : (gaussianReal 0 1).map (fun z : ℝ => -z) = gaussianReal 0 1 := by
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLeOneSub.lean:71:    rw [gaussianReal_map_neg, neg_zero]
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLeOneSub.lean:72:  have hsym : gaussianRealZeroOne2 σ b = (gaussianReal 0 1).real {z | σ * z ≤ -b} := by
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLeOneSub.lean:73:    rw [← hneg, map_measureReal_apply (by fun_prop) (measurableSet_le (by fun_prop) measurable_const), gaussianRealZeroOne2]
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLeOneSub.lean:81:  have hatom : (gaussianReal 0 1).real {-b / σ} = 0 := by
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLeOneSub.lean:82:    have := nullSingletonClass_gaussianReal (μ := 0) (v := 1) one_ne_zero
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLeOneSub.lean:84:  calc gaussianRealZeroOne2 σ b ≤ (gaussianReal 0 1).real ({z | -b ≤ σ * z}ᶜ ∪ {-b / σ}) := hsym ▸ measureReal_mono hsub
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLeOneSub.lean:85:    _ ≤ (gaussianReal 0 1).real {z | -b ≤ σ * z}ᶜ + (gaussianReal 0 1).real {-b / σ} := measureReal_union_le _ _
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLeOneSub.lean:86:    _ = 1 - gaussianRealZeroOne2 σ (-b) := by rw [probReal_compl_eq_one_sub hmeas, hatom, add_zero, gaussianRealZeroOne2]
+edition2/src/Arithmetic/CoreLib/Networks/InnerEq.lean:16:theorem integral_one_mul_gaussianReal (p q s : ℝ) : ∫ z, z.1 * z.2 ∂gaussianRealZeroOneProdGaussianReal p q s = p * q := by
+edition2/src/Arithmetic/CoreLib/Networks/InnerEq.lean:17:  have sq : Integrable (fun t : ℝ => t ^ 2) (gaussianReal 0 1) := (memLp_id_gaussianReal 2).integrable_sq
+edition2/src/Arithmetic/CoreLib/Networks/InnerEq.lean:18:  have one : Integrable (fun t : ℝ => t) (gaussianReal 0 1) := (memLp_id_gaussianReal 2).integrable one_le_two
+edition2/src/Arithmetic/CoreLib/Networks/InnerEq.lean:19:  have second : ∫ t : ℝ, t ^ 2 ∂gaussianReal 0 1 = 1 := by
+edition2/src/Arithmetic/CoreLib/Networks/InnerEq.lean:20:    simpa [variance_eq_integral measurable_id'.aemeasurable] using variance_fun_id_gaussianReal (μ := 0) (v := 1)
+edition2/src/Arithmetic/CoreLib/Networks/InnerEq.lean:22:  rw [integral_gaussianReal_eq_integral_mul_one_mul p q s (f := fun z => z.1 * z.2) (by fun_prop)]
+edition2/src/Arithmetic/CoreLib/Networks/InnerEq.lean:53:    ((gaussianReal 0 1).map fun z => √(G j j) * z) ?_ (fun b => ?_) ?_
+edition2/src/Arithmetic/CoreLib/Networks/InnerEq.lean:54:  · exact (memLp_map_measure_iff aestronglyMeasurable_id (by fun_prop)).2 ((memLp_id_gaussianReal 2).const_mul _)
+edition2/src/Arithmetic/CoreLib/Networks/InnerEq.lean:55:  · rw [NSAntiAntitoneEq.read_unit_eq_rel W (le_zero12 ρ _ _ _ _) (zero_le20 ρ _ (hc j) _ _), h.rel_zero_eq_ofReal_exp_mul_gaussianReal hc hr, Real.exp_zero, one_mul,
+edition2/src/Arithmetic/CoreLib/Networks/InnerEq.lean:64:    W.read Unit (ρ.zero3 ⟨r₀, 0⟩ (pc j') 0 b)) = gaussianRealZeroOne p q s a b := by
+edition2/src/Arithmetic/CoreLib/Networks/InnerEq.lean:67:      (inf_le_left.trans (zero_le20 ρ _ (hc j) _ _)), h.rel_zero_eq_ofReal_gaussianReal hc hr ρ j j' hp hq hs]
+edition2/src/Arithmetic/CoreLib/Networks/InnerEq.lean:72:  have law : RFiltration.joint x y = gaussianRealZeroOneProdGaussianReal p q s := RFiltration.joint_eq x y fun a b => by
+edition2/src/Arithmetic/CoreLib/Networks/InnerEq.lean:73:    rw [gaussianReal_real_ici_eq, hx, hy, FinSystem.eq_dimOf, dimOf_eq_read_unit h hc hr W hp hq hs]
+edition2/src/Arithmetic/CoreLib/Networks/InnerEq.lean:74:  rw [RFiltration.inner__eq, law, integral_one_mul_gaussianReal, hq]
+edition2/src/Arithmetic/CoreLib/Networks/TrivObjAbbrevZeroZero.lean:47:theorem gaussianReal_zero_eq_zero_gaussianReal_zero (b : ℝ) : gaussianRealZeroOne2 0 b = if b ≤ 0 then 1 else 0 := by
+edition2/src/Arithmetic/CoreLib/Networks/TrivObjAbbrevZeroZero.lean:48:  rw [gaussianRealZeroOne2]
+edition2/src/Arithmetic/CoreLib/Networks/TrivObjAbbrevZeroZero.lean:62:      fun c => by rw [(aux47 h A hx).rel_zero_eq_ofReal_exp_mul_gaussianReal hc hr ρ true c b, ← h₀, Real.sqrt_zero, gaussianReal_zero_eq_zero_gaussianReal_zero]
+edition2/src/Arithmetic/CoreLib/Networks/ElimTrivObjInr.lean:65:  mass := (gaussianReal_le_one_sub hσ b).trans (h.mass.trans_eq (oneOne_zero_eq_oneOne r _ _))
+edition2/src/Arithmetic/CoreLib/Networks/EqTrivObjOrExistsAnd.lean:47:theorem gaussianReal_zero_eq_zero_gaussianReal_zero (b : ℝ) : gaussianRealZeroOne2 0 b = 0 ∨ gaussianRealZeroOne2 0 b = 1 := by
+edition2/src/Arithmetic/CoreLib/Networks/EqTrivObjOrExistsAnd.lean:48:  unfold gaussianRealZeroOne2
+edition2/src/Arithmetic/CoreLib/Networks/EqTrivObjOrExistsAnd.lean:93:    rw [pow_unit_eq2, hF.rel_zero_eq_ofReal_exp_mul_gaussianReal hc hr ρ true, ← hσ, Real.exp_zero, one_mul] at hl
+edition2/src/Arithmetic/CoreLib/Networks/EqTrivObjOrExistsAnd.lean:94:    rcases gaussianReal_zero_eq_zero_gaussianReal_zero b with e | e <;> rw [e] at hl
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLtOne.lean:12:    Real.exp (σ ^ 2 / 2 + β) + ∫ z, max (1 - Real.exp (σ * z + β)) 0 ∂gaussianReal 0 1 := by
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLtOne.lean:13:  have hint : Integrable (fun z => Real.exp (σ * z + β)) (gaussianReal 0 1) := by
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLtOne.lean:14:    simpa only [Real.exp_add] using (integrable_exp_mul_gaussianReal (μ := 0) (v := 1) σ).mul_const _
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLtOne.lean:15:  have x2 : ∫ z, Real.exp (σ * z + β) ∂gaussianReal 0 1 = Real.exp (σ ^ 2 / 2 + β) := by
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLtOne.lean:16:    have h := congrFun (mgf_fun_id_gaussianReal (μ := 0) (v := 1)) σ
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLtOne.lean:19:  have hpos : Integrable (fun z => max (1 - Real.exp (σ * z + β)) 0) (gaussianReal 0 1) :=
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLtOne.lean:31:      (𝓝 (1 - gaussianRealZeroOne2 σ b)) := by
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLtOne.lean:33:  have hlim : 1 - gaussianRealZeroOne2 σ b = ∫ z, {z : ℝ | b ≤ σ * z}ᶜ.indicator 1 z ∂gaussianReal 0 1 := by
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLtOne.lean:34:    rw [integral_indicator_one hm.compl, probReal_compl_eq_one_sub hm, gaussianRealZeroOne2]
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLtOne.lean:36:      ∫ z, max (1 - Real.exp (Ξ * σ * z + -(Ξ * b))) 0 ∂gaussianReal 0 1 := by
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLtOne.lean:54:theorem gaussianReal_lt_one {σ : ℝ} (hσ : 0 < σ) (b : ℝ) : gaussianRealZeroOne2 σ b < 1 := by
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLtOne.lean:56:  rw [← sub_pos, gaussianRealZeroOne2, ← probReal_compl_eq_one_sub hm]
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealLtOne.lean:58:  have h0 := gaussianReal_absolutelyContinuous' 0 one_ne_zero h
+edition2/src/Arithmetic/CoreLib/Networks/EqEqRescaleByMulEq.lean:56:    (hδ : δ ∈ Set.Ioc (0 : ℝ) 1) {p : ℝ} (hp : p < (1 - gaussianRealZeroOne2 (field41 I x) b) ^ (1 + ε)) :
+edition2/src/Arithmetic/CoreLib/Networks/EqEqRescaleByMulEq.lean:61:  have hΦ := sub_pos.2 (gaussianReal_lt_one hσ b)
+edition2/src/Arithmetic/CoreLib/Networks/EqEqRescaleByMulEq.lean:62:  have h6 : Real.log p / (1 + ε) < Real.log (1 - gaussianRealZeroOne2 (field41 I x) b) := by
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSubAddPowMul.lean:26:  mass : gaussianRealZeroOne2 σ b ≤ r.one_one ⟨pr 0, 0⟩ ⟨u, 0⟩
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSubAddPowMul.lean:31:  mass : 1 - gaussianRealZeroOne2 σ b ≤ r.one_one ⟨τ, 0⟩ ⟨pc 0, 0⟩
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSubAddPowMul.lean:52:theorem rel_zero_eq_ofReal_exp_mul_gaussianReal (j : J) (c b : ℝ) : ρ.M.rel (ρ.zero3 ⟨r₀, 0⟩ (pc j) c b) (ρ.K ⟨r₀, 0⟩) =
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSubAddPowMul.lean:53:    ENNReal.ofReal (Real.exp c * gaussianRealZeroOne2 √(G j j) b) := by
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSubAddPowMul.lean:55:  rw [fn282.rel_zero_eq_ofReal_exp_mul_gaussianReal, norm]
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSubAddPowMul.lean:57:theorem rel_zero_eq_ofReal_gaussianReal (j j' : J) {p q s : ℝ} (hp : p ^ 2 = G j j) (hq : p * q = G j j') (hs : q ^ 2 + s ^ 2 = G j' j')
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSubAddPowMul.lean:59:      ENNReal.ofReal (gaussianRealZeroOne p q s a b) := by
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSubAddPowMul.lean:61:  exact fn282.rel_zero_eq_ofReal_gaussianReal ρ j j' (hp.trans (sq j).symm) (hq.trans (gram j j').symm) (hs.trans (sq j').symm) a b
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSubAddPowMul.lean:113:  have Pred41 := NSPred4.rel_le_ofReal_sub ρ.M.toLatticeSystemRelFintypeSubImp le_sup_right le (rel_zero_eq_ofReal_exp_mul_gaussianReal h hc hr ρ j c b).le
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSubAddPowMul.lean:141:    (len : ρ.M.rel Y (ρ.K ⟨r₀, 0⟩) ≤ ENNReal.ofReal (Real.exp c * gaussianRealZeroOne2 √(G j j) b)) :
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSubAddPowMul.lean:143:  have lim := ((NSPred4.tendsto_gaussianReal_gt_gaussianReal (Real.sqrt_pos.2 hj) b).const_mul (Real.exp c)).const_sub
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSubAddPowMul.lean:144:    (Real.exp c * gaussianRealZeroOne2 √(G j j) b)
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSubAddPowMul.lean:147:    (mul_nonneg (Real.exp_pos c).le (NSPred4.zero_le_gaussianReal _ _)) (rel_zero_eq_ofReal_exp_mul_gaussianReal h hc hr ρ j c b')
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSubAddPowMul.lean:155:      ENNReal.ofReal (Real.exp c * gaussianRealZeroOne2 √(G j j) b) := by
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSubAddPowMul.lean:168:    (ρ.M.le93 ((gt_eq_gt_eq h hc hr ρ j hj mono (rel_zero_eq_ofReal_exp_mul_gaussianReal h hc hr ρ j c b).le).trans
+edition2/src/Arithmetic/CoreLib/Networks/HeightFnLawOnEqGaussianReal.lean:80:theorem heightFn_lawOn_eq_gaussianReal (e : E) : (heightFn h W e).lawOn = (gaussianReal 0 1).map (‖e‖ * ·) := by
+edition2/src/Arithmetic/CoreLib/Networks/HeightFnLawOnEqGaussianReal.lean:84:  rw [integral_exp_mul_heightFn, integral_exp_mul_gaussianReal]
+edition2/src/Arithmetic/CoreLib/Networks/HeightFnLawOnEqGaussianReal.lean:87:  rw [RFiltration.average, heightFn_lawOn_eq_gaussianReal, integral_map (by fun_prop) (by fun_prop), integral_const_mul, integral_id_gaussianReal,
+edition2/src/Arithmetic/CoreLib/Networks/HeightFnLawOnEqGaussianReal.lean:116:theorem joint_heightFn_eq_gaussianReal (ξ η : E) {p q s : ℝ} (hp : p ^ 2 = ‖ξ‖ ^ 2) (hq : p * q = inner ℝ ξ η)
+edition2/src/Arithmetic/CoreLib/Networks/HeightFnLawOnEqGaussianReal.lean:117:    (hs : q ^ 2 + s ^ 2 = ‖η‖ ^ 2) : RFiltration.joint (heightFn h W ξ) (heightFn h W η) = gaussianRealZeroOneProdGaussianReal p q s := by
+edition2/src/Arithmetic/CoreLib/Networks/HeightFnLawOnEqGaussianReal.lean:118:  refine eq92 (integrableEq_joint_heightFn h W ξ η) (integrableEq_gaussianReal p q s) fun a ha b hb => ?_
+edition2/src/Arithmetic/CoreLib/Networks/HeightFnLawOnEqGaussianReal.lean:119:  rw [integralExp_joint_heightFn_eq h W ξ η ha hb, integralExp_gaussianReal_eq_exp, norm_add_sq_real, norm_smul, norm_smul, real_inner_smul_left,
+edition2/src/Arithmetic/CoreLib/Networks/EqOptionRescaleByOne.lean:92:theorem one_add_mul_log {ϑ : ℝ} (h0 : 0 < ϑ) (h8 : ϑ < 1 - gaussianRealZeroOne2 (field41 I x) b) :
+edition2/src/Arithmetic/CoreLib/Networks/EqOptionRescaleByOne.lean:119:theorem le_paired_one_eqEq2 {ϑ m : ℝ} (h0 : 0 < ϑ) (h8 : ϑ < 1 - gaussianRealZeroOne2 (field41 I x) b) (hm : m < (1 + ε) * Real.log ϑ) :
+edition2/src/Arithmetic/CoreLib/Networks/EqOptionRescaleByOne.lean:135:  obtain ⟨ϑ, h0, h8⟩ := exists_between (sub_pos.2 (gaussianReal_lt_one hσ b))
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSub.lean:65:theorem zero_le_gaussianReal (σ b : ℝ) : 0 ≤ gaussianRealZeroOne2 σ b := measureReal_nonneg
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSub.lean:67:theorem tendsto_gaussianReal_gt_gaussianReal {σ : ℝ} (hσ : 0 < σ) (b : ℝ) : Tendsto (gaussianRealZeroOne2 σ) (𝓝[>] b) (𝓝 (gaussianRealZeroOne2 σ b)) := by
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSub.lean:68:  have := nullSingletonClass_gaussianReal (μ := 0) (v := 1) one_ne_zero
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSub.lean:69:  have tail : ∀ b, gaussianRealZeroOne2 σ b = 1 - cdf (gaussianReal 0 1) (b / σ) := fun b => by
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSub.lean:73:    rw [gaussianRealZeroOne2, e, probReal_compl_eq_one_sub measurableSet_Iio, cdf_eq_real, measureReal_congr Iio_ae_eq_Iic]
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSub.lean:74:  have right : ContinuousWithinAt (fun x => cdf (gaussianReal 0 1) (x / σ)) (Ioi b) b :=
+edition2/src/Arithmetic/CoreLib/Networks/OneOneEqExpSub.lean:75:    ((cdf (gaussianReal 0 1)).right_continuous (b / σ)).comp (f := fun x => x / σ) (by fun_prop)
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealZeroOne.lean:17:def integralExpMax (σ β β' : ℝ) : ℝ := ∫ z, Real.exp (max (σ * z + β) β') ∂gaussianReal 0 1
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealZeroOne.lean:19:def gaussianRealZeroOne2 (σ b : ℝ) : ℝ := (gaussianReal 0 1).real {z | b ≤ σ * z}
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealZeroOne.lean:25:theorem rel_zero_eq_ofReal_gaussianReal_norm (e : E) (b : ℝ) :
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealZeroOne.lean:26:    ρ.M.rel (ρ.eq7 e b ⟨0, 0⟩) (ρ.K ⟨0, 0⟩) = ENNReal.ofReal (gaussianRealZeroOne2 ‖e‖ b) := by
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealZeroOne.lean:28:  rw [← NSAntiAntitoneEq.ofReal_theorem_eq_rel h, ← NSAntiAntitoneEq.heightFn_real_ici_eq h W, NSAntiAntitoneEq.heightFn_lawOn_eq_gaussianReal,
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealZeroOne.lean:34:    ρ.M.rel (ρ.eq7 ξ a ⟨0, 0⟩ ⊓ ρ.eq7 η b ⟨0, 0⟩) (ρ.K ⟨0, 0⟩) = ENNReal.ofReal (gaussianRealZeroOne p q s a b) := by
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealZeroOne.lean:37:  rw [NSAntiAntitoneEq.joint_heightFn_eq_gaussianReal h W ξ η hp hq hs, NSAntiAntitoneEq.heightFn_step_heightFn_step, NSAntiAntitoneEq.read_unit_eq_rel W
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealZeroOne.lean:39:    gaussianRealZeroOneProdGaussianReal, map_measureReal_apply (by fun_prop) (measurableSet_Ici.prod measurableSet_Ici)] at corner
+edition2/src/Arithmetic/CoreLib/Networks/GaussianRealZeroOne.lean:52:  rw [high, low, NSAntiAntitoneEq.rel_zero_eq_integral_ofReal_exp_max h W, NSAntiAntitoneEq.heightFn_lawOn_eq_gaussianReal, lintegral_map (by fun_prop) (by fun_prop)] at len
+edition2/src/Arithmetic/CoreLib/Networks/AverageEqZero.lean:29:  have law : (F x).lawOn = (gaussianReal 0 1).map fun z => p * z := RFiltration.lawOn_eq _ fun a => by
+edition2/src/Arithmetic/CoreLib/Networks/AverageEqZero.lean:34:    rw [inf_idem, gaussianRealZeroOne, aux22, measureReal_prod_prod, probReal_univ, mul_one] at corner
+edition2/src/Arithmetic/CoreLib/Networks/AverageEqZero.lean:37:  rw [RFiltration.average, law, integral_map (by fun_prop) (by fun_prop), integral_const_mul, integral_id_gaussianReal, mul_zero]
+edition2/src/Arithmetic/ExplicitBounds/ZeroZero/PredStepAbsFalseOne.lean:132:  have hnorm : w.lawOn = ProbabilityTheory.gaussianReal 0 (nrm w ^ 2).toNNReal :=
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/GlobalSystem5.lean:15:private theorem gaussianReal_zero_one_ico (a a' : ℝ) :
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/GlobalSystem5.lean:16:    gaussianReal 0 1 (Ico a a') ≤ ENNReal.ofReal ((Real.sqrt (2 * Real.pi))⁻¹ * (a' - a)) := by
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/GlobalSystem5.lean:17:  rw [gaussianReal_apply 0 one_ne_zero]
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/GlobalSystem5.lean:29:    |gaussianRealZeroOneRealAbs d b - gaussianRealZeroOneRealAbs d b'| ≤ (b' - b) / (d * Real.sqrt (2 * Real.pi)) := by
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/GlobalSystem5.lean:34:  have split : gaussianReal 0 1 (Ici (b / d)) =
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/GlobalSystem5.lean:35:      gaussianReal 0 1 (Ico (b / d) (b' / d)) + gaussianReal 0 1 (Ici (b' / d)) := by
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/GlobalSystem5.lean:38:  have e : gaussianRealZeroOneRealAbs d b - gaussianRealZeroOneRealAbs d b' = (gaussianReal 0 1 (Ico (b / d) (b' / d))).toReal := by
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/GlobalSystem5.lean:39:    simp only [gaussianRealZeroOneRealAbs, h6, measureReal_def, split]
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/GlobalSystem5.lean:45:  refine (ENNReal.toReal_le_of_le_ofReal hnn (gaussianReal_zero_one_ico _ _)).trans (le_of_eq ?_)
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/GlobalSystem5.lean:58:  have scale : (gaussianReal 0 1).map (Real.sqrt v * ·) = gaussianReal 0 v := by
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/GlobalSystem5.lean:59:    convert gaussianReal_map_const_mul (μ := 0) (v := 1) (Real.sqrt v) using 2
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/GlobalSystem5.lean:64:    gaussianRealZeroOneRealAbs]
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/AbsAtomEqGtOne.lean:100:  |gaussianRealZeroOneRealAbs d b - gaussianRealZeroOneRealAbs d b'| ≤ |b - b'| / (d * Real.sqrt (2 * Real.pi))
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/AbsAtomEqGtOne.lean:103:  y.lawOn = ProbabilityTheory.gaussianReal 0 v →
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/AbsAtomEqGtOne.lean:104:    ∀ c : ℝ, val (y.step c) = gaussianRealZeroOneRealAbs (Real.sqrt v) c
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/AbsAtomEqGtOne.lean:108:    w.lawOn = ProbabilityTheory.gaussianReal 0 v → dist x w ≤ e →
+edition2/src/Arithmetic/ExplicitBounds/NSFinsetPrimesImp/AbsAtomEqGtOne.lean:113:    0 < v → 0 < r → w.lawOn = ProbabilityTheory.gaussianReal 0 v →
+edition2/src/Arithmetic/ExplicitBounds/Abc/Lemmas2.lean:11:  have h := CoreLib.integral_pow_mul_gaussianReal 2
+edition2/src/Arithmetic/ExplicitBounds/Abc/DataFin2.lean:37:      rw [A.toFieldSystem.dimOf_step_eq_gaussianReal_norm hx]
+edition2/src/Arithmetic/ExplicitBounds/Abc/DataFin2.lean:38:      refine binEntropy_gaussianReal_le_add x.zero_le_norm hδ (abs_le.2 ⟨?_, ?_⟩)
