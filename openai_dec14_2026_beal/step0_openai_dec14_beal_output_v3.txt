@@ -1,0 +1,38 @@
+### Beal, source_scan_v1.py, commit d8a83e95f2784780115951f4e26343f0de305676
+$ python3 source_scan_v1.py math/lean OAI.NumberTheory.Beal.GCD OAI/NumberTheory/Beal/GCD.lean ComparatorChallenges/Beal.lean
+Source: 925 Lean files, 176207 lines
+
+1. The statement
+   OAI/NumberTheory/Beal/GCD.lean: 49 lines; structures found: none
+   ComparatorChallenges/Beal.lean: 29 lines; structures found: none
+
+2. The proof: 298 files in the import closure of OAI.NumberTheory.Beal.GCD, deepest at 11 imports
+   structure                          files   first appears
+   inner product space                    7   2 imports below OAI.NumberTheory.Beal.GCD, in OAI.NumberTheory.Beal.Cyclic.DegreeSixBound
+   inner product ⟪ ⟫                      2   5 imports below OAI.NumberTheory.Beal.GCD, in OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
+   Euclidean space                        6   5 imports below OAI.NumberTheory.Beal.GCD, in OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch
+   norm ‖ ‖                              43   2 imports below OAI.NumberTheory.Beal.GCD, in OAI.NumberTheory.Beal.Cyclic.DegreeSixBound
+   Parseval / Plancherel                  0   never
+   mean square / second moment            0   never
+   square integrable / L2 space           0   never
+   variance                               1   5 imports below OAI.NumberTheory.Beal.GCD, in OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
+
+### Beal, source_scan_v2.py, commit d8a83e95f2784780115951f4e26343f0de305676
+$ python3 source_scan_v2.py math/lean OAI.NumberTheory.Beal.GCD OAI/NumberTheory/Beal/GCD.lean ComparatorChallenges/Beal.lean
+Source: 925 Lean files, 176207 lines
+
+1. The statement
+   OAI/NumberTheory/Beal/GCD.lean: 49 lines; structures found: none
+   ComparatorChallenges/Beal.lean: 29 lines; structures found: none
+
+2. The proof: 924 files in the import closure of OAI.NumberTheory.Beal.GCD, deepest at 17 imports
+   structure                          files   first appears
+   inner product space                   18   2 imports below OAI.NumberTheory.Beal.GCD, in OAI.NumberTheory.Beal.Cyclic.DegreeSixBound
+   inner product ⟪ ⟫                      6   5 imports below OAI.NumberTheory.Beal.GCD, in OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
+   Euclidean space                       10   5 imports below OAI.NumberTheory.Beal.GCD, in OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch
+   norm ‖ ‖                             133   2 imports below OAI.NumberTheory.Beal.GCD, in OAI.NumberTheory.Beal.Cyclic.DegreeSixBound
+   Parseval / Plancherel                  0   never
+   mean square / second moment            0   never
+   square integrable / L2 space           0   never
+   variance                               3   5 imports below OAI.NumberTheory.Beal.GCD, in OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
+
