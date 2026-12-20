@@ -1,0 +1,37 @@
+### BSD, source_scan_v1.py, commit 25d68c071b4859f800ddbe07a3d51f37830104d2
+$ python3 source_scan_v1.py math/lean OAI.NumberTheory.BSD.WeakBSD OAI/NumberTheory/BSD/WeakBSD.lean ComparatorChallenges/BSD.lean
+Source: 14695 Lean files, 2089029 lines
+
+1. The statement
+   OAI/NumberTheory/BSD/WeakBSD.lean: 108 lines; structures found: none
+   ComparatorChallenges/BSD.lean: 61 lines; structures found: none
+
+2. The proof: 3084 files in the import closure of OAI.NumberTheory.BSD.WeakBSD, deepest at 11 imports
+   structure                          files   first appears
+   inner product space                  185   3 imports below OAI.NumberTheory.BSD.WeakBSD, in OAI.NumberTheory.BSD.RADCOM.C08.Split.ReduceBuild
+   inner product ⟪ ⟫                     76   4 imports below OAI.NumberTheory.BSD.WeakBSD, in OAI.NumberTheory.BSD.RADCOM.C07.E.Trials.Decoder
+   Euclidean space                        8   5 imports below OAI.NumberTheory.BSD.WeakBSD, in OAI.NumberTheory.BSD.RADCOM.C05.FrameBridge.LaneAPI
+   norm ‖ ‖                             247   2 imports below OAI.NumberTheory.BSD.WeakBSD, in OAI.NumberTheory.Transcendence.Modularity.GalEC.Eventually
+   Parseval / Plancherel                  1   5 imports below OAI.NumberTheory.BSD.WeakBSD, in OAI.NumberTheory.BSD.RADCOM.C06.QGram.Tools
+   mean square / second moment            0   never
+   square integrable / L2 space           9   5 imports below OAI.NumberTheory.BSD.WeakBSD, in OAI.NumberTheory.BSD.RADCOM.C10.Site.Fleet
+   variance                              32   4 imports below OAI.NumberTheory.BSD.WeakBSD, in OAI.NumberTheory.BSD.RADCOM.C02.Book.Encode
+
+### BSD, source_scan_v2.py, commit 25d68c071b4859f800ddbe07a3d51f37830104d2
+$ python3 source_scan_v2.py math/lean OAI.NumberTheory.BSD.WeakBSD OAI/NumberTheory/BSD/WeakBSD.lean ComparatorChallenges/BSD.lean
+Source: 14695 Lean files, 2089029 lines
+
+1. The statement
+   OAI/NumberTheory/BSD/WeakBSD.lean: 108 lines; structures found: none
+   ComparatorChallenges/BSD.lean: 61 lines; structures found: none
+
+2. The proof: 14694 files in the import closure of OAI.NumberTheory.BSD.WeakBSD, deepest at 37 imports
+   structure                          files   first appears
+   inner product space                  608   3 imports below OAI.NumberTheory.BSD.WeakBSD, in OAI.NumberTheory.BSD.RADCOM.C08.Split.ReduceBuild
+   inner product ⟪ ⟫                    266   4 imports below OAI.NumberTheory.BSD.WeakBSD, in OAI.NumberTheory.BSD.RADCOM.C07.E.Trials.Decode
+   Euclidean space                       47   4 imports below OAI.NumberTheory.BSD.WeakBSD, in OAI.NumberTheory.RankCircuits.EC.Atlas
+   norm ‖ ‖                            1192   2 imports below OAI.NumberTheory.BSD.WeakBSD, in OAI.NumberTheory.Transcendence.Modularity.GalEC.Eventually
+   Parseval / Plancherel                  4   5 imports below OAI.NumberTheory.BSD.WeakBSD, in OAI.NumberTheory.BSD.RADCOM.C06.QGram.Tools
+   mean square / second moment            0   never
+   square integrable / L2 space          37   5 imports below OAI.NumberTheory.BSD.WeakBSD, in OAI.NumberTheory.BSD.RADCOM.C10.Site.Defs
+   variance                             143   4 imports below OAI.NumberTheory.BSD.WeakBSD, in OAI.NumberTheory.BSD.RADCOM.C02.Book.Encode
